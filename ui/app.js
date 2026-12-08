@@ -21,16 +21,16 @@ const guide = {
 
 const footerInfo={
   disclaimer:{title:'Disclaimer',sections:[
-    ['Website information','The service descriptions and checklists on this site are for general information. Individual advice depends on your facts, documents and the tax year involved.'],
+    ['Website information','The service descriptions and educational resources on this site are for general information. Individual advice depends on your facts, documents and the tax year involved.'],
     ['Filing and notice deadlines','If you have a filing deadline or a notice with a response date, raise it with your advisor. An inquiry or calendar booking does not submit documents to a tax authority.']
   ]},
   terms:{title:'Terms and conditions',sections:[
-    ['Using this website','The service descriptions and checklists provide general information. Your advisor will discuss the work, fee and engagement terms for your situation before you proceed.'],
+    ['Using this website','The service descriptions and educational resources provide general information. Your advisor will discuss the work, fee and engagement terms for your situation before you proceed.'],
     ['Requests and appointments','The request form asks for a follow-up. A scheduled introductory call is a conversation about your needs. Sending a request or booking a call does not file a return or extend a deadline.']
   ]},
   privacy:{title:'Privacy',sections:[
     ['Contact requests','The form stores your name, email address, phone number, chosen service, selected plan, situation, message, submission time and a reference so Jarvis can follow up. Keep tax documents, identification numbers and bank details out of this form.'],
-    ['Checklists and booking','Your checklist selections, theme and motion preference are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.']
+    ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.']
   ]}
 };
 function showFooterInfo(key){
@@ -41,17 +41,27 @@ function show(content){body.innerHTML=content;if(!dialog.open)dialog.showModal()
 function service(id){
   const s=services.find(v=>v.id===id);if(!s)return;
   if(results)results.hidden=true;
-  show('<div class="eyebrow">'+guide[id].tag+'</div><h2 id="dtitle">'+s.name+'</h2><div class="scope"><h3>What we’ll review</h3><p>'+guide[id].scope+'</p></div><h3>What to bring</h3><ul class="record-list">'+s.docs.map(v=>'<li>'+v+'</li>').join('')+'</ul><div class="dialog-actions"><button class="pill dark consult" data-pick="'+id+'">Ask about this service</button><button class="pill" data-check="'+id+'">Open checklist</button></div>');
+  show('<div class="eyebrow">'+guide[id].tag+'</div><h2 id="dtitle">'+s.name+'</h2><div class="scope"><h3>What we’ll review</h3><p>'+guide[id].scope+'</p></div><h3>What to bring</h3><ul class="record-list">'+s.docs.map(v=>'<li>'+v+'</li>').join('')+'</ul><div class="dialog-actions"><button class="pill dark consult" data-pick="'+id+'">Ask about this service</button><a class="pill" href="/resources/blogs">Read tax insights</a></div>');
 }
 
 services.push({id:'bookkeeping',name:'Bookkeeping',docs:['Bank and credit card statements','Income and expense records','Prior financial reports'],desc:'Monthly records and reporting.'});
 guide.bookkeeping={tag:'Bookkeeping',extra:'A summary of accounts and reporting needs',scope:'Review monthly records, reconciliations and reporting needs.'};
+services.push({id:'foreign-reporting',name:'Foreign account & FBAR reporting',docs:['Highest annual balance for each foreign account','Foreign income and tax statements','Prior FBAR, Form 8938 or Form 3520 filings'],desc:'Foreign accounts, assets, gifts and information reporting.'});
+guide['foreign-reporting']={tag:'Foreign reporting',extra:'Travel and residency timeline',scope:'Map foreign accounts, assets, income and transfers to the relevant US information returns.'};
+services.push({id:'indian-tax',name:'Indian tax filing',docs:['PAN and prior Indian return','Form 26AS, AIS and income statements','India property, investment and TDS records'],desc:'India return support and US–India coordination.'});
+guide['indian-tax']={tag:'India tax',extra:'US and India residency timeline',scope:'Review Indian income, TDS, residency and the records needed to coordinate both countries.'};
 const bookUrl=document.querySelector('a[href*="cal.com"]').href;
 function formMarkup(service='personal',plan=''){
   return '<form class="inquiry">'+(plan?'<p class="selected-plan">Selected plan: <strong>'+plan.replace(':',' · ')+'</strong></p>':'')+'<div class="form-category"><button type="button" data-audience="personal" aria-pressed="'+(service==='personal')+'">Personal taxes</button><button type="button" data-audience="business" aria-pressed="'+(service==='business')+'">My business</button></div><div class="form-grid"><label>First name<input name="firstName" required autocomplete="given-name" maxlength="60"></label><label>Last name<input name="lastName" required autocomplete="family-name" maxlength="60"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="254"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" maxlength="30" placeholder="+1 555 000 0000"></label><label>Service<select name="service">'+services.map(s=>'<option value="'+s.id+'" '+(s.id===service?'selected':'')+'>'+s.name+'</option>').join('')+'</select></label><label>Your situation (optional)<select name="situation"><option value="">Select your situation</option><option>First-time filing</option><option>Prior-year return</option><option>Moved between states or countries</option><option>Business owner</option><option>Stock or rental income</option></select></label></div><label>Message (optional)<textarea name="message" rows="4" maxlength="2000" placeholder="Tell us what you would like help with"></textarea></label><input type="hidden" name="plan" value="'+plan+'"><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="form-note">Share a brief inquiry. Keep tax documents and identification numbers out of this form.</p><button class="pill book" type="submit">Get my personalized quote</button><p role="status"></p></form>';
 }
 function wireForm(form){
  const token=crypto.randomUUID();
+ const submit=form.querySelector('[type=submit]');
+ const required=[...form.querySelectorAll('[required]')];
+ const updateSubmit=()=>{submit.disabled=required.some(field=>!field.value.trim())||!form.checkValidity()};
+ updateSubmit();
+ form.addEventListener('input',updateSubmit);
+ form.addEventListener('change',updateSubmit);
  form.addEventListener('click',e=>{
   const tab=e.target.closest('[data-audience]');if(!tab)return;
   form.elements.service.value=tab.dataset.audience;
@@ -62,13 +72,13 @@ function wireForm(form){
   const payload=Object.fromEntries(new FormData(form));
   const digits=payload.phone.replace(/\D/g,'');
   if(digits.length<7||digits.length>15){form.querySelector('[role=status]').textContent='Enter a phone number with 7–15 digits.';return}
-  const button=form.querySelector('[type=submit]'),status=form.querySelector('[role=status]');
+  const button=submit,status=form.querySelector('[role=status]');
   button.disabled=true;status.textContent='Saving your inquiry…';
   try{
    const res=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,name:payload.firstName+' '+payload.lastName,token})});
    const result=await res.json();if(!res.ok)throw Error(result.error||'Unable to save. Please try again.');
    form.innerHTML='<h3>Request received.</h3><p>Your reference is '+result.reference+'.</p>';
-  }catch(error){status.textContent=error.message;button.disabled=false}
+  }catch(error){status.textContent=error.message;updateSubmit()}
  };
 }
 function consultation(id='personal',plan=''){
@@ -100,6 +110,13 @@ if(query){
  query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('button')?.click()}};
 }
 document.querySelector('.filters')?.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;for(const x of document.querySelectorAll('[data-filter]'))x.setAttribute('aria-pressed',String(x===b));for(const tile of document.querySelectorAll('#services .service-tile'))tile.hidden=b.dataset.filter!=='all'&&tile.dataset.category!==b.dataset.filter;});
+const blogSearch=$('#blog-search'),blogFilterButtons=[...document.querySelectorAll('[data-blog-filter]')],blogCards=[...document.querySelectorAll('[data-blog-card]')];
+if(blogSearch){
+ let blogCategory='all';
+ const filterBlogs=()=>{const q=blogSearch.value.trim().toLowerCase();let visible=0;for(const card of blogCards){const show=(blogCategory==='all'||card.dataset.category===blogCategory)&&card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)visible++}$('#blog-count').textContent='Showing '+visible+' guide'+(visible===1?'':'s')};
+ blogSearch.addEventListener('input',filterBlogs);
+ for(const button of blogFilterButtons)button.addEventListener('click',()=>{blogCategory=button.dataset.blogFilter;for(const item of blogFilterButtons)item.setAttribute('aria-pressed',String(item===button));filterBlogs()});
+}
 const sit=$('#situation');
 if(sit){
  for(const s of services)sit.add(new Option(s.name,s.id));
@@ -149,7 +166,10 @@ if(hero){
 }
 reduce.addEventListener('change',e=>{if(e.matches){paused=true;document.body.classList.add('paused')}});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
- const light=$('.dot-light');
- window.addEventListener('pointermove',e=>{if(paused||dialog.open)return;light.style.setProperty('--light-x',e.clientX+'px');light.style.setProperty('--light-y',e.clientY+'px');light.classList.add('on')});
- document.documentElement.addEventListener('pointerleave',()=>light.classList.remove('on'));
+ const light=$('.dot-light'),pointer=$('.pointer');
+ pointer.style.display='block';
+ window.addEventListener('pointermove',e=>{if(paused||dialog.open)return;light.style.setProperty('--light-x',e.clientX+'px');light.style.setProperty('--light-y',e.clientY+'px');light.classList.add('on');pointer.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'});
+ document.addEventListener('pointerover',e=>pointer.classList.toggle('over',Boolean(e.target.closest('a,button,input,select,summary'))));
+ document.documentElement.addEventListener('pointerleave',()=>{light.classList.remove('on');pointer.style.display='none'});
+ document.documentElement.addEventListener('pointerenter',()=>pointer.style.display='block');
 }
