@@ -1,0 +1,155 @@
+const services = [
+  {id:'personal',name:'Personal filing',desc:'Federal and state returns for individuals and families.',words:'W-2 wages salary spouse child student 1040',docs:['Prior-year return','Income statements, including W-2s and 1099s','Records of payments and major life changes']},
+  {id:'business',name:'Business filing',desc:'Return preparation for business owners and independent professionals.',words:'LLC freelancer partnership corporation schedule C 1065 1120',docs:['Prior business return, if available','Profit and loss statement and balance sheet','Payroll, contractor and estimated payment records']},
+  {id:'cross',name:'US–India taxes',desc:'A review of income, residency and accounts across both countries.',words:'NRI cross border foreign international FBAR relocation',docs:['Travel and residency timeline','US and Indian income statements','Summary of foreign accounts and taxes paid']},
+  {id:'planning',name:'Tax planning',desc:'Plan for changes in income, equity compensation and withholding.',words:'RSU investments stocks retirement withholding estimates',docs:['Recent pay statements','Equity or investment summaries','Expected changes in income']},
+  {id:'notice',name:'IRS notice support',desc:'Understand a letter and prepare for the next response.',words:'audit letter deadline CP2000 state notice',docs:['The complete notice and its response date','Return for the tax year in question','Relevant payment or correspondence records']},
+  {id:'review',name:'Return review',desc:'A second opinion on a draft or previously filed return.',words:'review amend amendment second opinion past year',docs:['The return you want reviewed','Supporting statements and schedules','Questions or discrepancies you want to discuss']}
+];
+const $=s=>document.querySelector(s);
+const dialog=$('#dialog'), body=$('#dialogbody'), query=$('#query'), results=$('#results');
+function stored(key){try{return localStorage.getItem('jarvis-'+key)}catch{return null}}
+function save(key,value){try{localStorage.setItem('jarvis-'+key,value)}catch{}}
+const guide = {
+  personal:{title:'File my personal return',tag:'Individual & family',audiences:['individual'],phrase:'file my personal tax return',extra:'State returns or records of a move between states',scope:'Review wages, investment statements and family changes together to prepare your federal and state returns.'},
+  business:{title:'File my business taxes',tag:'Business & self-employed',audiences:['business'],phrase:'file my business taxes',extra:'Year-end bank reconciliations and fixed asset purchases',scope:'Walk through your books, business structure and owner payments to identify the records your preparer needs.'},
+  cross:{title:'File across two countries',tag:'US & India',audiences:['individual','cross'],phrase:'organize my US–India taxes',extra:'Both countries’ prior returns, if available',scope:'Map where you lived, worked and received income so your advisor can review your US and Indian filing questions together.'},
+  planning:{title:'Plan for the year ahead',tag:'Year-round planning',audiences:['individual','business'],phrase:'check my estimated payments',extra:'Estimated payments already made this year',scope:'Discuss a stock vest, a change in salary or a new income stream and review how your withholding and scheduled payments fit the year ahead.'},
+  notice:{title:'Understand a tax notice',tag:'IRS & state notices',audiences:['individual','business'],phrase:'understand an IRS notice',extra:'A timeline of earlier replies or calls',scope:'Identify what the notice asks for, the response date it gives and the records that can help explain the difference.'},
+  review:{title:'Get a second opinion',tag:'Return review',audiences:['individual','business','cross'],phrase:'understand my previous returns',extra:'Any corrected or late-arriving income statements',scope:'Bring a draft or a previously filed return and the question that prompted your review. We’ll trace it back to the relevant statements.'}
+};
+
+const footerInfo={
+  disclaimer:{title:'Disclaimer',sections:[
+    ['Website information','The service descriptions and checklists on this site are for general information. Individual advice depends on your facts, documents and the tax year involved.'],
+    ['Filing and notice deadlines','If you have a filing deadline or a notice with a response date, raise it with your advisor. An inquiry or calendar booking does not submit documents to a tax authority.']
+  ]},
+  terms:{title:'Terms and conditions',sections:[
+    ['Using this website','The service descriptions and checklists provide general information. Your advisor will discuss the work, fee and engagement terms for your situation before you proceed.'],
+    ['Requests and appointments','The request form asks for a follow-up. A scheduled introductory call is a conversation about your needs. Sending a request or booking a call does not file a return or extend a deadline.']
+  ]},
+  privacy:{title:'Privacy',sections:[
+    ['Contact requests','The form stores your name, email address, phone number, chosen service, selected plan, situation, message, submission time and a reference so Jarvis can follow up. Keep tax documents, identification numbers and bank details out of this form.'],
+    ['Checklists and booking','Your checklist selections, theme and motion preference are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.']
+  ]}
+};
+function showFooterInfo(key){
+  const info=footerInfo[key];
+  if(info)show('<h2 id="dtitle">'+info.title+'</h2>'+info.sections.map(([title,copy])=>'<h3>'+title+'</h3><p>'+copy+'</p>').join(''));
+}
+function show(content){body.innerHTML=content;if(!dialog.open)dialog.showModal();document.body.style.overflow='hidden';$('.close').focus()}
+function service(id){
+  const s=services.find(v=>v.id===id);if(!s)return;
+  if(results)results.hidden=true;
+  show('<div class="eyebrow">'+guide[id].tag+'</div><h2 id="dtitle">'+s.name+'</h2><div class="scope"><h3>What we’ll review</h3><p>'+guide[id].scope+'</p></div><h3>What to bring</h3><ul class="record-list">'+s.docs.map(v=>'<li>'+v+'</li>').join('')+'</ul><div class="dialog-actions"><button class="pill dark consult" data-pick="'+id+'">Ask about this service</button><button class="pill" data-check="'+id+'">Open checklist</button></div>');
+}
+
+services.push({id:'bookkeeping',name:'Bookkeeping',docs:['Bank and credit card statements','Income and expense records','Prior financial reports'],desc:'Monthly records and reporting.'});
+guide.bookkeeping={tag:'Bookkeeping',extra:'A summary of accounts and reporting needs',scope:'Review monthly records, reconciliations and reporting needs.'};
+const bookUrl=document.querySelector('a[href*="cal.com"]').href;
+function formMarkup(service='personal',plan=''){
+  return '<form class="inquiry">'+(plan?'<p class="selected-plan">Selected plan: <strong>'+plan.replace(':',' · ')+'</strong></p>':'')+'<div class="form-category"><button type="button" data-audience="personal" aria-pressed="'+(service==='personal')+'">Personal taxes</button><button type="button" data-audience="business" aria-pressed="'+(service==='business')+'">My business</button></div><div class="form-grid"><label>First name<input name="firstName" required autocomplete="given-name" maxlength="60"></label><label>Last name<input name="lastName" required autocomplete="family-name" maxlength="60"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="254"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" maxlength="30" placeholder="+1 555 000 0000"></label><label>Service<select name="service">'+services.map(s=>'<option value="'+s.id+'" '+(s.id===service?'selected':'')+'>'+s.name+'</option>').join('')+'</select></label><label>Your situation (optional)<select name="situation"><option value="">Select your situation</option><option>First-time filing</option><option>Prior-year return</option><option>Moved between states or countries</option><option>Business owner</option><option>Stock or rental income</option></select></label></div><label>Message (optional)<textarea name="message" rows="4" maxlength="2000" placeholder="Tell us what you would like help with"></textarea></label><input type="hidden" name="plan" value="'+plan+'"><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="form-note">Share a brief inquiry. Keep tax documents and identification numbers out of this form.</p><button class="pill book" type="submit">Get my personalized quote</button><p role="status"></p></form>';
+}
+function wireForm(form){
+ const token=crypto.randomUUID();
+ form.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-audience]');if(!tab)return;
+  form.elements.service.value=tab.dataset.audience;
+  for(const b of form.querySelectorAll('[data-audience]'))b.setAttribute('aria-pressed',String(b===tab));
+ });
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const payload=Object.fromEntries(new FormData(form));
+  const digits=payload.phone.replace(/\D/g,'');
+  if(digits.length<7||digits.length>15){form.querySelector('[role=status]').textContent='Enter a phone number with 7–15 digits.';return}
+  const button=form.querySelector('[type=submit]'),status=form.querySelector('[role=status]');
+  button.disabled=true;status.textContent='Saving your inquiry…';
+  try{
+   const res=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,name:payload.firstName+' '+payload.lastName,token})});
+   const result=await res.json();if(!res.ok)throw Error(result.error||'Unable to save. Please try again.');
+   form.innerHTML='<h3>Request received.</h3><p>Your reference is '+result.reference+'.</p>';
+  }catch(error){status.textContent=error.message;button.disabled=false}
+ };
+}
+function consultation(id='personal',plan=''){
+ show('<div class="eyebrow">GET IN TOUCH</div><h2 id="dtitle">Let’s talk about your needs.</h2><div class="contact-short"><a href="mailto:info@jarvistax.co">info@jarvistax.co</a><a href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Book a free 30-min call</a></div>'+formMarkup(id,plan));
+ wireForm(body.querySelector('form'));
+}
+if($('#contact-form')){$('#contact-form').innerHTML=formMarkup();wireForm($('#contact-form form'))}
+document.addEventListener('click',e=>{
+ const svc=e.target.closest('[data-service]'),contact=e.target.closest('.consult'),info=e.target.closest('[data-info]'),check=e.target.closest('[data-check]');
+ if(contact)consultation(contact.dataset.pick,contact.dataset.plan);
+ else if(info)showFooterInfo(info.dataset.info);
+ else if(svc)service(svc.dataset.service);
+ else if(check){location.href='/resources/filing-checklist?service='+encodeURIComponent(check.dataset.check)}
+ else if(e.target.closest('.close,.done')||e.target===dialog)dialog.close();
+ if(results&&!e.target.closest('.search'))results.hidden=true;
+});
+dialog.addEventListener('close',()=>document.body.style.overflow='');
+const menu=$('.menubtn'),nav=$('nav');
+menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
+for(const button of document.querySelectorAll('.expand-nav')){
+ button.onclick=()=>{const group=button.closest('.navgroup'),open=group.classList.toggle('expanded');button.setAttribute('aria-expanded',String(open))};
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');for(const b of document.querySelectorAll('.expand-nav')){b.setAttribute('aria-expanded','false');b.closest('.navgroup').classList.remove('expanded')}if(results)results.hidden=true}});
+function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('.theme').textContent=dark?'☾':'☼';$('.theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
+setTheme(stored('theme')==='dark');$('.theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);save('theme',dark?'dark':'light')};
+if(query){
+ const search=()=>{const q=query.value.toLowerCase().trim();results.innerHTML=services.filter(s=>(s.name+' '+s.desc+' '+s.words).toLowerCase().includes(q)).map(s=>'<button data-service="'+s.id+'">'+s.name+'</button>').join('')||'<p>Try “filing”, “business” or “India”.</p>';results.hidden=false};
+ query.oninput=query.onfocus=search;
+ query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('button')?.click()}};
+}
+document.querySelector('.filters')?.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;for(const x of document.querySelectorAll('[data-filter]'))x.setAttribute('aria-pressed',String(x===b));for(const tile of document.querySelectorAll('#services .service-tile'))tile.hidden=b.dataset.filter!=='all'&&tile.dataset.category!==b.dataset.filter;});
+const sit=$('#situation');
+if(sit){
+ for(const s of services)sit.add(new Option(s.name,s.id));
+ const selected=new URLSearchParams(location.search).get('service')||stored('situation');
+ if(services.some(s=>s.id===selected))sit.value=selected;
+ function refresh(){
+  const s=services.find(s=>s.id===sit.value),list=[...s.docs,s.id==='business'?'Business ownership details':'A list of questions for your advisor',guide[s.id].extra];
+  $('#check-title').textContent=s.name;$('#check-consult').dataset.pick=s.id;
+  $('#items').innerHTML=list.map((x,i)=>'<label><input type="checkbox" data-item="'+i+'" '+(stored(s.id+'-'+i)==='1'?'checked':'')+'><span>'+x+'</span></label>').join('');
+  const update=()=>{const n=$('#items').querySelectorAll(':checked').length;$('#count').textContent=n+' of '+list.length+' ready';$('.progress span').style.width=n/list.length*100+'%'};
+  $('#items').onchange=e=>{save(s.id+'-'+e.target.dataset.item,e.target.checked?'1':'0');update()};update();
+  $('#download-list').onclick=()=>{const text=['Jarvis Global Advisory',s.name,...list.map((x,i)=>(stored(s.id+'-'+i)==='1'?'[x] ':'[ ] ')+x)].join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='Jarvis-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ }
+ sit.onchange=()=>{save('situation',sit.value);refresh()};refresh();
+}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+let paused=reduce.matches||stored('pause')==='1';
+const hero=$('.hero');
+if(hero){
+ const slides=[
+  ['One team for all','your financial needs.','US taxation, business support and bookkeeping for your next step.','/services'],
+  ['Your next return.','Our careful attention.','Discuss your filing needs and prepare your records with a clear plan.','/contact'],
+  ['Individual taxes','starting at $49.','Explore Essential, Plus and Premium support for your return.','/pricing/individual'],
+  ['Your business.','Our tax expertise.','Business filing starts at $250 for the Starter package.','/pricing/business'],
+  ['Simplify your books.','Plan your next move.','Monthly bookkeeping and reports to prepare for tax season.','/services/bookkeeping']
+ ];
+ let active=0,touchX=0,transitioning=false;
+ const slideArea=hero.querySelector('.slides');
+ function render(i){
+  if(transitioning)return;
+  const next=(i+slides.length)%slides.length;
+  const update=()=>{active=next;const s=slides[active];hero.querySelector('h1').innerHTML=s[0]+'<em>'+s[1]+'</em>';$('#hero-description').textContent=s[2]};
+  if(reduce.matches){update();return}
+  transitioning=true;
+  slideArea.classList.add('slide-exit');
+  setTimeout(()=>{
+   update();slideArea.classList.remove('slide-exit');slideArea.classList.add('slide-enter');
+   setTimeout(()=>{slideArea.classList.remove('slide-enter');transitioning=false},420);
+  },360);
+ }
+ hero.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+ hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>60)render(active+(dx<0?1:-1))},{passive:true});
+ const sync=()=>{document.body.classList.toggle('paused',paused);$('.motion').setAttribute('aria-pressed',String(paused));$('.motion').ariaLabel=paused?'Play animations':'Pause animations';$('.motion').textContent=paused?'▷':'Ⅱ'};
+ $('.motion').onclick=()=>{paused=!paused;save('pause',paused?'1':'0');sync()};sync();
+ setInterval(()=>{if(!paused&&!document.hidden&&!dialog.open)render(active+1)},2000);
+ let taskIndex=0;setInterval(()=>{if(paused||dialog.open)return;taskIndex=(taskIndex+1)%6;const s=services[taskIndex];$('#current-task').textContent=guide[s.id].phrase;$('#current-task').dataset.service=s.id},3800);
+}
+reduce.addEventListener('change',e=>{if(e.matches){paused=true;document.body.classList.add('paused')}});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const light=$('.dot-light');
+ window.addEventListener('pointermove',e=>{if(paused||dialog.open)return;light.style.setProperty('--light-x',e.clientX+'px');light.style.setProperty('--light-y',e.clientY+'px');light.classList.add('on')});
+ document.documentElement.addEventListener('pointerleave',()=>light.classList.remove('on'));
+}

@@ -1,0 +1,13 @@
+{
+  "name": "jarvis-global-advisory",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "bash scripts/build.sh && node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.0"
+  }
+}

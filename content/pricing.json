@@ -1,0 +1,20 @@
+{
+ "individual":{"title":"Individual tax filing","unit":"per return","intro":"Choose a starting point for your return. We confirm the scope and final fee after reviewing your records.","plans":[
+ {"name":"Essential","price":49,"tag":"Wages and straightforward income","features":["Federal filing with one state","W-2, interest and dividend income","Dependent credit review","Filing review and e-file preparation"]},
+ {"name":"Plus","price":99,"tag":"Homeowners and investors","features":["Essential services included","Mortgage, charitable and state tax deductions","Stock sales and equity cost-basis review","Side income, one rental or one K-1","Withholding review"]},
+ {"name":"Premium","price":299,"tag":"Self-employment and complex income","features":["Plus services included","Schedule C expense review","Multiple rentals or K-1s","Crypto and employee equity transactions","Estimated payment planning"]},
+ {"name":"Custom","price":null,"tag":"International and complex returns","features":["Foreign income and accounts","Multiple states or residency changes","Extensive property and investment records","Amendments and prior-year filings"]}
+ ]},
+ "business":{"title":"Business tax filing","unit":"per year","intro":"Compare support by business structure. Your quote reflects the entities, owners and states involved.","plans":[
+ {"name":"Starter","price":250,"tag":"Sole proprietors and single-owner LLCs","features":["Schedule C preparation","Business expense review","Estimated payment discussion","State filing requirements review"]},
+ {"name":"Growth","price":499,"tag":"S corporations and partnerships","features":["Form 1120-S or 1065","Owner K-1 preparation","Owner compensation and distributions review","Basis and contractor records review"]},
+ {"name":"Scale Up","price":999,"tag":"Corporations and expanding businesses","features":["Corporate return preparation","Book-to-tax reconciliation","Multiple-state filing review","Foreign ownership reporting review"]},
+ {"name":"Custom","price":null,"tag":"Multiple entities and international operations","features":["Consolidated reporting needs","Foreign subsidiary considerations","Entity changes and transactions","Tailored advisory scope"]}
+ ]},
+ "bookkeeping":{"title":"Bookkeeping","unit":"per month","intro":"Monthly support for organized records and reports. Select the expense range closest to your business.","plans":[
+ {"name":"Essentials","price":149,"tag":"Monthly expenses up to $25,000","features":["Cash-basis recordkeeping","Monthly reconciliation","Profit and loss and balance sheet","Year-end reporting package"]},
+ {"name":"Core","price":349,"tag":"Monthly expenses up to $75,000","features":["Essentials services included","Cash or accrual recordkeeping","Invoice and bill tracking","Monthly reports and support"]},
+ {"name":"Growth","price":649,"tag":"Monthly expenses up to $200,000","features":["Core services included","Payroll administration","Accounts payable and receivable","Department reporting","Quarterly review discussion"]},
+ {"name":"Custom","price":null,"tag":"Larger or multi-entity businesses","features":["Controller or CFO advisory scope","Intercompany records","Inventory and cost accounting","Investor reporting"]}
+ ]}
+}
