@@ -3,6 +3,43 @@ import { head, put } from '@vercel/blob';
 const services = new Set(['personal', 'business', 'cross', 'planning', 'notice', 'review', 'bookkeeping']);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 
+async function syncInquiryToSheet(record) {
+  const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  const secret = process.env.GOOGLE_SHEET_WEBHOOK_SECRET;
+  if (!url || !secret) throw new Error('Sheet webhook is not configured');
+  const body = JSON.stringify({
+    secret,
+    submittedAt: record.created_at,
+    firstName: record.firstName,
+    lastName: record.lastName,
+    email: record.email,
+    phone: record.phone,
+    service: record.service,
+    situation: record.situation,
+    message: record.message,
+    plan: record.plan,
+    submissionId: record.id,
+  });
+  let lastError;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body,
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) throw new Error('Sheet webhook rejected the request');
+      const result = await response.json();
+      if (!result?.ok) throw new Error('Sheet webhook did not confirm the request');
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
 export default async function consultation(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -38,6 +75,13 @@ export default async function consultation(req, res) {
   } catch {
     // An interrupted response may be retried after storage already committed the first request.
     try { await head(path); } catch { return res.status(503).json({error: 'Unable to save request'}); }
+  }
+  try {
+    await syncInquiryToSheet(record);
+  } catch {
+    // Blob storage is already durable. Returning 503 lets the browser safely retry;
+    // both storage targets use the submission UUID to prevent duplicate records.
+    return res.status(503).json({error: 'Request saved, but confirmation is still processing. Please retry.'});
   }
   return res.status(201).json({reference: 'JGA-' + payload.token.slice(0, 8).toUpperCase()});
 }
