@@ -30,7 +30,8 @@ const footerInfo={
   ]},
   privacy:{title:'Privacy',sections:[
     ['Contact requests','The form stores your name, email address, phone number, chosen service, selected plan, situation, message, submission time and a reference so Jarvis can follow up. Keep tax documents, identification numbers and bank details out of this form.'],
-    ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.']
+    ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.'],
+    ['Tax estimates','Estimator entries stay in the page until you choose to submit them. With your consent, Jarvis stores your contact details, estimate inputs and results privately and sends a summary to the existing inquiry Google Sheet for follow-up. Downloaded reports are saved to your device.']
   ]}
 };
 function showFooterInfo(key){
