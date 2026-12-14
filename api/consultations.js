@@ -1,6 +1,7 @@
 import { head, put } from '@vercel/blob';
+import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';
 
-const services = new Set(['personal', 'business', 'cross', 'planning', 'notice', 'review', 'bookkeeping']);
+const services = new Set(['personal', 'business', 'cross', 'planning', 'notice', 'review', 'bookkeeping', 'foreign-reporting', 'indian-tax']);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 
 async function syncInquiryToSheet(record) {
@@ -68,8 +69,18 @@ export default async function consultation(req, res) {
   }
   if (payload.website) return res.status(400).json({error:'Unable to process request'});
   if (optional.phone && (!/^[+()0-9 .-]{7,30}$/.test(optional.phone) || optional.phone.replace(/\D/g,'').length < 7 || optional.phone.replace(/\D/g,'').length > 15)) return res.status(400).json({error:'Check your phone number'});
+  let estimator;
+  if (payload.estimator !== undefined) {
+    if (payload.estimatorConsent !== true || !optional.firstName || !optional.lastName || !optional.phone || optional.firstName.length + optional.lastName.length > 99) return res.status(400).json({error:'Complete your contact details and consent to share the estimate.'});
+    try { estimator = calculateEstimate(payload.estimator); }
+    catch (error) { return res.status(400).json({error:error.message}); }
+    optional.message = sheetSummary(estimator);
+    optional.situation = 'Tax estimator · 2026 · ' + estimator.input.mode;
+    optional.plan = 'Tax estimator: ' + estimator.input.mode;
+    if(payload.service !== 'planning') return res.status(400).json({error:'Invalid estimator service'});
+  }
   const path = 'consultations/' + payload.token + '.json';
-  const record = {...optional, id: payload.token, name, email, service: payload.service, created_at: new Date().toISOString()};
+  const record = {...optional, ...(estimator ? {estimator,estimatorConsent:true} : {}), id: payload.token, name, email, service: payload.service, created_at: new Date().toISOString()};
   try {
     await put(path, JSON.stringify(record), {access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json'});
   } catch {
