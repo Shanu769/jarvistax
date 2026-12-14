@@ -1,5 +1,17 @@
 # Jarvis tax estimators
 
+## Current deployment and integration status — December 14, 2026
+
+The estimator is live on the existing Jarvis website. Production deployment `dpl_9vo1cY7acRuRZspCMvpia8zAiER7` is READY, with code commit `836bfb5fc03e6ed62068beb00dbebd778bf8a8f9`. Public estimator HTML, JS and shared engine return 200 with correct MIME types. Live browser verification produced the expected $1,230 federal refund for a synthetic single-filer $80,000 W-2 / $10,000 payments scenario.
+
+Local verification passed 19 calculation/API tests, 35 estimator layouts across seven widths, seven mocked submit/download workflows, PDF parsing, automated WCAG A/AA checks on all three steps, 54 existing-page responsive checks, and internal-link/schema checks.
+
+**The live Google Sheet delivery is blocked and is not verified complete.** Two clearly labeled synthetic integration requests were durably saved privately but returned 503 because the existing Apps Script endpoint returned HTML rather than JSON. Longer timeouts did not fix it. Safe server logs show a JSON SyntaxError; no credentials or client fields are logged. The second test submission ID is `33c971aa-58a8-4e4f-8aa6-ae5c5de39891`; its synthetic retry payload is in temporary QA storage only. Do not create more duplicate test leads; reuse the submission UUID when retrying after repair.
+
+The existing Sheet opens in the browser as `shanmukhshanu769@gmail.com`. Opening Apps Script through Extensions showed an account-related error, then selected `dreamscriptmusic@gmail.com` and required fresh sign-in. Ownership of the script has not been established. Automatic approval review rejected requesting that account's password because it differs from the authorized Sheet account. No credential prompt was sent, and the mismatched sign-in tab was closed. The owner has been asked which account owns the web app. A separate Google Drive connector reconnection request is also pending.
+
+Next: establish the authorized script-owning account, inspect the existing `doPost` deployment/error and Sheet access, repair without broadening sharing, retry the same QA UUID, and verify the complete result-table row in Inquiries. Do not claim automatic Sheet sync works until that succeeds. The website currently reports a delayed-confirmation error if Sheet sync fails; PDF unlocking requires confirmed submission. Existing records and Sheet sharing were not changed.
+
 Integrated route: `/resources/tax-estimators`. Detailed mode: `?mode=detailed`.
 Resources order: Tax Estimators, Refund & Payment Center, Blogs.
 
