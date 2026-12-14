@@ -97,11 +97,22 @@ document.addEventListener('click',e=>{
 });
 dialog.addEventListener('close',()=>document.body.style.overflow='');
 const menu=$('.menubtn'),nav=$('nav');
-menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
+nav.id='main-navigation';menu.setAttribute('aria-controls',nav.id);
+const mobileActions=document.createElement('div');mobileActions.className='nav-mobile-actions';
+mobileActions.innerHTML='<button class="pill dark consult" type="button">Get in touch</button><a class="pill book" href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Book a consultation</a>';
+nav.append(mobileActions);
+function closeMenu(){
+ nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');menu.textContent='☰';
+ for(const button of nav.querySelectorAll('.expand-nav')){button.setAttribute('aria-expanded','false');button.closest('.navgroup').classList.remove('expanded')}
+}
+menu.onclick=()=>{const open=!nav.classList.contains('open');closeMenu();if(open){nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu');menu.textContent='×'}};
+nav.addEventListener('click',e=>{if(e.target.closest('a,.consult'))closeMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()});
+matchMedia('(min-width:1181px)').addEventListener('change',closeMenu);
 for(const button of document.querySelectorAll('.expand-nav')){
  button.onclick=()=>{const group=button.closest('.navgroup'),open=group.classList.toggle('expanded');button.setAttribute('aria-expanded',String(open))};
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');for(const b of document.querySelectorAll('.expand-nav')){b.setAttribute('aria-expanded','false');b.closest('.navgroup').classList.remove('expanded')}if(results)results.hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const wasOpen=nav.classList.contains('open');closeMenu();if(wasOpen)menu.focus();if(results)results.hidden=true}});
 function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('.theme').textContent=dark?'☾':'☼';$('.theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
 setTheme(stored('theme')==='dark');$('.theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);save('theme',dark?'dark':'light')};
 if(query){
@@ -161,7 +172,7 @@ if(hero){
  hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>60)render(active+(dx<0?1:-1))},{passive:true});
  const sync=()=>{document.body.classList.toggle('paused',paused);$('.motion').setAttribute('aria-pressed',String(paused));$('.motion').ariaLabel=paused?'Play animations':'Pause animations';$('.motion').textContent=paused?'▷':'Ⅱ'};
  $('.motion').onclick=()=>{paused=!paused;save('pause',paused?'1':'0');sync()};sync();
- setInterval(()=>{if(!paused&&!document.hidden&&!dialog.open)render(active+1)},2000);
+ setInterval(()=>{if(!paused&&!document.hidden&&!dialog.open)render(active+1)},matchMedia('(max-width:680px)').matches?6000:4500);
  let taskIndex=0;setInterval(()=>{if(paused||dialog.open)return;taskIndex=(taskIndex+1)%6;const s=services[taskIndex];$('#current-task').textContent=guide[s.id].phrase;$('#current-task').dataset.service=s.id},3800);
 }
 reduce.addEventListener('change',e=>{if(e.matches){paused=true;document.body.classList.add('paused')}});
