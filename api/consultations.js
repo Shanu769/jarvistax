@@ -1,5 +1,6 @@
 import { head, put } from '@vercel/blob';
 import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';
+export const maxDuration = 60;
 
 const services = new Set(['personal', 'business', 'cross', 'planning', 'notice', 'review', 'bookkeeping', 'foreign-reporting', 'indian-tax']);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
@@ -28,9 +29,9 @@ async function syncInquiryToSheet(record) {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body,
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(20000),
       });
-      if (!response.ok) throw new Error('Sheet webhook rejected the request');
+      if (!response.ok) throw new Error('Sheet webhook HTTP ' + response.status);
       const result = await response.json();
       if (!result?.ok) throw new Error('Sheet webhook did not confirm the request');
       return;
@@ -89,9 +90,10 @@ export default async function consultation(req, res) {
   }
   try {
     await syncInquiryToSheet(record);
-  } catch {
+  } catch (error) {
     // Blob storage is already durable. Returning 503 lets the browser safely retry;
     // both storage targets use the submission UUID to prevent duplicate records.
+    console.error('Inquiry sheet sync failed', {type:error?.name||'Error',reason:/^Sheet webhook HTTP \d+$/.test(error?.message)?error.message:error?.name==='TimeoutError'?'Sheet request timed out':'Sheet response was not confirmed'});
     return res.status(503).json({error: 'Request saved, but confirmation is still processing. Please retry.'});
   }
   return res.status(201).json({reference: 'JGA-' + payload.token.slice(0, 8).toUpperCase()});
