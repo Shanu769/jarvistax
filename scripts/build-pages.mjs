@@ -1,6 +1,8 @@
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 const settings=await read('content/settings.json'),catalog=await read('content/catalog.json'),pricing=await read('content/pricing.json');
+// Keep the current working hostname until the custom domain is live and verified.
+const siteUrl=new URL(process.env.SITE_URL||settings.siteUrl||'https://jarvistax.vercel.app').origin;
 await rm('ui/resources/blogs',{recursive:true,force:true});
 await rm('ui/resources/filing-checklist.html',{force:true});
 await rm('ui/how-it-works.html',{force:true});
@@ -11,7 +13,13 @@ const links={services:'/services',pricing:'/pricing',checklist:'/resources/blogs
 for(const [old,url] of Object.entries(links))template=template.replaceAll('href="#'+old+'"','href="'+url+'"');
 const mega=Object.entries(catalog).filter(([id])=>id!=='bookkeeping').map(([id,s])=>'<a href="/services/'+id+'"><b>'+esc(s.name)+'</b><small>'+esc(s.intro)+'</small></a>').join('')+'<a class="mega-all" href="/services"><b>View all service pages</b><small>Tax filing, reporting, planning and bookkeeping.</small></a>';
 const resources='<a href="/resources/blogs"><b>Blogs</b><small>Detailed Jarvis tax guides and worked examples.</small></a><a href="/resources/refund-payments"><b>Refund &amp; Payment Center</b><small>Official federal and state gateways.</small></a>';
-template=template.replace(/<nav aria-label="Main">.*?<\/nav>/s,'<nav aria-label="Main"><div class="navgroup"><a href="/services">Services</a><button class="expand-nav" aria-expanded="false" aria-controls="service-menu" aria-label="Expand services"><span class="chevron" aria-hidden="true"></span></button><div id="service-menu" class="mega">'+mega+'</div></div><a href="/pricing">Pricing</a><div class="navgroup"><a href="/resources">Resources</a><button class="expand-nav" aria-expanded="false" aria-controls="resource-menu" aria-label="Expand resources"><span class="chevron" aria-hidden="true"></span></button><div id="resource-menu" class="mega resource-menu">'+resources+'</div></div><a href="/contact">Contact us</a><a href="/about">About us</a></nav>');
+template=template.replace(/<nav aria-label="Main">.*?<\/nav>/s,'<nav aria-label="Main"><div class="navgroup"><a href="/services">Services</a><button class="expand-nav" aria-expanded="false" aria-controls="service-menu" aria-label="Expand services"><span class="chevron" aria-hidden="true"></span></button><div id="service-menu" class="mega">'+mega+'</div></div><a href="/pricing">Pricing</a><div class="navgroup"><a href="/resources">Resources</a><button class="expand-nav" aria-expanded="false" aria-controls="resource-menu" aria-label="Expand resources"><span class="chevron" aria-hidden="true"></span></button><div id="resource-menu" class="mega resource-menu">'+resources+'</div></div><a href="/about">About us</a><a href="/contact">Contact us</a></nav>');
+template=template.replace('<button data-check="business">Records to gather</button>','<a href="/services/bookkeeping">Records to gather</a>');
+template=template.replaceAll('<span class="monogram">','<span class="monogram" aria-hidden="true">');
+template=template.replaceAll('aria-label="Jarvis Global Advisory home"','title="Jarvis Global Advisory home"');
+for(const [key,label] of [['privacy','Privacy Policy'],['terms','Terms &amp; Conditions'],['disclaimer','Disclaimer']]){
+ template=template.replace('<button data-info="'+key+'">'+label+'</button>','<a href="/'+key+'">'+label+'</a>');
+}
 template=template.replaceAll('info@jarvistax.co',settings.email).replaceAll('https://cal.com/shanmukh-kondaveeti-e4xa4k/30min',settings.booking);
 template=template.replace('<script defer src="/interact.js"></script>','<script defer src="/app.js"></script>');
 const head=template.slice(0,template.indexOf('<main id="main">'));
@@ -20,6 +28,24 @@ const page=(title,content)=>head.replace(/<title>.*?<\/title>/,'<title>'+esc(tit
 const intro=(label,title,copy)=>'<section class="section page-intro"><a class="breadcrumb" href="/">Home</a><div class="eyebrow">'+label+'</div><h1>'+title+'</h1><p>'+copy+'</p></section>';
 const cta='<section class="section"><div class="call-banner"><div><h2>Let’s talk through your next step.</h2><p>Bring your questions and a summary of your situation.</p><div class="cta-pair"><button class="pill consult">Get in touch</button>'+booking+'</div></div><ul><li>Choose the right service</li><li>Discuss your records and deadlines</li><li>Confirm the scope and quote</li></ul></div></section>';
 const routes={};
+// Publish the existing footer information unchanged at accessible, linkable URLs.
+const legal={
+ privacy:{title:'Privacy',sections:[
+  ['Contact requests','The form stores your name, email address, phone number, chosen service, selected plan, situation, message, submission time and a reference so Jarvis can follow up. Keep tax documents, identification numbers and bank details out of this form.'],
+  ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.']
+ ]},
+ terms:{title:'Terms and conditions',sections:[
+  ['Using this website','The service descriptions and educational resources provide general information. Your advisor will discuss the work, fee and engagement terms for your situation before you proceed.'],
+  ['Requests and appointments','The request form asks for a follow-up. A scheduled introductory call is a conversation about your needs. Sending a request or booking a call does not file a return or extend a deadline.']
+ ]},
+ disclaimer:{title:'Disclaimer',sections:[
+  ['Website information','The service descriptions and educational resources on this site are for general information. Individual advice depends on your facts, documents and the tax year involved.'],
+  ['Filing and notice deadlines','If you have a filing deadline or a notice with a response date, raise it with your advisor. An inquiry or calendar booking does not submit documents to a tax authority.']
+ ]}
+};
+for(const [key,info] of Object.entries(legal)){
+ routes['/'+key]=page(info.title,'<section class="section page-intro"><a class="breadcrumb" href="/">Home</a><h1>'+info.title+'</h1></section><article class="section legal-copy">'+info.sections.map(([title,copy])=>'<section><h2>'+title+'</h2><p>'+copy+'</p></section>').join('')+'</article>');
+}
 const tiles=Object.entries(catalog).map(([id,s])=>'<a class="service-tile" data-category="'+(id==='foreign-reporting'||id==='indian-tax'?'cross':id==='bookkeeping'?'business':id)+'" href="/services/'+id+'"><h3>'+esc(s.name)+'</h3><p>'+esc(s.intro)+'</p><span>Explore service</span></a>').join('');
 routes['/services']=page('Services',intro('SERVICES','Support for every stage.','Explore individual, business, cross-border and bookkeeping support.')+'<section class="section tile-grid">'+tiles+'</section>'+cta);
 for(const [id,s] of Object.entries(catalog)){
@@ -53,14 +79,58 @@ home=home.replace(/<section id="pricing"[\s\S]*?(?=<section id="contact")/,'<sec
 home=home.replace('<div class="hero-inner">','<div class="hero-inner"><div class="slides">').replace('<div class="taskline">','<p id="hero-description">US tax filing, business support and bookkeeping for your next step.</p></div><div class="taskline">');
 home=home.replace('<div id="cards" class="cards"></div>','<div class="tile-grid">'+tiles+'</div>');
 home=home.replace(/<section id="checklist"[\s\S]*?(?=<section id="process")/,'').replace(/<section id="process"[\s\S]*?(?=<section id="about")/,'');
-const trustItems='<span>★★★★★ Client-focused support</span><span>Clear service scope</span><span>Upfront pricing</span><span>Secure inquiry process</span><span>Secure documentation</span><span>Official IRS portal links</span>';
+const trustItems='<span>Client-focused support</span><span>Clear service scope</span><span>Upfront pricing</span><span>Secure inquiry process</span><span>Secure documentation</span><span>Official IRS portal links</span>';
 home=home.replace('<section id="services"','<div class="trust-strip" aria-label="Jarvis service commitments"><div class="trust-track"><div class="trust-set">'+trustItems+'</div><div class="trust-set" aria-hidden="true">'+trustItems+'</div></div></div><section id="services"');
-routes['/']=page('US tax & advisory',home+cta);
+const audiences=[['Individual tax filing','/services/individual'],['NRIs','/services/foreign-reporting'],['Business','/services/business'],['Green card holders','/services/individual']];
+home=home.replace('<section id="services"','<section class="section audience-section" aria-labelledby="audience-title"><h2 id="audience-title">Who we serve</h2><div class="audience-links">'+audiences.map(([label,url])=>'<a class="pill outline" href="'+url+'">'+label+'</a>').join('')+'</div></section><section id="services"');
+const homeContact=home.match(/<section id="contact"[\s\S]*?<\/section>/)?.[0]||'';
+home=home.replace(homeContact,'');
+const homeResources='<section class="section home-resources"><div class="eyebrow">RESOURCES</div><h2>Tax resources.</h2><div class="resource-hub"><a class="resource-feature" href="/resources/blogs"><span>01</span><div><h3>Blogs</h3><p>Detailed Jarvis tax guides and worked examples.</p><b>Explore all blogs</b></div></a><a class="resource-feature" href="/resources/refund-payments"><span>02</span><div><h3>Refund &amp; Payment Center</h3><p>Official federal and state gateways.</p><b>Open the center</b></div></a></div></section>';
+home=home.replace('<section class="section faq">',homeResources+'<section class="section faq">');
+routes['/']=page('US Tax Filing & US–India Tax Advisory | Jarvis',home+homeContact);
+const canonicalRoute=route=>route==='/services/accounting'?'/services/bookkeeping':route==='/pricing/individual'?'/pricing':route;
+const plain=html=>html.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+const jsonLd=data=>JSON.stringify(data).replace(/</g,'\\u003c');
+const pageName=route=>plain(routes[route].match(/<title>(.*?)<\/title>/s)[1].replace(' · Jarvis Global Advisory',''));
+const descriptions={
+ '/':'US tax filing and US–India tax advisory for individuals, NRIs, businesses and green card holders. Individual filing from $49. Book a free consultation.',
+ '/services':'Explore individual tax filing, business returns, foreign reporting, Indian tax filing and bookkeeping services from Jarvis Global Advisory.',
+ '/pricing':'Compare Essential, Plus, Premium and Custom individual filing plans. Starting prices from $49, with scope and fees confirmed before work.',
+ '/resources':'Explore Jarvis tax blogs and official federal and state refund, payment and online-account gateways.',
+ '/resources/blogs':'Browse Jarvis tax guides for individuals, businesses and US–India tax situations. Search topics and open each guide for its explanation and references.',
+ '/resources/refund-payments':'Find official IRS and state portals to check tax refunds, make payments and access your online tax accounts.',
+ '/contact':'Contact Jarvis Global Advisory about your filing year, deadline and service needs, request a personalized quote or book a free 30-minute consultation.',
+ '/about':'Learn about Jarvis Global Advisory and its approach to US tax filing, business compliance, foreign reporting, India tax support and bookkeeping.'
+};
+const organization={'@type':'Organization','@id':siteUrl+'/#organization',name:'Jarvis Global Advisory',alternateName:'Jarvis Tax',url:siteUrl+'/',email:settings.email};
+const website={'@type':'WebSite','@id':siteUrl+'/#website',url:siteUrl+'/',name:'Jarvis Global Advisory',alternateName:['Jarvis Tax','Jarvis'],publisher:{'@id':organization['@id']},inLanguage:'en'};
 for(const [route,html] of Object.entries(routes)){
- const file=route==='/'?'ui/index.html':'ui'+route+'.html';await mkdir(file.slice(0,file.lastIndexOf('/')),{recursive:true});await writeFile(file,html.replace('</head>','<link rel="canonical" href="https://jarvistax.vercel.app'+route+'"></head>'));
+ const canonical=canonicalRoute(route),url=siteUrl+canonical;
+ const article=blogs.find(b=>route==='/resources/blogs/'+b.slug);
+ const service=route.startsWith('/services/')?catalog[route.split('/').pop()]:null;
+ const price=route.startsWith('/pricing/')?pricing[route.split('/').pop()]:null;
+ const title=route==='/'?'US Tax Filing & US–India Tax Advisory | Jarvis':pageName(route)+' · Jarvis Global Advisory';
+ const description=descriptions[canonical]||article?.summary||service?.intro||price?.intro||(legal[route.slice(1)]?.sections[0][1])||plain(html.match(/<main[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/)?.[1]||pageName(route));
+ const webpage={'@type':'WebPage','@id':url+'#webpage',url,name:title,description,isPartOf:{'@id':website['@id']},inLanguage:'en'};
+ const graph=[organization,website,webpage];
+ if(route!=='/'){
+  const ancestors=['/'];
+  if(route.startsWith('/services/'))ancestors.push('/services');
+  if(route.startsWith('/pricing/')&&canonical!=='/pricing')ancestors.push('/pricing');
+  if(route.startsWith('/resources/'))ancestors.push('/resources');
+  if(article)ancestors.push('/resources/blogs');
+  ancestors.push(canonical);
+  graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:ancestors.map((path,i)=>({'@type':'ListItem',position:i+1,name:path==='/'?'Home':pageName(path),item:siteUrl+path}))});
+  webpage.breadcrumb={'@id':url+'#breadcrumbs'};
+ }
+ if(service)graph.push({'@type':'Service','@id':url+'#service',name:service.name,description:service.intro,url,provider:{'@id':organization['@id']}});
+ if(article)graph.push({'@type':'Article','@id':url+'#article',headline:article.title,description:article.summary,articleSection:article.category,author:{'@id':organization['@id']},publisher:{'@id':organization['@id']},mainEntityOfPage:{'@id':webpage['@id']},inLanguage:'en'});
+ const meta='<link rel="canonical" href="'+esc(url)+'"><meta property="og:site_name" content="Jarvis Global Advisory"><meta property="og:type" content="'+(article?'article':'website')+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><script type="application/ld+json">'+jsonLd({'@context':'https://schema.org','@graph':graph})+'</script>';
+ const output=html.replace(/<title>.*?<\/title>/,'<title>'+esc(title)+'</title>').replace(/name="description" content="[^"]*"/,'name="description" content="'+esc(description)+'"').replace('</head>',meta+'</head>');
+ const file=route==='/'?'ui/index.html':'ui'+route+'.html';await mkdir(file.slice(0,file.lastIndexOf('/')),{recursive:true});await writeFile(file,output);
 }
 await writeFile('ui/settings.json',JSON.stringify(settings));
-await writeFile('ui/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(routes).map(r=>'<url><loc>https://jarvistax.vercel.app'+r+'</loc></url>').join('')+'</urlset>');
+await writeFile('ui/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(routes).filter(r=>canonicalRoute(r)===r).map(r=>'<url><loc>'+esc(siteUrl+r)+'</loc></url>').join('')+'</urlset>');
 console.log('Built '+Object.keys(routes).length+' pages');
 
-await writeFile('ui/robots.txt','User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://jarvistax.vercel.app/sitemap.xml\n');
+await writeFile('ui/robots.txt','User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+siteUrl+'/sitemap.xml\n');
