@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {calculateEstimate,sheetSummary} from '../ui/tax-engine.mjs';
-const source=(await readFile(new URL('../api/consultations.js',import.meta.url),'utf8')).replace("import { head, put } from '@vercel/blob';",'').replace("import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';",'').replace('export default async function','return async function');
+const source=(await readFile(new URL('../api/consultations.js',import.meta.url),'utf8')).replace("import { head, put } from '@vercel/blob';",'').replace("import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';",'').replace('export const maxDuration = 60;','').replace('export default async function','return async function');
 const base={name:'QA Example',firstName:'QA',lastName:'Example',email:'qa@example.com',phone:'+1 202 555 0143',service:'bookkeeping',plan:'bookkeeping:Core',situation:'Business owner',message:'Automated validation only',token:'90902bcd-322a-4e2f-8ff3-882a2fddce10'};
 async function request(payload,put=async()=>{},head=async()=>{},extra={}){
  const handler=new Function('put','head','calculateEstimate','sheetSummary',source)(put,head,calculateEstimate,sheetSummary);
