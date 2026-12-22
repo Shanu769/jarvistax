@@ -1,0 +1,666 @@
+{
+  "acct": {
+    "label": "IRS · Online account for individuals",
+    "url": "https://www.irs.gov/payments/your-online-account"
+  },
+  "ais": {
+    "label": "India · Annual Information Statement",
+    "url": "https://www.incometax.gov.in/iec/foportal/ais-faq"
+  },
+  "audit": {
+    "label": "IRS · IRS audits",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
+  },
+  "bras": {
+    "label": "IRS · Form 15620 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-pdf/f15620.pdf"
+  },
+  "ca": {
+    "label": "California · Part-year residents",
+    "url": "https://www.ftb.ca.gov/file/personal/residency-status/part-year-and-nonresident.html"
+  },
+  "charity": {
+    "label": "IRS · 2026 gifts for nonitemizers",
+    "url": "https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize"
+  },
+  "child": {
+    "label": "IRS · Child Tax Credit and Credit for Other Dependents",
+    "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit"
+  },
+  "close": {
+    "label": "IRS · Closing a business",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/closing-a-business"
+  },
+  "comparison": {
+    "label": "IRS · Comparison of Form 8938 and FBAR requirements",
+    "url": "https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements"
+  },
+  "convert": {
+    "label": "IRS · After-tax retirement rollovers",
+    "url": "https://www.irs.gov/retirement-plans/rollovers-of-after-tax-contributions-in-retirement-plans"
+  },
+  "cred": {
+    "label": "IRS · Child and Dependent Care Credit information",
+    "url": "https://www.irs.gov/credits-deductions/individuals/child-and-dependent-care-credit-information"
+  },
+  "ct": {
+    "label": "IRS · Married couples in business",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/married-couples-in-business"
+  },
+  "da": {
+    "label": "IRS · Form 1099-DA broker reporting",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/form-1099-da-broker-reporting"
+  },
+  "digital": {
+    "label": "IRS · Digital assets",
+    "url": "https://www.irs.gov/filing/digital-assets"
+  },
+  "dollar": {
+    "label": "IRS · Yearly average currency exchange rates",
+    "url": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates"
+  },
+  "duty": {
+    "label": "IRS · Student payroll taxes",
+    "url": "https://www.irs.gov/individuals/international-taxpayers/foreign-student-liability-for-social-security-and-medicare-taxes"
+  },
+  "efile": {
+    "label": "IRS · File your tax return",
+    "url": "https://www.irs.gov/filing/e-file-options"
+  },
+  "eitc": {
+    "label": "IRS · Earned income and Earned Income Tax Credit (EITC) tables",
+    "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+  },
+  "energy": {
+    "label": "IRS · Energy Efficient Home Improvement Credit",
+    "url": "https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit"
+  },
+  "es": {
+    "label": "IRS · Estimated taxes",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+  },
+  "ev": {
+    "label": "IRS · New clean vehicle credit",
+    "url": "https://www.irs.gov/credits-deductions/credits-for-new-clean-vehicles-purchased-in-2023-or-after"
+  },
+  "expat": {
+    "label": "IRS · Departing alien clearance (Sailing permit)",
+    "url": "https://www.irs.gov/individuals/international-taxpayers/departing-alien-clearance-sailing-permit"
+  },
+  "f8332": {
+    "label": "IRS · Form 8332 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-pdf/f8332.pdf"
+  },
+  "f8843": {
+    "label": "IRS · Form 8843 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-pdf/f8843.pdf"
+  },
+  "family": {
+    "label": "IRS · Family employees",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/family-help"
+  },
+  "fb": {
+    "label": "IRS · Report of Foreign Bank and Financial Accounts (FBAR)",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar"
+  },
+  "fincen": {
+    "label": "FinCEN · Beneficial ownership rules",
+    "url": "https://www.fincen.gov/boi"
+  },
+  "gig": {
+    "label": "IRS · Gig economy tax center",
+    "url": "https://www.irs.gov/businesses/gig-economy-tax-center"
+  },
+  "hsa": {
+    "label": "IRS · 2026 HSA limits",
+    "url": "https://www.irs.gov/irb/2025-21_IRB"
+  },
+  "i1040gi": {
+    "label": "IRS · Form 1040 instructions",
+    "url": "https://www.irs.gov/instructions/i1040gi"
+  },
+  "i1040nr": {
+    "label": "IRS · Instructions for Form 1040-NR",
+    "url": "https://www.irs.gov/instructions/i1040nr"
+  },
+  "i1040sb": {
+    "label": "IRS · Instructions for Schedule B (Form 1040)",
+    "url": "https://www.irs.gov/instructions/i1040sb"
+  },
+  "i1040sc": {
+    "label": "IRS · Instructions for Schedule C (Form 1040)",
+    "url": "https://www.irs.gov/instructions/i1040sc"
+  },
+  "i1040sca": {
+    "label": "IRS · Instructions for Schedule A (Form 1040)",
+    "url": "https://www.irs.gov/instructions/i1040sca"
+  },
+  "i1040sd": {
+    "label": "IRS · Instructions for Schedule D (Form 1040)",
+    "url": "https://www.irs.gov/instructions/i1040sd"
+  },
+  "i1040se": {
+    "label": "IRS · Instructions for Schedule E (Form 1040)",
+    "url": "https://www.irs.gov/instructions/i1040se"
+  },
+  "i1040x": {
+    "label": "IRS · Instructions for Form 1040-X",
+    "url": "https://www.irs.gov/instructions/i1040x"
+  },
+  "i1042s": {
+    "label": "IRS · Instructions for Form 1042-S",
+    "url": "https://www.irs.gov/instructions/i1042s"
+  },
+  "i1045": {
+    "label": "IRS · Instructions for Form 1045",
+    "url": "https://www.irs.gov/instructions/i1045"
+  },
+  "i1065": {
+    "label": "IRS · Instructions for Form 1065",
+    "url": "https://www.irs.gov/instructions/i1065"
+  },
+  "i1098et": {
+    "label": "IRS · Instructions for Forms 1098-E and 1098-T",
+    "url": "https://www.irs.gov/instructions/i1098et"
+  },
+  "i1099da": {
+    "label": "IRS · Instructions for Form 1099-DA",
+    "url": "https://www.irs.gov/instructions/i1099da"
+  },
+  "i1099mec": {
+    "label": "IRS · Instructions for Forms 1099-MISC and 1099-NEC",
+    "url": "https://www.irs.gov/instructions/i1099mec"
+  },
+  "i1099r": {
+    "label": "IRS · Instructions for Forms 1099-R and 5498",
+    "url": "https://www.irs.gov/instructions/i1099r"
+  },
+  "i1116": {
+    "label": "IRS · Instructions for Form 1116",
+    "url": "https://www.irs.gov/instructions/i1116"
+  },
+  "i1120": {
+    "label": "IRS · Instructions for Form 1120",
+    "url": "https://www.irs.gov/instructions/i1120"
+  },
+  "i1120s": {
+    "label": "IRS · Instructions for Form 1120-S",
+    "url": "https://www.irs.gov/instructions/i1120s"
+  },
+  "i2210": {
+    "label": "IRS · Instructions for Form 2210",
+    "url": "https://www.irs.gov/instructions/i2210"
+  },
+  "i2441": {
+    "label": "IRS · Instructions for Form 2441",
+    "url": "https://www.irs.gov/instructions/i2441"
+  },
+  "i2553": {
+    "label": "IRS · Instructions for Form 2553",
+    "url": "https://www.irs.gov/instructions/i2553"
+  },
+  "i2555": {
+    "label": "IRS · Instructions for Form 2555",
+    "url": "https://www.irs.gov/instructions/i2555"
+  },
+  "i3520": {
+    "label": "IRS · Instructions for Form 3520",
+    "url": "https://www.irs.gov/instructions/i3520"
+  },
+  "i3921": {
+    "label": "IRS · Instructions for Forms 3921 and 3922",
+    "url": "https://www.irs.gov/instructions/i3921"
+  },
+  "i4562": {
+    "label": "IRS · Instructions for Form 4562",
+    "url": "https://www.irs.gov/instructions/i4562"
+  },
+  "i4868": {
+    "label": "IRS · Form 4868 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-pdf/f4868.pdf"
+  },
+  "i5329": {
+    "label": "IRS · Instructions for Form 5329",
+    "url": "https://www.irs.gov/instructions/i5329"
+  },
+  "i5471": {
+    "label": "IRS · Instructions for Form 5471",
+    "url": "https://www.irs.gov/instructions/i5471"
+  },
+  "i5472": {
+    "label": "IRS · Instructions for Form 5472",
+    "url": "https://www.irs.gov/instructions/i5472"
+  },
+  "i6251": {
+    "label": "IRS · Instructions for Form 6251",
+    "url": "https://www.irs.gov/instructions/i6251"
+  },
+  "i7004": {
+    "label": "IRS · Instructions for Form 7004",
+    "url": "https://www.irs.gov/instructions/i7004"
+  },
+  "i709": {
+    "label": "IRS · Instructions for Form 709",
+    "url": "https://www.irs.gov/instructions/i709"
+  },
+  "i7203": {
+    "label": "IRS · Instructions for Form 7203",
+    "url": "https://www.irs.gov/instructions/i7203"
+  },
+  "i8283": {
+    "label": "IRS · Instructions for Form 8283",
+    "url": "https://www.irs.gov/instructions/i8283"
+  },
+  "i843": {
+    "label": "IRS · Instructions for Form 843",
+    "url": "https://www.irs.gov/instructions/i843"
+  },
+  "i8606": {
+    "label": "IRS · Instructions for Form 8606",
+    "url": "https://www.irs.gov/instructions/i8606"
+  },
+  "i8615": {
+    "label": "IRS · Instructions for Form 8615",
+    "url": "https://www.irs.gov/instructions/i8615"
+  },
+  "i8621": {
+    "label": "IRS · Instructions for Form 8621",
+    "url": "https://www.irs.gov/instructions/i8621"
+  },
+  "i8812": {
+    "label": "IRS · Instructions for Schedule 8812 (Form 1040)",
+    "url": "https://www.irs.gov/instructions/i1040s8"
+  },
+  "i8824": {
+    "label": "IRS · Instructions for Form 8824",
+    "url": "https://www.irs.gov/instructions/i8824"
+  },
+  "i8829": {
+    "label": "IRS · Instructions for Form 8829",
+    "url": "https://www.irs.gov/instructions/i8829"
+  },
+  "i8833": {
+    "label": "IRS · Form 8833 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-pdf/f8833.pdf"
+  },
+  "i8839": {
+    "label": "IRS · Instructions for Form 8839",
+    "url": "https://www.irs.gov/instructions/i8839"
+  },
+  "i8858": {
+    "label": "IRS · Instructions for Form 8858",
+    "url": "https://www.irs.gov/instructions/i8858"
+  },
+  "i8863": {
+    "label": "IRS · Instructions for Form 8863",
+    "url": "https://www.irs.gov/instructions/i8863"
+  },
+  "i8865": {
+    "label": "IRS · Instructions for Form 8865",
+    "url": "https://www.irs.gov/instructions/i8865"
+  },
+  "i8889": {
+    "label": "IRS · Instructions for Form 8889",
+    "url": "https://www.irs.gov/instructions/i8889"
+  },
+  "i8938": {
+    "label": "IRS · Instructions for Form 8938",
+    "url": "https://www.irs.gov/instructions/i8938"
+  },
+  "i8949": {
+    "label": "IRS · Instructions for Form 8949",
+    "url": "https://www.irs.gov/instructions/i8949"
+  },
+  "i8959": {
+    "label": "IRS · Instructions for Form 8959",
+    "url": "https://www.irs.gov/instructions/i8959"
+  },
+  "i8960": {
+    "label": "IRS · Instructions for Form 8960",
+    "url": "https://www.irs.gov/instructions/i8960"
+  },
+  "i8962": {
+    "label": "IRS · Instructions for Form 8962",
+    "url": "https://www.irs.gov/instructions/i8962"
+  },
+  "i8990": {
+    "label": "IRS · Instructions for Form 8990",
+    "url": "https://www.irs.gov/instructions/i8990"
+  },
+  "i8995": {
+    "label": "IRS · Instructions for Form 8995",
+    "url": "https://www.irs.gov/instructions/i8995"
+  },
+  "i8995a": {
+    "label": "IRS · Instructions for Form 8995-A",
+    "url": "https://www.irs.gov/instructions/i8995a"
+  },
+  "i941": {
+    "label": "IRS · Instructions for Form 941",
+    "url": "https://www.irs.gov/instructions/i941"
+  },
+  "ip": {
+    "label": "IRS · Get an identity protection PIN",
+    "url": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin"
+  },
+  "itin": {
+    "label": "IRS · Individual taxpayer identification number (ITIN)",
+    "url": "https://www.irs.gov/tin/itin/individual-taxpayer-identification-number-itin"
+  },
+  "itr": {
+    "label": "India · ITR-2 FAQ",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-2/itr-2-faqs"
+  },
+  "iw2w3": {
+    "label": "IRS · General Instructions for Forms W-2 and W-3",
+    "url": "https://www.irs.gov/instructions/iw2w3"
+  },
+  "k": {
+    "label": "IRS · Understanding your Form 1099-K",
+    "url": "https://www.irs.gov/businesses/understanding-your-form-1099-k"
+  },
+  "miss": {
+    "label": "IRS · If you don’t get a W-2 or your W-2 is wrong",
+    "url": "https://www.irs.gov/filing/if-you-dont-get-a-w-2-or-your-w-2-is-wrong"
+  },
+  "nec": {
+    "label": "IRS · When to file a 1099",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return"
+  },
+  "newret": {
+    "label": "IRS · 2026 retirement limits",
+    "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+  },
+  "newyear": {
+    "label": "IRS · 2026 inflation adjustments",
+    "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+  },
+  "nor": {
+    "label": "India · Residence and transition rules (PDF)",
+    "url": "https://www.incometaxindia.gov.in/documents/81799/11848482/Updated-FQAs-on-Interplay%26Transitions.pdf#page=88"
+  },
+  "notice": {
+    "label": "IRS · Understanding your CP2000 series notice",
+    "url": "https://www.irs.gov/individuals/understanding-your-cp2000-notice"
+  },
+  "nresident": {
+    "label": "IRS · Estate tax for nonresidents",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax-for-nonresidents-not-citizens-of-the-united-states"
+  },
+  "nri": {
+    "label": "India · Nonresident filing",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-0"
+  },
+  "ny": {
+    "label": "New York · Residency and work locations",
+    "url": "https://www.tax.ny.gov/pit/file/nonresident-faqs.htm"
+  },
+  "offer": {
+    "label": "IRS · Offer in compromise",
+    "url": "https://www.irs.gov/payments/offer-in-compromise"
+  },
+  "p15": {
+    "label": "IRS · Publication 15",
+    "url": "https://www.irs.gov/publications/p15"
+  },
+  "p15b": {
+    "label": "IRS · Publication 15B",
+    "url": "https://www.irs.gov/publications/p15b"
+  },
+  "p334": {
+    "label": "IRS · Publication 334",
+    "url": "https://www.irs.gov/publications/p334"
+  },
+  "p463": {
+    "label": "IRS · Publication 463",
+    "url": "https://www.irs.gov/publications/p463"
+  },
+  "p4681": {
+    "label": "IRS · Publication 4681",
+    "url": "https://www.irs.gov/publications/p4681"
+  },
+  "p501": {
+    "label": "IRS · Publication 501",
+    "url": "https://www.irs.gov/publications/p501"
+  },
+  "p502": {
+    "label": "IRS · Publication 502",
+    "url": "https://www.irs.gov/publications/p502"
+  },
+  "p503": {
+    "label": "IRS · Publication 503",
+    "url": "https://www.irs.gov/publications/p503"
+  },
+  "p504": {
+    "label": "IRS · Publication 504",
+    "url": "https://www.irs.gov/publications/p504"
+  },
+  "p505": {
+    "label": "IRS · Publication 505",
+    "url": "https://www.irs.gov/publications/p505"
+  },
+  "p514": {
+    "label": "IRS · Publication 514",
+    "url": "https://www.irs.gov/publications/p514"
+  },
+  "p519": {
+    "label": "IRS · Publication 519",
+    "url": "https://www.irs.gov/publications/p519"
+  },
+  "p523": {
+    "label": "IRS · Publication 523",
+    "url": "https://www.irs.gov/publications/p523"
+  },
+  "p525": {
+    "label": "IRS · Publication 525",
+    "url": "https://www.irs.gov/publications/p525"
+  },
+  "p526": {
+    "label": "IRS · Publication 526",
+    "url": "https://www.irs.gov/publications/p526"
+  },
+  "p527": {
+    "label": "IRS · Publication 527",
+    "url": "https://www.irs.gov/publications/p527"
+  },
+  "p54": {
+    "label": "IRS · Publication 54",
+    "url": "https://www.irs.gov/publications/p54"
+  },
+  "p541": {
+    "label": "IRS · Publication 541",
+    "url": "https://www.irs.gov/publications/p541"
+  },
+  "p542": {
+    "label": "IRS · Publication 542",
+    "url": "https://www.irs.gov/publications/p542"
+  },
+  "p544": {
+    "label": "IRS · Publication 544",
+    "url": "https://www.irs.gov/publications/p544"
+  },
+  "p547": {
+    "label": "IRS · Publication 547",
+    "url": "https://www.irs.gov/publications/p547"
+  },
+  "p550": {
+    "label": "IRS · Publication 550",
+    "url": "https://www.irs.gov/publications/p550"
+  },
+  "p551": {
+    "label": "IRS · Publication 551",
+    "url": "https://www.irs.gov/publications/p551"
+  },
+  "p555": {
+    "label": "IRS · Publication 555",
+    "url": "https://www.irs.gov/publications/p555"
+  },
+  "p556": {
+    "label": "IRS · Publication 556",
+    "url": "https://www.irs.gov/publications/p556"
+  },
+  "p559": {
+    "label": "IRS · Publication 559",
+    "url": "https://www.irs.gov/publications/p559"
+  },
+  "p560": {
+    "label": "IRS · Publication 560",
+    "url": "https://www.irs.gov/publications/p560"
+  },
+  "p575": {
+    "label": "IRS · Publication 575",
+    "url": "https://www.irs.gov/publications/p575"
+  },
+  "p583": {
+    "label": "IRS · Publication 583",
+    "url": "https://www.irs.gov/publications/p583"
+  },
+  "p587": {
+    "label": "IRS · Publication 587",
+    "url": "https://www.irs.gov/publications/p587"
+  },
+  "p590a": {
+    "label": "IRS · Publication 590A",
+    "url": "https://www.irs.gov/publications/p590a"
+  },
+  "p590b": {
+    "label": "IRS · Publication 590B",
+    "url": "https://www.irs.gov/publications/p590b"
+  },
+  "p596": {
+    "label": "IRS · Publication 596",
+    "url": "https://www.irs.gov/publications/p596"
+  },
+  "p901": {
+    "label": "IRS · Publication 901",
+    "url": "https://www.irs.gov/publications/p901"
+  },
+  "p915": {
+    "label": "IRS · Publication 915",
+    "url": "https://www.irs.gov/publications/p915"
+  },
+  "p925": {
+    "label": "IRS · Publication 925",
+    "url": "https://www.irs.gov/publications/p925"
+  },
+  "p936": {
+    "label": "IRS · Publication 936",
+    "url": "https://www.irs.gov/publications/p936"
+  },
+  "p946": {
+    "label": "IRS · Publication 946",
+    "url": "https://www.irs.gov/publications/p946"
+  },
+  "p969": {
+    "label": "IRS · Publication 969",
+    "url": "https://www.irs.gov/publications/p969"
+  },
+  "p970": {
+    "label": "IRS · Publication 970",
+    "url": "https://www.irs.gov/publications/p970"
+  },
+  "pay": {
+    "label": "IRS · Payments",
+    "url": "https://www.irs.gov/payments"
+  },
+  "pen": {
+    "label": "IRS · Penalty relief",
+    "url": "https://www.irs.gov/payments/penalty-relief"
+  },
+  "plan": {
+    "label": "IRS · Payment plans; installment agreements",
+    "url": "https://www.irs.gov/payments/payment-plans-installment-agreements"
+  },
+  "premium": {
+    "label": "IRS · Premium Tax Credit questions",
+    "url": "https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit"
+  },
+  "refund": {
+    "label": "IRS · Refunds",
+    "url": "https://www.irs.gov/wheres-my-refund"
+  },
+  "ret": {
+    "label": "IRS · Employee contribution limits",
+    "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
+  },
+  "revoking": {
+    "label": "IRS · Revoking an S election",
+    "url": "https://www.irs.gov/forms-pubs/revoking-a-subchapter-s-election"
+  },
+  "sales": {
+    "label": "California · Sales and use tax",
+    "url": "https://www.cdtfa.ca.gov/industry/wayfair.htm"
+  },
+  "saver": {
+    "label": "IRS · Form 8880 (PDF)",
+    "url": "https://www.irs.gov/pub/irs-pdf/f8880.pdf"
+  },
+  "savings": {
+    "label": "IRS · Topic no. 403, Interest received",
+    "url": "https://www.irs.gov/taxtopics/tc403"
+  },
+  "scams": {
+    "label": "IRS · Recognize tax scams and fraud",
+    "url": "https://www.irs.gov/newsroom/tax-scams-consumer-alerts"
+  },
+  "scomp": {
+    "label": "IRS · S corporation compensation",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+  },
+  "season": {
+    "label": "IRS · Preparing for 2027 filing season",
+    "url": "https://www.irs.gov/newsroom/irs-reminder-get-ready-now-for-2027-filing-season"
+  },
+  "sec": {
+    "label": "IRS · Tangible property final regulations",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations"
+  },
+  "solar": {
+    "label": "IRS · Residential energy credit",
+    "url": "https://www.irs.gov/credits-deductions/residential-clean-energy-credit"
+  },
+  "sole": {
+    "label": "IRS · Single member limited liability companies",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies"
+  },
+  "solo": {
+    "label": "IRS · One Participant 401k Plans",
+    "url": "https://www.irs.gov/retirement-plans/one-participant-401k-plans"
+  },
+  "sp": {
+    "label": "IRS · Substantial presence test",
+    "url": "https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test"
+  },
+  "states": {
+    "label": "Federation of Tax Administrators · State agencies",
+    "url": "https://taxadmin.org/state-tax-agencies/"
+  },
+  "stream": {
+    "label": "IRS · Streamlined filing compliance procedures",
+    "url": "https://www.irs.gov/individuals/international-taxpayers/streamlined-filing-compliance-procedures"
+  },
+  "trans": {
+    "label": "IRS · Get your tax records and transcripts",
+    "url": "https://www.irs.gov/individuals/get-transcript"
+  },
+  "treaty": {
+    "label": "IRS · US–India tax treaty",
+    "url": "https://www.irs.gov/businesses/international-businesses/india-tax-treaty-documents"
+  },
+  "w4": {
+    "label": "IRS · Tax Withholding Estimator",
+    "url": "https://www.irs.gov/individuals/tax-withholding-estimator"
+  },
+  "w9": {
+    "label": "IRS · About Form W-9, Request for Taxpayer Identification Number and Certification",
+    "url": "https://www.irs.gov/forms-pubs/about-form-w-9"
+  },
+  "wit": {
+    "label": "IRS · Independent contractor (self-employed) or employee?",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee"
+  },
+  "workers": {
+    "label": "IRS · Deductions for workers and seniors",
+    "url": "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers"
+  }
+}

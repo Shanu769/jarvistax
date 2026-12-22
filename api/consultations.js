@@ -69,7 +69,9 @@ export default async function consultation(req, res) {
     optional[key] = payload[key]?.trim() || '';
   }
   if (payload.website) return res.status(400).json({error:'Unable to process request'});
-  if (optional.phone && (!/^[+()0-9 .-]{7,30}$/.test(optional.phone) || optional.phone.replace(/\D/g,'').length < 7 || optional.phone.replace(/\D/g,'').length > 15)) return res.status(400).json({error:'Check your phone number'});
+  if (!optional.firstName || !optional.lastName || !optional.phone) return res.status(400).json({error:'Complete your name and phone number'});
+  const phoneDigits = optional.phone.replace(/\D/g,'').length;
+  if (!/^[+()0-9 .-]{7,30}$/.test(optional.phone) || phoneDigits < 7 || phoneDigits > 15) return res.status(400).json({error:'Check your phone number'});
   let estimator;
   if (payload.estimator !== undefined) {
     if (payload.estimatorConsent !== true || !optional.firstName || !optional.lastName || !optional.phone || optional.firstName.length + optional.lastName.length > 99) return res.status(400).json({error:'Complete your contact details and consent to share the estimate.'});

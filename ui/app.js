@@ -38,7 +38,7 @@ function showFooterInfo(key){
   const info=footerInfo[key];
   if(info)show('<h2 id="dtitle">'+info.title+'</h2>'+info.sections.map(([title,copy])=>'<h3>'+title+'</h3><p>'+copy+'</p>').join(''));
 }
-function show(content){body.innerHTML=content;if(!dialog.open)dialog.showModal();document.body.style.overflow='hidden';$('.close').focus()}
+function show(content){body.innerHTML=content;dialog.scrollTop=0;if(!dialog.open)dialog.showModal();document.body.style.overflow='hidden';$('.close').focus()}
 function service(id){
   const s=services.find(v=>v.id===id);if(!s)return;
   if(results)results.hidden=true;
@@ -57,29 +57,58 @@ function formMarkup(service='personal',plan=''){
 }
 function wireForm(form){
  const token=crypto.randomUUID();
+ let pending=false;
+ const {phone,service,plan}=form.elements;
+ const chosen=service.value,chosenPlan=plan.value;
+ const syncService=()=>{
+  const audience=['business','bookkeeping'].includes(service.value)?'business':'personal';
+  for(const b of form.querySelectorAll('[data-audience]'))b.setAttribute('aria-pressed',String(b.dataset.audience===audience));
+  if(form.querySelector('.selected-plan')){
+   const badge=form.querySelector('.selected-plan');
+   badge.hidden=chosen!==service.value;
+   plan.value=badge.hidden?'':chosenPlan;
+  }
+ };
+ syncService();
+ service.addEventListener('change',syncService);
  const submit=form.querySelector('[type=submit]');
  const required=[...form.querySelectorAll('[required]')];
- const updateSubmit=()=>{submit.disabled=required.some(field=>!field.value.trim())||!form.checkValidity()};
+ const updateSubmit=()=>{
+  const digits=phone.value.replace(/\D/g,'');
+  const valid=/^[+()0-9 .-]+$/.test(phone.value)&&digits.length>=7&&digits.length<=15;
+  phone.setCustomValidity(phone.value&&!valid?'Enter a phone number with 7–15 digits.':'');
+  form.elements.email.setCustomValidity(form.elements.email.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())?'Enter a complete email address.':'');
+  submit.disabled=pending||required.some(field=>!field.value.trim()||!field.validity.valid);
+ };
+ form.addEventListener('focusout',e=>{
+  if(required.includes(e.target))e.target.parentElement.querySelector('.field-error').textContent=e.target.validationMessage;
+ });
+ for(const field of required){
+  const message=document.createElement('small');message.className='field-error';message.id=(form.closest('dialog')?'popup-':'page-')+field.name+'-hint';
+  field.setAttribute('aria-describedby',message.id);
+  field.after(message);
+  field.addEventListener('input',()=>message.textContent='');
+ }
  updateSubmit();
  form.addEventListener('input',updateSubmit);
  form.addEventListener('change',updateSubmit);
  form.addEventListener('click',e=>{
   const tab=e.target.closest('[data-audience]');if(!tab)return;
-  form.elements.service.value=tab.dataset.audience;
-  for(const b of form.querySelectorAll('[data-audience]'))b.setAttribute('aria-pressed',String(b===tab));
+  if(tab.getAttribute('aria-pressed')!=='true'){service.value=tab.dataset.audience;syncService()}
  });
  form.onsubmit=async e=>{
   e.preventDefault();
+  updateSubmit();if(submit.disabled)return;
   const payload=Object.fromEntries(new FormData(form));
   const digits=payload.phone.replace(/\D/g,'');
   if(digits.length<7||digits.length>15){form.querySelector('[role=status]').textContent='Enter a phone number with 7–15 digits.';return}
   const button=submit,status=form.querySelector('[role=status]');
-  button.disabled=true;status.textContent='Saving your inquiry…';
+  pending=true;button.disabled=true;status.textContent='Saving your inquiry…';
   try{
    const res=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,name:payload.firstName+' '+payload.lastName,token})});
    const result=await res.json();if(!res.ok)throw Error(result.error||'Unable to save. Please try again.');
    form.innerHTML='<h3>Request received.</h3><p>Your reference is '+result.reference+'.</p>';
-  }catch(error){status.textContent=error.message;updateSubmit()}
+  }catch(error){pending=false;status.textContent=error.message;updateSubmit()}
  };
 }
 function consultation(id='personal',plan=''){
@@ -88,11 +117,15 @@ function consultation(id='personal',plan=''){
 }
 if($('#contact-form')){$('#contact-form').innerHTML=formMarkup();wireForm($('#contact-form form'))}
 document.addEventListener('click',e=>{
- const svc=e.target.closest('[data-service]'),contact=e.target.closest('.consult'),info=e.target.closest('[data-info]'),check=e.target.closest('[data-check]');
- if(contact)consultation(contact.dataset.pick,contact.dataset.plan);
+ const svc=e.target.closest('[data-service]'),contact=e.target.closest('.consult'),info=e.target.closest('[data-info]');
+ if(contact){
+  const path=location.pathname.split('/');
+  const context=['services','pricing'].includes(path[1])?path[2]:'';
+  const pick=contact.dataset.pick||(context==='accounting'?'bookkeeping':services.find(s=>s.id===context)?.id);
+  consultation(pick,contact.dataset.plan);
+ }
  else if(info)showFooterInfo(info.dataset.info);
  else if(svc)service(svc.dataset.service);
- else if(check){location.href='/resources/filing-checklist?service='+encodeURIComponent(check.dataset.check)}
  else if(e.target.closest('.close,.done')||e.target===dialog)dialog.close();
  if(results&&!e.target.closest('.search'))results.hidden=true;
 });
@@ -117,32 +150,58 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const wasOpen=nav.c
 function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('.theme').textContent=dark?'☾':'☼';$('.theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
 setTheme(stored('theme')==='dark');$('.theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);save('theme',dark?'dark':'light')};
 if(query){
- const search=()=>{const q=query.value.toLowerCase().trim();results.innerHTML=services.filter(s=>(s.name+' '+s.desc+' '+s.words).toLowerCase().includes(q)).map(s=>'<button data-service="'+s.id+'">'+s.name+'</button>').join('')||'<p>Try “filing”, “business” or “India”.</p>';results.hidden=false};
+ const search=()=>{const q=query.value.toLowerCase().trim();results.innerHTML=services.filter(s=>(s.name+' '+s.desc+' '+(s.words||'')).toLowerCase().includes(q)).map(s=>'<button data-service="'+s.id+'">'+s.name+'</button>').join('')||'<p>Try “filing”, “business” or “India”.</p>';if(q){
+   const link=document.createElement('a');
+   link.href='/resources/blogs?q='+encodeURIComponent(q);
+   link.textContent='Search tax guides for “'+q+'”';results.append(link);
+  }
+  results.hidden=false};
  query.oninput=query.onfocus=search;
- query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('button')?.click()}};
+ document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!dialog.open&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,select,textarea,[contenteditable]')){
+   e.preventDefault();query.focus();
+  }
+ });
+ query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('button,a')?.click()}};
 }
 document.querySelector('.filters')?.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;for(const x of document.querySelectorAll('[data-filter]'))x.setAttribute('aria-pressed',String(x===b));for(const tile of document.querySelectorAll('#services .service-tile'))tile.hidden=b.dataset.filter!=='all'&&tile.dataset.category!==b.dataset.filter;});
-const blogSearch=$('#blog-search'),blogFilterButtons=[...document.querySelectorAll('[data-blog-filter]')],blogCards=[...document.querySelectorAll('[data-blog-card]')];
+const blogSearch=$('#blog-search');
 if(blogSearch){
- let blogCategory='all';
- const filterBlogs=()=>{const q=blogSearch.value.trim().toLowerCase();let visible=0;for(const card of blogCards){const show=(blogCategory==='all'||card.dataset.category===blogCategory)&&card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)visible++}$('#blog-count').textContent='Showing '+visible+' guide'+(visible===1?'':'s')};
- blogSearch.addEventListener('input',filterBlogs);
- for(const button of blogFilterButtons)button.addEventListener('click',()=>{blogCategory=button.dataset.blogFilter;for(const item of blogFilterButtons)item.setAttribute('aria-pressed',String(item===button));filterBlogs()});
-}
-const sit=$('#situation');
-if(sit){
- for(const s of services)sit.add(new Option(s.name,s.id));
- const selected=new URLSearchParams(location.search).get('service')||stored('situation');
- if(services.some(s=>s.id===selected))sit.value=selected;
- function refresh(){
-  const s=services.find(s=>s.id===sit.value),list=[...s.docs,s.id==='business'?'Business ownership details':'A list of questions for your advisor',guide[s.id].extra];
-  $('#check-title').textContent=s.name;$('#check-consult').dataset.pick=s.id;
-  $('#items').innerHTML=list.map((x,i)=>'<label><input type="checkbox" data-item="'+i+'" '+(stored(s.id+'-'+i)==='1'?'checked':'')+'><span>'+x+'</span></label>').join('');
-  const update=()=>{const n=$('#items').querySelectorAll(':checked').length;$('#count').textContent=n+' of '+list.length+' ready';$('.progress span').style.width=n/list.length*100+'%'};
-  $('#items').onchange=e=>{save(s.id+'-'+e.target.dataset.item,e.target.checked?'1':'0');update()};update();
-  $('#download-list').onclick=()=>{const text=['Jarvis Global Advisory',s.name,...list.map((x,i)=>(stored(s.id+'-'+i)==='1'?'[x] ':'[ ] ')+x)].join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='Jarvis-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ const topic=$('#blog-topic'),more=$('#more-guides'),clear=$('#clear-guides');
+ const normalize=value=>value.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const guides=[...document.querySelectorAll('[data-blog-card]')].map(card=>({
+  card,text:normalize(card.querySelector('h2').textContent+' '+card.querySelector('p').textContent+' '+card.dataset.category)
+ }));
+ const filters=new URLSearchParams(location.search);
+ blogSearch.value=filters.get('q')||'';
+ if([...topic.options].some(o=>o.value===filters.get('topic')))topic.value=filters.get('topic');
+ const batch=12;
+ let limit=Math.max(batch,Math.min(guides.length,history.state?.limit||batch));
+ function render(expand=false){
+  const terms=blogSearch.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+  let total=0,firstNew;
+  for(const {card,text} of guides){
+   const matches=(!topic.value||card.dataset.category===topic.value)&&terms.every(word=>text.includes(word));
+   const visible=matches&&++total<=limit;
+   if(expand&&visible&&card.hidden&&!firstNew)firstNew=card;
+   card.hidden=!visible;
+  }
+  const filtered=!!(blogSearch.value||topic.value);
+  clear.hidden=!filtered;
+  $('#guide-heading').textContent=!total?'No matching guides':filtered?'Matching guides':'Filing season picks';
+  $('#blog-count').textContent=Math.min(total,limit)+' of '+total;
+  more.hidden=total<=limit;
+  more.textContent='Show '+Math.min(batch,Math.max(0,total-limit))+' more guides';
+  history.replaceState({limit,search:blogSearch.value,topic:topic.value},'',location.pathname);
+  firstNew?.focus();
  }
- sit.onchange=()=>{save('situation',sit.value);refresh()};refresh();
+ if(history.state?.search!==undefined){blogSearch.value=history.state.search;topic.value=history.state.topic}
+ const reset=()=>{limit=batch;render()};
+ blogSearch.addEventListener('input',reset);
+ topic.onchange=reset;
+ clear.onclick=()=>{blogSearch.value=topic.value='';reset();blogSearch.focus()};
+ more.onclick=()=>{limit+=batch;render(true)};
+ render();
 }
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 let paused=reduce.matches||stored('pause')==='1';

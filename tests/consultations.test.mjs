@@ -29,7 +29,7 @@ test('all inquiry fields are saved privately with selected plan',async()=>{
  assert.equal(synced.body.submissionId,base.token);assert.equal(synced.body.secret,'test-secret');assert.equal(synced.body.email,base.email);
 });
 test('invalid and spam requests do not write records',async()=>{
- for(const mutation of [{email:'bad'},{service:'unsupported'},{phone:'-------'},{website:'spam'},{message:'x'.repeat(2001)}]){const r=await request({...base,...mutation},()=>assert.fail('unexpected write'));assert.equal(r.code,400)}
+ for(const mutation of [{email:'bad'},{service:'unsupported'},{phone:'-------'},{phone:''},{firstName:' '},{lastName:''},{website:'spam'},{message:'x'.repeat(2001)}]){const r=await request({...base,...mutation},()=>assert.fail('unexpected write'));assert.equal(r.code,400)}
 });
 test('storage failure is reported and a committed retry succeeds',async()=>{
  const fail=async()=>{throw Error('offline')};assert.equal((await request(base,fail,fail)).code,503);assert.equal((await request(base,fail,async()=>({}))).code,201);
