@@ -662,5 +662,9 @@
   "workers": {
     "label": "IRS · Deductions for workers and seniors",
     "url": "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers"
+  },
+  "gather2027": {
+    "label": "IRS · Gather your documents",
+    "url": "https://www.irs.gov/filing/gather-your-documents"
   }
 }

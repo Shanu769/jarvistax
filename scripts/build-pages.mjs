@@ -73,7 +73,7 @@ for(const b of blogs) {
     const {label,url}=refs[key];
     return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
   }).join('');
-  b.body='<section><h2>What to check</h2><p>'+esc(b.detail)+'</p></section>'+
+  b.body='<section><h2>What to check</h2>'+b.detail.split(/\n{2,}/).map(paragraph=>'<p>'+esc(paragraph)+'</p>').join('')+'</section>'+
     '<section class="example"><h2>Example</h2><p>'+esc(b.example)+'</p></section>'+
     '<section><h2>'+esc(b.nextHeading||'Your next step')+'</h2><p>'+esc(b.nextStep)+'</p></section>'+
     '<section><h2>Sources</h2><div class="official-links">'+sources+'</div></section>';
@@ -110,13 +110,13 @@ home=home.replace('<a class="scroll" href="/services">','<a class="scroll" href=
 const homeResources='<section class="section home-resources"><div class="eyebrow">RESOURCES</div><h2>Tax resources.</h2><div class="resource-hub resource-hub-three">'+resourceCards.replaceAll('<h2>','<h3>').replaceAll('</h2>','</h3>')+'</div></section>';
 const picks='<div class="home-picks"><h3>Filing season picks</h3>'+blogs.slice(0,3).map(b=>'<a href="/resources/blogs/'+b.slug+'">'+esc(b.title)+'</a>').join('')+'</div>';
 home=home.replace('<section class="section faq">',homeResources.replace('</section>',picks+'</section>')+'<section class="section faq">');
-routes['/']=page('US Tax Filing & US–India Tax Advisory | Jarvis',home+homeContact);
+routes['/']=page('Jarvis Tax | US Tax Filing & US–India Advisory',home+homeContact);
 const canonicalRoute=route=>route==='/services/accounting'?'/services/bookkeeping':route==='/pricing/individual'?'/pricing':route;
 const plain=html=>html.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 const jsonLd=data=>JSON.stringify(data).replace(/</g,'\\u003c');
 const pageName=route=>plain(routes[route].match(/<title>(.*?)<\/title>/s)[1].replace(' · Jarvis Global Advisory',''));
 const descriptions={
- '/':'US tax filing and US–India tax advisory for individuals, NRIs, businesses and green card holders. Individual filing from $49. Book a free consultation.',
+ '/':'Jarvis Tax (Jarvis Global Advisory) offers US tax filing and US–India tax advisory for individuals and businesses. Individual filing from $49. Book a free consultation.',
  '/services':'Explore individual tax filing, business returns, foreign reporting, Indian tax filing and bookkeeping services from Jarvis Global Advisory.',
  '/pricing':'Compare Essential, Plus, Premium and Custom individual filing plans. Starting prices from $49, with scope and fees confirmed before work.',
  '/resources':'Explore Jarvis tax estimators, official federal and state refund and payment gateways, and tax blogs.',
@@ -133,7 +133,7 @@ for(const [route,html] of Object.entries(routes)){
  const article=blogs.find(b=>route==='/resources/blogs/'+b.slug);
  const service=route.startsWith('/services/')?catalog[route.split('/').pop()]:null;
  const price=route.startsWith('/pricing/')?pricing[route.split('/').pop()]:null;
- const title=route==='/'?'US Tax Filing & US–India Tax Advisory | Jarvis':pageName(route)+' · Jarvis Global Advisory';
+ const title=route==='/'?'Jarvis Tax | US Tax Filing & US–India Advisory':pageName(route)+' · Jarvis Global Advisory';
  const description=descriptions[canonical]||article?.summary||service?.intro||price?.intro||(legal[route.slice(1)]?.sections[0][1])||plain(html.match(/<main[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/)?.[1]||pageName(route));
  const webpage={'@type':'WebPage','@id':url+'#webpage',url,name:title,description,isPartOf:{'@id':website['@id']},inLanguage:'en'};
  const graph=[organization,website,webpage];

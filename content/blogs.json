@@ -607,20 +607,25 @@
   {
     "slug": "first-time-filer-checklist",
     "category": "PERSONAL TAX",
-    "title": "First-time filer checklist",
-    "summary": "Your first return starts with dependency, residency and every source of income.",
-    "detail": "Match legal names and identification records. Gather wage forms, bank interest, tuition and payment records. Confirm whether anyone can claim you.",
-    "example": "A student with a part-time W-2 may file for withheld federal tax even below the usual threshold. Check other filing triggers such as self-employment.",
+    "title": "2026 Tax Return Document Checklist: Filing in 2027 for the First Time",
+    "summary": "Filing your first US federal tax return in 2027? Use this 2026 tax-year checklist to organize income records, identity information and possible credit or deduction documents before you file.",
+    "detail": "1. Start with your filing situation. Confirm your full legal name, filing status, taxpayer identification documents, and whether another taxpayer can claim you as a dependent. If you lived in more than one country or state in 2026, make a timeline of dates, locations and income sources. Residency and state filing are separate questions; do not assume you are a US tax resident just because you worked in the United States. If the IRS issued an Identity Protection PIN (IP PIN), obtain the correct current PIN through your IRS account.\n\n2. Collect all income records. Wait for your W-2 from each employer and applicable Forms 1099, including interest (1099-INT), dividends (1099-DIV), freelance or contract payments (1099-NEC), retirement distributions (1099-R) and brokerage transactions (1099-B). Gather any marketplace or payment-app statements, digital asset transaction and basis records, and a record of income that did not arrive on a tax form. A form-reporting threshold is not a taxability threshold: income can be taxable even if no 1099 was issued. For self-employment, separate business receipts, relevant expenses and mileage or other supporting records.\n\n3. Organize potential deduction and credit documents. Keep Forms 1098 for mortgage interest, 1098-T and qualifying education payment records if applicable, qualifying charitable contribution and medical expense records, and employer benefit or retirement contribution statements. If you obtained Marketplace coverage, locate Form 1095-A and reconcile any advance premium tax credit. Document potentially qualifying tips, overtime premiums or vehicle loan interest if relevant; these deductions have specific eligibility, income and reporting rules. A form or receipt by itself does not make you eligible.\n\n4. Record payments and correspondence. Collect estimated tax payment confirmations, prior-year returns if available, state withholding information, and IRS or state notices. If requesting a refund by direct deposit, confirm the routing and account numbers with your financial institution. Do not put SSNs, bank details, tax documents or IRS passwords into a general website enquiry or social media message.",
+    "example": "A first-time filer earns wages from two part-time jobs, receives bank interest, and did a small freelance project. They should collect both W-2s, bank records, freelance income and expense records, and confirm whether a parent can claim them. If eligible to file, the W-2 withholding could produce a refund or the freelance work could create additional liability. The final result depends on the taxable income, credits, payments and filing rules, not on one W-2 alone.",
     "sources": [
       "season",
-      "p501"
+      "p501",
+      "gather2027",
+      "miss",
+      "digital",
+      "k",
+      "ip"
     ],
     "related": [
       "how-to-read-form-w-2-before-filing",
       "identity-protection-pin-filing"
     ],
-    "updated": "2026-12-22",
-    "nextStep": "Compare the spelling of names with Social Security records. Confirm the account and routing numbers directly with your bank before authorizing a refund."
+    "updated": "2026-12-23",
+    "nextStep": "Once the relevant tax forms arrive, reconcile totals with your own records before filing. If a W-2 is missing or inaccurate, contact payroll for a correction using the IRS guidance below. Make a list of missing forms and questions; review the correct tax-year filing instructions and state requirements. If you want a consultation with Jarvis Tax, share only a brief description of your situation through the inquiry form. Ask for secure document-transfer instructions before sending sensitive records."
   },
   {
     "slug": "responding-to-an-irs-cp2000-notice",

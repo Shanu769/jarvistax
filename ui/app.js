@@ -230,10 +230,11 @@ if(hero){
  }
  hero.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
  hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>60)render(active+(dx<0?1:-1))},{passive:true});
- const sync=()=>{document.body.classList.toggle('paused',paused);$('.motion').setAttribute('aria-pressed',String(paused));$('.motion').ariaLabel=paused?'Play animations':'Pause animations';$('.motion').textContent=paused?'▷':'Ⅱ'};
+ const sync=()=>{document.body.classList.toggle('paused',paused);$('.motion').setAttribute('aria-pressed',String(paused));$('.motion').ariaLabel=paused?'Play animations':'Pause animations';$('.motion').title=paused?'Play animations':'Pause animations';$('.motion').textContent=paused?'▷':'Ⅱ'};
  $('.motion').onclick=()=>{paused=!paused;save('pause',paused?'1':'0');sync()};sync();
+ reduce.addEventListener('change',e=>{if(e.matches){paused=true;sync()}});
  setInterval(()=>{if(!paused&&!document.hidden&&!dialog.open)render(active+1)},matchMedia('(max-width:680px)').matches?6000:4500);
- let taskIndex=0;setInterval(()=>{if(paused||dialog.open)return;taskIndex=(taskIndex+1)%6;const s=services[taskIndex];$('#current-task').textContent=guide[s.id].phrase;$('#current-task').dataset.service=s.id},3800);
+ let taskIndex=0;setInterval(()=>{if(paused||document.hidden||dialog.open)return;taskIndex=(taskIndex+1)%6;const s=services[taskIndex];$('#current-task').textContent=guide[s.id].phrase;$('#current-task').dataset.service=s.id},3800);
 }
 reduce.addEventListener('change',e=>{if(e.matches){paused=true;document.body.classList.add('paused')}});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
