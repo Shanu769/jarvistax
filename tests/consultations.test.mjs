@@ -2,10 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {calculateEstimate,sheetSummary} from '../ui/tax-engine.mjs';
-const source=(await readFile(new URL('../api/consultations.js',import.meta.url),'utf8')).replace("import { head, put } from '@vercel/blob';",'').replace("import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';",'').replace('export const maxDuration = 60;','').replace('export default async function','return async function');
+const source=(await readFile(new URL('../api/consultations.js',import.meta.url),'utf8')).replace("import { get, put } from '@vercel/blob';",'').replace("import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';",'').replace('export const maxDuration = 60;','').replace('export default async function','return async function');
 const base={name:'QA Example',firstName:'QA',lastName:'Example',email:'qa@example.com',phone:'+1 202 555 0143',service:'bookkeeping',plan:'bookkeeping:Core',situation:'Business owner',message:'Automated validation only',token:'90902bcd-322a-4e2f-8ff3-882a2fddce10'};
-async function request(payload,put=async()=>{},head=async()=>{},extra={}){
- const handler=new Function('put','head','calculateEstimate','sheetSummary',source)(put,head,calculateEstimate,sheetSummary);
+async function request(payload,put=async()=>{},get=async()=>{},extra={}){
+ const handler=new Function('put','get','calculateEstimate','sheetSummary',source)(put,get,calculateEstimate,sheetSummary);
  const res={code:0,setHeader(){},status(code){this.code=code;return this},json(body){this.body=body;return this}};
  await handler({method:'POST',headers:{'content-type':'application/json',host:'jarvistax.vercel.app',origin:'https://jarvistax.vercel.app'},body:payload,...extra},res);return res;
 }
@@ -31,8 +31,36 @@ test('all inquiry fields are saved privately with selected plan',async()=>{
 test('invalid and spam requests do not write records',async()=>{
  for(const mutation of [{email:'bad'},{service:'unsupported'},{phone:'-------'},{phone:''},{firstName:' '},{lastName:''},{website:'spam'},{message:'x'.repeat(2001)}]){const r=await request({...base,...mutation},()=>assert.fail('unexpected write'));assert.equal(r.code,400)}
 });
-test('storage failure is reported and a committed retry succeeds',async()=>{
- const fail=async()=>{throw Error('offline')};assert.equal((await request(base,fail,fail)).code,503);assert.equal((await request(base,fail,async()=>({}))).code,201);
+test('storage failure is reported without forwarding an unconfirmed record',async()=>{
+ const fail=async()=>{throw Error('offline')}; let calls=0;
+ globalThis.fetch=async()=>{calls++;return {ok:true,json:async()=>({ok:true})}};
+ assert.equal((await request(base,fail,fail)).code,503);assert.equal(calls,0);
+});
+test('retry reads the original private record and syncs only that immutable request',async()=>{
+ let saved,synced; const fail=async()=>{throw Error('exists')};
+ await request({...base,attribution:{area:'home',analyticsOptIn:true,channel:'google'}},async(path,value)=>{saved=JSON.parse(value)});
+ saved.created_at='2026-08-01T08:00:00.000Z';
+ const read=async(path,options)=>{assert.equal(path,'consultations/'+base.token+'.json');assert.deepEqual(options,{access:'private',useCache:false});return {statusCode:200,stream:new Response(JSON.stringify(saved)).body}};
+ globalThis.fetch=async(url,options)=>{synced=JSON.parse(options.body);return {ok:true,json:async()=>({ok:true})}};
+ assert.equal((await request({...base,attribution:{area:'pricing'}},fail,read)).code,201);
+ assert.equal(synced.submittedAt,saved.created_at);assert.equal(synced.message,base.message);
+ assert.ok(!('attribution' in synced));
+ let forwarded=0; globalThis.fetch=async()=>{forwarded++;return {ok:true,json:async()=>({ok:true})}};
+ assert.equal((await request({...base,message:'changed inquiry'},fail,read)).code,409);
+ assert.equal((await request({...base,email:'different@example.com'},fail,read)).code,409);
+ assert.equal(forwarded,0);
+});
+test('only allowlisted private attribution is retained; webhook contract is unchanged',async()=>{
+ let record,synced;
+ const capture=async(path,value)=>{record=JSON.parse(value)};
+ globalThis.fetch=async(url,options)=>{synced=JSON.parse(options.body);return {ok:true,json:async()=>({ok:true})}};
+ assert.equal((await request({...base,attribution:{area:'blogs',analyticsOptIn:true,channel:'linkedin',rawUrl:'https://example.com?email=someone@example.com',utm:'private-tax-data'}},capture)).code,201);
+ assert.deepEqual(record.attribution,{area:'blogs',channel:'linkedin'});
+ assert.ok(!('attribution' in synced));assert.ok(!('source' in synced));
+ assert.equal((await request({...base,attribution:{area:'contact',analyticsOptIn:false,channel:'google'}},capture)).code,201);
+ assert.deepEqual(record.attribution,{area:'contact'});
+ assert.equal((await request({...base,attribution:{area:'https://example.com/path',analyticsOptIn:true,channel:'PII@example.com'}},capture)).code,201);
+ assert.equal(record.attribution,undefined);
 });
 test('cross-origin request rejected',async()=>{assert.equal((await request(base,()=>assert.fail(),async()=>{},{headers:{origin:'https://example.com',host:'jarvistax.vercel.app'}})).code,403)});
 test('sheet sync retries once and reports a delayed confirmation',async()=>{
@@ -44,6 +72,7 @@ test('estimator is recalculated on server and synced through the existing sheet 
  let stored,synced;globalThis.fetch=async(url,options)=>{synced=JSON.parse(options.body);return {ok:true,json:async()=>({ok:true})}};
  const r=await request({...base,service:'planning',estimator:estimate,estimatorConsent:true,federalTax:0},async(path,value)=>{stored=JSON.parse(value)});
  assert.equal(r.code,201);assert.equal(stored.estimator.federalTax,8770);assert.equal(stored.estimator.input.wages,80000);assert.equal(stored.estimatorConsent,true);
+ assert.deepEqual(stored.attribution,{area:'tax-estimator'});assert.ok(!('attribution' in synced));
  assert.equal(synced.phone,base.phone);assert.equal(synced.plan,'Tax estimator: quick');assert.match(synced.message,/Federal refund \(\+\) \/ balance due \(-\): 1230.00/);assert.equal(synced.submissionId,base.token);
  assert.ok(synced.message.length<=2000);assert.match(synced.message,/State refund/);
 });

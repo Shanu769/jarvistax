@@ -29,7 +29,7 @@ const footerInfo={
     ['Requests and appointments','The request form asks for a follow-up. A scheduled introductory call is a conversation about your needs. Sending a request or booking a call does not file a return or extend a deadline.']
   ]},
   privacy:{title:'Privacy',sections:[
-    ['Contact requests','The form stores your name, email address, phone number, chosen service, selected plan, situation, message, submission time and a reference so Jarvis can follow up. Keep tax documents, identification numbers and bank details out of this form.'],
+    ['Contact requests','The form stores your contact details, chosen service, plan, situation, message, submission time, reference and a broad page category so Jarvis can follow up. If you allow optional analytics, a recognized referral or campaign channel may also be retained privately with the inquiry to understand lead sources. Raw referrer URLs, search terms and campaign text are not included in this attribution; no form entries or tax details are sent to analytics. Keep tax documents, identification numbers and bank details out of this form.'],
     ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.'],
     ['Tax estimates','Estimator entries stay in the page until you choose to submit them. With your consent, Jarvis stores your contact details, estimate inputs and results privately and sends a summary to the existing inquiry Google Sheet for follow-up. Downloaded reports are saved to your device.']
   ]}
@@ -55,9 +55,31 @@ const bookUrl=document.querySelector('a[href*="cal.com"]').href;
 function formMarkup(service='personal',plan=''){
   return '<form class="inquiry">'+(plan?'<p class="selected-plan">Selected plan: <strong>'+plan.replace(':',' · ')+'</strong></p>':'')+'<div class="form-category"><button type="button" data-audience="personal" aria-pressed="'+(service==='personal')+'">Personal taxes</button><button type="button" data-audience="business" aria-pressed="'+(service==='business')+'">My business</button></div><div class="form-grid"><label>First name<input name="firstName" required autocomplete="given-name" maxlength="60"></label><label>Last name<input name="lastName" required autocomplete="family-name" maxlength="60"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="254"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" maxlength="30" placeholder="+1 555 000 0000"></label><label>Service<select name="service">'+services.map(s=>'<option value="'+s.id+'" '+(s.id===service?'selected':'')+'>'+s.name+'</option>').join('')+'</select></label><label>Your situation (optional)<select name="situation"><option value="">Select your situation</option><option>First-time filing</option><option>Prior-year return</option><option>Moved between states or countries</option><option>Business owner</option><option>Stock or rental income</option></select></label></div><label>Message (optional)<textarea name="message" rows="4" maxlength="2000" placeholder="Tell us what you would like help with"></textarea></label><input type="hidden" name="plan" value="'+plan+'"><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="form-note">Share a brief inquiry. Keep tax documents and identification numbers out of this form.</p><button class="pill book" type="submit">Get my personalized quote</button><p role="status"></p></form>';
 }
+// Attribution is attached only to an explicitly submitted inquiry, never sent to analytics.
+// When optional analytics is off, retain the broad entry area only.
+function leadAttribution(){
+ const path=location.pathname.replace(/\/$/,'');
+ const area=path===''?'home':(path==='/resources/blogs'||path.startsWith('/resources/blogs/'))?'blogs':
+  ['services','pricing','resources','contact','about'].find(v=>path==='/'+v||path.startsWith('/'+v+'/'))||'other';
+ const out={area};
+ if(stored('analytics-opt')!=='yes')return out;
+ const known=['google','bing','duckduckgo','linkedin','facebook','instagram','youtube','pinterest','whatsapp','email'];
+ const source=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
+ out.analyticsOptIn=true;
+ if(known.includes(source)){out.channel=source;return out}
+ try{
+  if(!document.referrer){out.channel='direct-or-unknown';return out}
+  const ref=new URL(document.referrer);
+  if(ref.origin===location.origin){out.channel='internal';return out}
+  const hosts={google:['google.com','google.co.in','google.co.uk','google.ca','google.com.au'],bing:['bing.com'],duckduckgo:['duckduckgo.com'],linkedin:['linkedin.com','lnkd.in'],facebook:['facebook.com','fb.com'],instagram:['instagram.com'],youtube:['youtube.com','youtu.be'],pinterest:['pinterest.com','pinterest.in','pin.it'],whatsapp:['whatsapp.com','wa.me']};
+  out.channel=Object.keys(hosts).find(key=>hosts[key].some(host=>ref.hostname===host||ref.hostname.endsWith('.'+host)))||'other-referral';
+ }catch{out.channel='direct-or-unknown'}
+ return out;
+}
+
 function wireForm(form){
  const token=crypto.randomUUID();
- let pending=false;
+ let pending=false,retryPayload=null;
  const {phone,service,plan}=form.elements;
  const chosen=service.value,chosenPlan=plan.value;
  const syncService=()=>{
@@ -73,12 +95,15 @@ function wireForm(form){
  service.addEventListener('change',syncService);
  const submit=form.querySelector('[type=submit]');
  const required=[...form.querySelectorAll('[required]')];
+ const lockFields=(locked)=>form.querySelectorAll('input,select,textarea,[data-audience]').forEach(field=>field.disabled=locked);
  const updateSubmit=()=>{
   const digits=phone.value.replace(/\D/g,'');
   const valid=/^[+()0-9 .-]+$/.test(phone.value)&&digits.length>=7&&digits.length<=15;
   phone.setCustomValidity(phone.value&&!valid?'Enter a phone number with 7–15 digits.':'');
   form.elements.email.setCustomValidity(form.elements.email.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value.trim())?'Enter a complete email address.':'');
-  submit.disabled=pending||required.some(field=>!field.value.trim()||!field.validity.valid);
+  const fullName=form.elements.firstName.value.trim()+' '+form.elements.lastName.value.trim();
+  form.elements.lastName.setCustomValidity(fullName.length>100?'First and last name together must fit within 100 characters.':'');
+  submit.disabled=pending||(!retryPayload&&required.some(field=>!field.value.trim()||!field.validity.valid));
  };
  form.addEventListener('focusout',e=>{
   if(required.includes(e.target))e.target.parentElement.querySelector('.field-error').textContent=e.target.validationMessage;
@@ -99,16 +124,28 @@ function wireForm(form){
  form.onsubmit=async e=>{
   e.preventDefault();
   updateSubmit();if(submit.disabled)return;
-  const payload=Object.fromEntries(new FormData(form));
+  const payload=retryPayload||Object.fromEntries(new FormData(form));
   const digits=payload.phone.replace(/\D/g,'');
   if(digits.length<7||digits.length>15){form.querySelector('[role=status]').textContent='Enter a phone number with 7–15 digits.';return}
   const button=submit,status=form.querySelector('[role=status]');
-  pending=true;button.disabled=true;status.textContent='Saving your inquiry…';
+  pending=true;lockFields(true);button.disabled=true;status.textContent='Saving your inquiry…';
+  let definitiveRejection=false;
   try{
-   const res=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,name:payload.firstName+' '+payload.lastName,token})});
+   const res=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,name:payload.firstName.trim()+' '+payload.lastName.trim(),token,attribution:leadAttribution()})});
+   definitiveRejection=!res.ok&&res.status<500;
    const result=await res.json();if(!res.ok)throw Error(result.error||'Unable to save. Please try again.');
+   if(!/^JGA-[A-F0-9]{8}$/.test(result.reference||''))throw Error('Confirmation could not be verified. Please retry.');
    form.innerHTML='<h3>Request received.</h3><p>Your reference is '+result.reference+'.</p>';
-  }catch(error){pending=false;status.textContent=error.message;updateSubmit()}
+  }catch(error){
+   pending=false;
+   // Network failures and 5xx responses may follow a durable write. Preserve the
+   // original payload until acknowledged, preventing changed details on retry.
+   retryPayload=definitiveRejection?null:payload;
+   lockFields(Boolean(retryPayload));
+   button.textContent=retryPayload?'Retry my inquiry':'Get my personalized quote';
+   status.textContent=error.message+(retryPayload?' Your original details are preserved for retry.':'');
+   updateSubmit();
+  }
  };
 }
 function consultation(id='personal',plan=''){

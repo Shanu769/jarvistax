@@ -1,9 +1,41 @@
-import { head, put } from '@vercel/blob';
+import { get, put } from '@vercel/blob';
 import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';
 export const maxDuration = 60;
 
 const services = new Set(['personal', 'business', 'cross', 'planning', 'notice', 'review', 'bookkeeping', 'foreign-reporting', 'indian-tax']);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+
+// Only coarse, allowlisted attribution is retained with a submitted private inquiry.
+// No URLs, referrer paths, campaign text or custom analytics events are stored/sent.
+const entryAreas = new Set(['home','services','pricing','blogs','resources','contact','about','other']);
+const channels = new Set(['google','bing','duckduckgo','linkedin','facebook','instagram','youtube','pinterest','whatsapp','email','internal','direct-or-unknown','other-referral']);
+function inquiryAttribution(payload, isEstimator) {
+  if (isEstimator) return {area:'tax-estimator'};
+  const input=payload?.attribution;
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return undefined;
+  const area=entryAreas.has(input.area)?input.area:undefined;
+  const channel=input.analyticsOptIn===true&&channels.has(input.channel)?input.channel:undefined;
+  return area||channel?{...(area?{area}:{}),...(channel?{channel}:{})}:undefined;
+}
+
+// Compare immutable normalized request data, not timestamps or attribution that
+// can differ on a retry. Never re-sync a different client's data for the same UUID.
+function requestIdentity(record) {
+  const shared=['firstName','lastName','name','email','phone','service'].map(key=>record[key]??'');
+  return JSON.stringify(record.estimator
+    ? [...shared,'estimator',record.estimator.input]
+    : [...shared,'quote',record.situation??'',record.message??'',record.plan??'']);
+}
+
+async function readSavedInquiry(path, token) {
+  const result=await get(path,{access:'private',useCache:false});
+  if(result?.statusCode!==200||!result.stream) throw new Error('Saved inquiry unavailable');
+  const saved=await new Response(result.stream).json();
+  if(!saved||typeof saved!=='object'||saved.id!==token||typeof saved.email!=='string'||!services.has(saved.service)) {
+    throw new Error('Saved inquiry invalid');
+  }
+  return saved;
+}
 
 async function syncInquiryToSheet(record) {
   const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
@@ -83,12 +115,16 @@ export default async function consultation(req, res) {
     if(payload.service !== 'planning') return res.status(400).json({error:'Invalid estimator service'});
   }
   const path = 'consultations/' + payload.token + '.json';
-  const record = {...optional, ...(estimator ? {estimator,estimatorConsent:true} : {}), id: payload.token, name, email, service: payload.service, created_at: new Date().toISOString()};
+  const attribution=inquiryAttribution(payload,Boolean(estimator));
+  let record = {...optional, ...(estimator ? {estimator,estimatorConsent:true} : {}), ...(attribution?{attribution}:{}), id: payload.token, name, email, service: payload.service, created_at: new Date().toISOString()};
   try {
     await put(path, JSON.stringify(record), {access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json'});
   } catch {
-    // An interrupted response may be retried after storage already committed the first request.
-    try { await head(path); } catch { return res.status(503).json({error: 'Unable to save request'}); }
+    // Recover the original private record and preserve its timestamps and details.
+    let saved;
+    try { saved=await readSavedInquiry(path,payload.token); } catch { return res.status(503).json({error:'Unable to save request'}); }
+    if(requestIdentity(saved)!==requestIdentity(record)) return res.status(409).json({error:'This request reference is already associated with different details. Retry the original details.'});
+    record=saved;
   }
   try {
     await syncInquiryToSheet(record);

@@ -40,10 +40,60 @@ const page=(title,content)=>head.replace(/<title>.*?<\/title>/,'<title>'+esc(tit
 const intro=(label,title,copy)=>'<section class="section page-intro"><a class="breadcrumb" href="/">Home</a><div class="eyebrow">'+label+'</div><h1>'+title+'</h1><p>'+copy+'</p></section>';
 const cta='<section class="section"><div class="call-banner"><div><h2>Let’s talk through your next step.</h2><p>Bring your questions and a summary of your situation.</p><div class="cta-pair"><button class="pill consult">Get in touch</button>'+booking+'</div></div><ul><li>Choose the right service</li><li>Discuss your records and deadlines</li><li>Confirm the scope and quote</li></ul></div></section>';
 const routes={};
+const serviceSearchCopy={
+ individual:{heading:'US Individual Tax Filing',description:'Get help with US individual tax returns (Form 1040 or 1040-NR), federal and state filing questions, W-2 and investment income, and prior-year returns.'},
+ business:{heading:'US Small Business Tax Filing',description:'Discuss US business tax returns for sole proprietors, LLCs, partnerships, S corporations and C corporations, including records and filing deadlines.'},
+ 'foreign-reporting':{heading:'US Foreign Account & FBAR Reporting',description:'Get support with US foreign account reporting questions, including FBAR, FATCA Form 8938, foreign income and foreign tax credit coordination.'},
+ 'indian-tax':{heading:'US–India Tax Filing & NRI Advisory',description:'Discuss Indian income-tax filing, NRI matters, Indian property and investments, and coordination with your US tax reporting.'},
+ bookkeeping:{heading:'Small Business Bookkeeping & Accounting',description:'Get help preparing business records for tax filing through monthly bookkeeping, reconciliations, financial reports and catch-up work.'}
+};
+const serviceGuideSlugs={
+  "individual": [
+    "first-time-filer-checklist",
+    "how-to-read-form-w-2-before-filing",
+    "moving-between-states-during-the-year",
+    "remote-work-and-multi-state-returns",
+    "form-1040-nr-filing-guide",
+    "prior-year-return-amendments"
+  ],
+  "business": [
+    "single-member-llc-federal-filing",
+    "form-1065-filing-guide",
+    "form-1120-s-filing-guide",
+    "form-1120-filing-guide",
+    "schedule-c-expense-categories",
+    "qualified-business-income-deduction"
+  ],
+  "foreign-reporting": [
+    "fbar-aggregate-balance-calculation",
+    "fatca-form-8938-thresholds",
+    "foreign-gift-reporting-on-form-3520",
+    "foreign-tax-credit-and-form-1116",
+    "indian-mutual-funds-and-pfic-rules",
+    "nri-us-tax-filing-checklist"
+  ],
+  "indian-tax": [
+    "indian-itr-for-us-residents",
+    "nri-us-tax-filing-checklist",
+    "rnor-status-and-india-tax-filing",
+    "dtaa-relief-documentation",
+    "tds-and-form-26as-reconciliation",
+    "sale-of-indian-property-and-us-reporting"
+  ],
+  "bookkeeping": [
+    "month-end-bookkeeping-checklist",
+    "catch-up-bookkeeping-before-filing",
+    "business-and-personal-money-separation",
+    "reconcile-stripe-or-paypal-payouts-to-sales",
+    "avoiding-duplicate-credit-card-expenses",
+    "recording-owner-cash-put-into-a-business"
+  ]
+};
+const serviceGuideLabels={individual:'Prepare your individual return',business:'Prepare your business return','foreign-reporting':'Review foreign reporting questions','indian-tax':'Coordinate US and India tax records',bookkeeping:'Get your business records filing-ready'};
 // Publish the existing footer information unchanged at accessible, linkable URLs.
 const legal={
  privacy:{title:'Privacy',sections:[
-    ['Contact requests','The form stores your name, email address, phone number, chosen service, selected plan, situation, message, submission time and a reference so Jarvis can follow up. Keep tax documents, identification numbers and bank details out of this form.'],
+    ['Contact requests','The form stores your contact details, chosen service, plan, situation, message, submission time, reference and a broad page category so Jarvis can follow up. If you allow optional analytics, a recognized referral or campaign channel may also be retained privately with the inquiry to understand lead sources. Raw referrer URLs, search terms and campaign text are not included in this attribution; no form entries or tax details are sent to analytics. Keep tax documents, identification numbers and bank details out of this form.'],
   ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.'],
   ...(analyticsPath?[['Optional website analytics','If you allow it, Vercel Web Analytics counts visits to selected public pages. Contact, estimator and private paths are excluded; query strings and URL fragments are removed from pageview URLs. Form entries, tax details and custom events are not sent by this integration. Your choice is remembered in this browser and you can disable future tracking in the footer.']]:[]),
   ['Tax estimates','Estimator entries are calculated in your browser without being saved to local storage. If you submit the report form with consent, your contact details, normalized estimate inputs, calculation results, model version and submission reference are stored privately for Jarvis follow-up. A calculation summary is sent to the same Jarvis inquiry Google Sheet. Closing or resetting an unsubmitted estimate clears it from the page; it does not delete a request already submitted. Reports download to your device.']
@@ -63,7 +113,8 @@ for(const [key,info] of Object.entries(legal)){
 const tiles=serviceTiles(catalog,esc);
 routes['/services']=page('Services',intro('SERVICES','Support for every stage.','Explore individual, business, cross-border and bookkeeping support.')+'<section class="section tile-grid">'+tiles+'</section>'+cta);
 for(const [id,s] of Object.entries(catalog)){
- routes['/services/'+id]=page(s.name,intro('SERVICES',esc(s.name),esc(s.intro))+'<section class="section service-detail"><div><h2>What we can help with</h2><ul>'+s.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><aside><h3>Prepare for your conversation</h3><p>Bring recent returns, relevant statements and a short timeline. We’ll confirm the filing years, scope, deadline and quote before work begins.</p><a class="pill outline" href="/resources/blogs">Read tax insights</a><a class="pill outline" href="/pricing/'+(id==='foreign-reporting'||id==='indian-tax'?'individual':id)+'">View pricing</a></aside></section>'+cta.replace('class="pill consult"','class="pill consult" data-pick="'+(id==='individual'?'personal':id)+'"'));
+ const searchCopy=serviceSearchCopy[id];
+ routes['/services/'+id]=page(searchCopy?.heading||s.name,intro('SERVICES',esc(searchCopy?.heading||s.name),esc(searchCopy?.description||s.intro))+'<section class="section service-detail"><div><h2>What we can help with</h2><ul>'+s.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><aside><h3>Prepare for your conversation</h3><p>Bring recent returns, relevant statements and a short timeline. We’ll confirm the filing years, scope, deadline and quote before work begins.</p><a class="pill outline" href="/resources/blogs">Read tax insights</a><a class="pill outline" href="/pricing/'+(id==='foreign-reporting'||id==='indian-tax'?'individual':id)+'">View pricing</a></aside></section>'+cta.replace('class="pill consult"','class="pill consult" data-pick="'+(id==='individual'?'personal':id)+'"'));
 }
 routes['/services/accounting']=routes['/services/bookkeeping'].replaceAll('<title>Bookkeeping &amp; accounting','<title>Accounting');
 function pricePage(category){
@@ -91,6 +142,16 @@ for(const b of blogs) {
 }
 const slugs=new Set(blogs.map(b=>b.slug));
 if(slugs.size!==blogs.length || blogs.some(b=>!b.related.every(slug=>slugs.has(slug)&&slug!==b.slug))) throw Error('Duplicate guide or invalid related link');
+const guideBySlug=new Map(blogs.map(b=>[b.slug,b]));
+for(const [id,guideSlugs] of Object.entries(serviceGuideSlugs)){
+ if(!catalog[id]||guideSlugs.some(slug=>!guideBySlug.has(slug))) throw Error('Invalid service guide selection: '+id);
+ const guides=guideSlugs.map(slug=>guideBySlug.get(slug));
+ const section='<section class="section further" aria-label="Relevant tax guides"><h2>'+esc(serviceGuideLabels[id])+'</h2><p>Start with these practical guides, then discuss the filing scope and records with Jarvis.</p>'+guides.map(g=>'<a href="/resources/blogs/'+g.slug+'">'+esc(g.title)+'</a>').join('')+'</section>';
+ const route='/services/'+id;
+ routes[route]=routes[route].replace('<section class="section"><div class="call-banner">',section+'<section class="section"><div class="call-banner">');
+}
+// Keep the alternate accounting route identical to its canonical service page.
+routes['/services/accounting']=routes['/services/bookkeeping'].replaceAll('<title>Bookkeeping &amp; accounting','<title>Accounting');
 const resourceCards='<a class="resource-feature" href="/resources/tax-estimators"><span>01</span><div><h2>Tax Estimators</h2><p>Explore a 2026 federal estimate and download a line-by-line planning report.</p><b>Start your estimate</b></div></a><a class="resource-feature" href="/resources/refund-payments"><span>02</span><div><h2>Refund &amp; Payment Center</h2><p>Official federal and state refund, payment and account-access gateways in one place.</p><b>Open the center</b></div></a><a class="resource-feature" href="/resources/blogs"><span>03</span><div><h2>Blogs</h2><p>'+blogs.length+' practical articles for individuals, businesses, planning and US–India tax situations.</p><b>Explore all blogs</b></div></a>';
 routes['/resources']=page('Resources',intro('RESOURCES','Useful tools, not just links.','Explore tax estimators, official refund and payment gateways, and Jarvis tax guides.')+'<section class="section resource-hub resource-hub-three">'+resourceCards+'</section>'+cta);
 routes['/resources/tax-estimators']=page('Tax Estimators',estimatorPage());
@@ -100,9 +161,16 @@ const gatewayCards=(items,label)=>items.map(([url,title])=>'<a class="gateway" h
 routes['/resources/refund-payments']=page('Refund & Payment Center',intro('REFUND & PAYMENT CENTER','Official gateways, one clear starting point.','Check a refund, make a payment or access a tax account using the official government destination.')+'<section class="section safety-banner"><b>Security reminder</b><p>Jarvis will never ask for your IRS, ID.me, bank or state-portal password. Confirm the government domain before entering personal information.</p></section><section class="section gateway-section"><div class="sectionhead"><div><div class="eyebrow">FEDERAL</div><h2>IRS refund and payment tools.</h2></div></div><div class="gateway-grid">'+gatewayCards(federalGateways,'IRS.GOV')+'</div></section><section class="section gateway-section"><div class="sectionhead"><div><div class="eyebrow">STATE</div><h2>State tax gateways.</h2></div></div><div class="gateway-grid">'+gatewayCards(stateGateways,'OFFICIAL STATE SITE')+'</div></section><section class="section deadline-note"><h2>Before you submit a payment</h2><ol><li>Confirm the tax type and tax year.</li><li>Verify the taxpayer or business name and identification information.</li><li>Save the confirmation number and payment receipt.</li></ol></section>'+cta);
 routes['/resources/blogs']=page('Blogs',directory(blogs,esc));
 const guideService={'CROSS-BORDER':'cross','TAX PLANNING':'planning','BUSINESS TAX':'business'};
+const guideServicePage={'CROSS-BORDER':'foreign-reporting','BUSINESS TAX':'business','TAX PLANNING':'individual'};
+const guideServiceOverrides={};
+for(const id of ['individual','business','bookkeeping','indian-tax']) for(const slug of serviceGuideSlugs[id])guideServiceOverrides[slug]=id;
+for(const slug of ['f-1-and-opt-tax-residency','first-year-h-1b-tax-guide','substantial-presence-test-calculation','h-1b-job-change-tax-records','students-who-need-form-8843','form-1042-s-for-international-students','itin-application-and-renewal','dual-status-return-overview'])guideServiceOverrides[slug]='individual';
+for(const slug of ['a-year-round-small-business-tax-plan','entity-choice-tax-projection','solo-401-k-vs-sep-ira'])guideServiceOverrides[slug]='business';
 for(const b of blogs){
  const serviceId=guideService[b.category]||'personal';
- const body='<section class="section article-shell"><article><a class="breadcrumb" href="/resources/blogs">All Jarvis blogs</a><div class="eyebrow">'+esc(b.category)+'</div><h1>'+esc(b.title)+'</h1><p class="article-lead">'+esc(b.summary)+'</p><div class="article-meta">Jarvis Global Advisory · '+b.read+' · Updated <time datetime="'+b.updated+'">'+new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(b.updated))+'</time></div>'+b.body+'<aside class="article-note"><strong>General information</strong><p>Rules, limits and forms can change by year and jurisdiction. Verify the current official instructions and your facts before acting.</p></aside></article><aside class="article-side"><h2>Discuss your situation</h2><p>Bring your questions, relevant tax year and a summary of the facts. Jarvis can help you identify the next step.</p><div class="cta-stack"><button class="pill dark consult" data-pick="'+serviceId+'">Get in touch</button>'+booking+'</div></aside></section>';
+ const target=guideServiceOverrides[b.slug]||guideServicePage[b.category]||'individual';
+ const serviceLink='<a class="pill outline" href="/services/'+target+'">'+esc(catalog[target].name)+'</a>';
+ const body='<section class="section article-shell"><article><a class="breadcrumb" href="/resources/blogs">All Jarvis blogs</a><div class="eyebrow">'+esc(b.category)+'</div><h1>'+esc(b.title)+'</h1><p class="article-lead">'+esc(b.summary)+'</p><div class="article-meta">Jarvis Global Advisory · '+b.read+' · Updated <time datetime="'+b.updated+'">'+new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(b.updated))+'</time></div>'+b.body+'<aside class="article-note"><strong>General information</strong><p>Rules, limits and forms can change by year and jurisdiction. Verify the current official instructions and your facts before acting.</p></aside></article><aside class="article-side"><h2>Discuss your situation</h2><p>Bring your questions, relevant tax year and a summary of the facts. Jarvis can help you identify the next step.</p><div class="cta-stack"><button class="pill dark consult" data-pick="'+serviceId+'">Get in touch</button>'+booking+serviceLink+'</div></aside></section>';
  routes['/resources/blogs/'+b.slug]=page(b.title,body.replace('</article>',relatedLinks(b,blogs,esc)+'</article>'));
 }
 let home=template.slice(template.indexOf('<main id="main">')+16,template.indexOf('</main>'));
@@ -144,8 +212,9 @@ for(const [route,html] of Object.entries(routes)){
  const article=blogs.find(b=>route==='/resources/blogs/'+b.slug);
  const service=route.startsWith('/services/')?catalog[route.split('/').pop()]:null;
  const price=route.startsWith('/pricing/')?pricing[route.split('/').pop()]:null;
- const title=route==='/'?'Jarvis Tax | US Tax Filing & US–India Advisory':pageName(route)+' · Jarvis Global Advisory';
- const description=descriptions[canonical]||article?.summary||service?.intro||price?.intro||(legal[route.slice(1)]?.sections[0][1])||plain(html.match(/<main[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/)?.[1]||pageName(route));
+ const serviceCopy=canonical.startsWith('/services/')?serviceSearchCopy[canonical.split('/').pop()]:null;
+ const title=route==='/'?'Jarvis Tax | US Tax Filing & US–India Advisory':serviceCopy?serviceCopy.heading+' · Jarvis Tax':pageName(route)+' · Jarvis Global Advisory';
+ const description=descriptions[canonical]||article?.summary||serviceCopy?.description||service?.intro||price?.intro||(legal[route.slice(1)]?.sections[0][1])||plain(html.match(/<main[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>/)?.[1]||pageName(route));
  const webpage={'@type':'WebPage','@id':url+'#webpage',url,name:title,description,isPartOf:{'@id':website['@id']},inLanguage:'en'};
  const graph=[organization,website,webpage];
  if(route!=='/'){
