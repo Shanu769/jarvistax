@@ -29,7 +29,7 @@ template=template.replace('<script defer src="/interact.js"></script>','<script 
 let analyticsPath='';
 try { analyticsPath=JSON.parse(process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG||'{}').analytics?.scriptSrc||''; } catch {}
 if(!/^\/(?:[A-Za-z0-9_-]+\/)+script\.js$/.test(analyticsPath)) analyticsPath='';
-if(!analyticsPath&&!process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG) analyticsPath='/_vercel/insights/script.js';
+if(!analyticsPath) analyticsPath='/_vercel/insights/script.js';
 if(analyticsPath){
  template=template.replace('</head>','<script defer src="/analytics-consent.js" data-script-src="'+esc(analyticsPath)+'"></script></head>');
  template=template.replace('<div class="footer-base">','<div id="analytics-preferences" class="analytics-preferences" hidden><p><strong>Optional website analytics</strong> · Off unless you allow it.</p><div class="analytics-actions"><button type="button" data-analytics-opt="yes" aria-pressed="false">Allow analytics</button><button type="button" data-analytics-opt="no" aria-pressed="true">Keep analytics off</button></div><p id="analytics-state" role="status"></p></div><div class="footer-base">');
