@@ -170,7 +170,7 @@ dialog.addEventListener('close',()=>document.body.style.overflow='');
 const menu=$('.menubtn'),nav=$('nav');
 nav.id='main-navigation';menu.setAttribute('aria-controls',nav.id);
 const mobileActions=document.createElement('div');mobileActions.className='nav-mobile-actions';
-mobileActions.innerHTML='<button class="pill dark consult" type="button">Get in touch</button><a class="pill book" href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Book a consultation</a>';
+mobileActions.innerHTML='<button class="pill dark consult" type="button">Get in touch</button><a class="pill book" href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Book a free 30-min call</a>';
 nav.append(mobileActions);
 function closeMenu(){
  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');menu.textContent='☰';
@@ -245,8 +245,8 @@ let paused=reduce.matches||stored('pause')==='1';
 const hero=$('.hero');
 if(hero){
  const slides=[
-  ['One team for all','your financial needs.','US taxation, business support and bookkeeping for your next step.','/services'],
-  ['Your next return.','Our careful attention.','Discuss your filing needs and prepare your records with a clear plan.','/contact'],
+  ['US tax filing,','with a clear plan.','Federal, state and cross-border tax help. Know your scope and fee before work starts.','/services'],
+  ['One team for all','your financial needs.','Discuss your filing needs and prepare your records with a clear plan.','/contact'],
   ['Individual taxes','starting at $49.','Explore Essential, Plus and Premium support for your return.','/pricing/individual'],
   ['Your business.','Our tax expertise.','Business filing starts at $250 for the Starter package.','/pricing/business'],
   ['Simplify your books.','Plan your next move.','Monthly bookkeeping and reports to prepare for tax season.','/services/bookkeeping']
