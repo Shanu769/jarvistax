@@ -24,6 +24,15 @@ for(const [key,label] of [['privacy','Privacy Policy'],['terms','Terms &amp; Con
 }
 template=template.replaceAll('info@jarvistax.co',settings.email).replaceAll('{{booking}}',settings.booking);
 template=template.replace('<script defer src="/interact.js"></script>','<script defer src="/app.js"></script>');
+// Vercel injects its own same-origin analytics script path at build time.
+// Do not guess a path or enable analytics when this public config is absent.
+let analyticsPath='';
+try { analyticsPath=JSON.parse(process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG||'{}').analytics?.scriptSrc||''; } catch {}
+if(!/^\/(?:[A-Za-z0-9_-]+\/)+script\.js$/.test(analyticsPath)) analyticsPath='';
+if(analyticsPath){
+ template=template.replace('</head>','<script defer src="/analytics-consent.js" data-script-src="'+esc(analyticsPath)+'"></script></head>');
+ template=template.replace('<div class="footer-base">','<div id="analytics-preferences" class="analytics-preferences" hidden><p><strong>Optional website analytics</strong> · Off unless you allow it.</p><div class="analytics-actions"><button type="button" data-analytics-opt="yes" aria-pressed="false">Allow analytics</button><button type="button" data-analytics-opt="no" aria-pressed="true">Keep analytics off</button></div><p id="analytics-state" role="status"></p></div><div class="footer-base">');
+}
 const head=template.slice(0,template.indexOf('<main id="main">'));
 const tail=template.slice(template.indexOf('<footer id="footer"'));
 const page=(title,content)=>head.replace(/<title>.*?<\/title>/,'<title>'+esc(title)+' · Jarvis Global Advisory</title>').replace(/name="description" content="[^"]*"/,'name="description" content="'+esc(title+' from Jarvis Global Advisory. Explore your options and book a free introductory call.')+'"')+'<main id="main">'+content+'</main>'+tail;
@@ -35,6 +44,7 @@ const legal={
  privacy:{title:'Privacy',sections:[
     ['Contact requests','The form stores your name, email address, phone number, chosen service, selected plan, situation, message, submission time and a reference so Jarvis can follow up. Keep tax documents, identification numbers and bank details out of this form.'],
   ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.'],
+  ...(analyticsPath?[['Optional website analytics','If you allow it, Vercel Web Analytics counts visits to selected public pages. Contact, estimator and private paths are excluded; query strings and URL fragments are removed from pageview URLs. Form entries, tax details and custom events are not sent by this integration. Your choice is remembered in this browser and you can disable future tracking in the footer.']]:[]),
   ['Tax estimates','Estimator entries are calculated in your browser without being saved to local storage. If you submit the report form with consent, your contact details, normalized estimate inputs, calculation results, model version and submission reference are stored privately for Jarvis follow-up. A calculation summary is sent to the same Jarvis inquiry Google Sheet. Closing or resetting an unsubmitted estimate clears it from the page; it does not delete a request already submitted. Reports download to your device.']
  ]},
  terms:{title:'Terms and conditions',sections:[

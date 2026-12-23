@@ -317,3 +317,5 @@ img,video,svg{max-width:100%}img,video{height:auto}
  body:not(.paused) .lead-guide:is(:hover,:focus-visible) .stamp{transform:rotate(10deg) scale(1.1)}
 }
 
+
+.analytics-preferences{padding:16px 0;border-bottom:1px solid #423b4c;color:#d7d0e2;font-size:13px}.analytics-preferences[hidden]{display:none}.analytics-preferences p{margin:8px 0}.analytics-actions{display:flex;flex-wrap:wrap;gap:8px}.analytics-actions button{padding:8px 12px;min-height:44px;color:white;border:1px solid #76688c;border-radius:6px;background:none}.analytics-actions button[aria-pressed="true"]{background:#51436b}
