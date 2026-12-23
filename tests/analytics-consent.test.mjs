@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const code=readFileSync(new URL('../ui/analytics-consent.js',import.meta.url),'utf8');
-function harness({path='/',consent=null,referrer='',scriptSrc='/_analytics-test/script.js',blockedStorage=false}={}){
+function harness({path='/',consent=null,referrer='',origin='https://jarvistax.vercel.app',scriptSrc='/_analytics-test/script.js',blockedStorage=false}={}){
   const added=[],prefs={value:consent},state={};
   const buttons=['yes','no'].map(v=>({dataset:{analyticsOpt:v},attrs:{},addEventListener(_,fn){this.click=fn},setAttribute(k,v){this.attrs[k]=v}}));
   const box={hidden:true,querySelectorAll(){return buttons}};
-  const location=new URL('https://jarvistax.vercel.app'+path);
+  const location=new URL(origin+path);
   const context={URL,location,document:{currentScript:{dataset:{scriptSrc}},referrer,getElementById(id){return id==='analytics-state'?state:box},createElement(){return{}},head:{append(x){added.push(x)}}},window:{addEventListener(){}},localStorage:{getItem(){if(blockedStorage)throw Error('blocked');return prefs.value},setItem(k,v){if(blockedStorage)throw Error('blocked');prefs.value=v}}};
   vm.runInNewContext(code,context);
   return {added,box,buttons,context,state,get hook(){return context.window.vaq?.[0]?.[1]}};
@@ -26,4 +26,9 @@ test('nonpublic routes and sensitive referrers never load tracking',()=>{
 test('invalid script paths and unavailable browser storage fail closed',()=>{
  assert.equal(harness({scriptSrc:'https://somewhere.example/script.js',consent:'yes'}).added.length,0);
  const h=harness({blockedStorage:true});h.buttons[0].click();assert.equal(h.added.length,0);
+});
+
+test('tracking only loads on verified HTTPS Jarvis project origins',()=>{
+ for(const origin of ['https://example.com','https://jarvistax.evil.example','http://jarvistax.vercel.app','https://jarvistax-otherteam.vercel.app'])assert.equal(harness({origin,consent:'yes'}).added.length,0);
+ for(const origin of ['https://jarvistax.vercel.app','https://jarvistax.in','https://www.jarvistax.in','https://jarvistax-6xkzmzczr-dreamscriptmusic-2230.vercel.app'])assert.equal(harness({origin,consent:'yes'}).added.length,1);
 });

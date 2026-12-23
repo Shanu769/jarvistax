@@ -2,6 +2,8 @@
   const loader=document.currentScript;
   const path=loader?.dataset.scriptSrc||'';
   if(!/^\/(?:[A-Za-z0-9_-]+\/)+script\.js$/.test(path))return;
+  const host=location.hostname, officialHost=['jarvistax.vercel.app','jarvistax.in','www.jarvistax.in'].includes(host)||/^jarvistax(?:-[a-z0-9-]+)?-dreamscriptmusic-2230\.vercel\.app$/.test(host);
+  if(location.protocol!=='https:'||!officialHost)return;
   const box=document.getElementById('analytics-preferences'),state=document.getElementById('analytics-state');
   if(!box||!state)return;
   const key='jarvis-analytics-opt';

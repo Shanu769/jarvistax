@@ -25,11 +25,11 @@ for(const [key,label] of [['privacy','Privacy Policy'],['terms','Terms &amp; Con
 template=template.replaceAll('info@jarvistax.co',settings.email).replaceAll('{{booking}}',settings.booking);
 template=template.replace('<script defer src="/interact.js"></script>','<script defer src="/app.js"></script>');
 // Vercel injects its own same-origin analytics script path at build time.
-// The legacy route was confirmed to serve Vercel analytics JavaScript on this project's current deployment and preview. Use it only in Vercel builds when dynamic config is absent.
+// The legacy route was confirmed to serve Vercel analytics JavaScript on this project's current deployment and preview. The consent loader separately verifies the official HTTPS origin before loading it.
 let analyticsPath='';
 try { analyticsPath=JSON.parse(process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG||'{}').analytics?.scriptSrc||''; } catch {}
 if(!/^\/(?:[A-Za-z0-9_-]+\/)+script\.js$/.test(analyticsPath)) analyticsPath='';
-if(!analyticsPath&&process.env.VERCEL==='1'&&!process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG) analyticsPath='/_vercel/insights/script.js';
+if(!analyticsPath&&!process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG) analyticsPath='/_vercel/insights/script.js';
 if(analyticsPath){
  template=template.replace('</head>','<script defer src="/analytics-consent.js" data-script-src="'+esc(analyticsPath)+'"></script></head>');
  template=template.replace('<div class="footer-base">','<div id="analytics-preferences" class="analytics-preferences" hidden><p><strong>Optional website analytics</strong> · Off unless you allow it.</p><div class="analytics-actions"><button type="button" data-analytics-opt="yes" aria-pressed="false">Allow analytics</button><button type="button" data-analytics-opt="no" aria-pressed="true">Keep analytics off</button></div><p id="analytics-state" role="status"></p></div><div class="footer-base">');
