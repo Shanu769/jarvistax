@@ -8,7 +8,7 @@
   if(!box||!state)return;
   const key='jarvis-analytics-opt';
   const permitted=()=>{try{return localStorage.getItem(key)==='yes'}catch{return false}};
-  const publicPath=/^\/(?:|about\/?|(?:services|pricing)(?:\/[a-z0-9-]+)?\/?|resources(?:\/blogs(?:\/[a-z0-9-]+)?|\/refund-payments)?\/?)$/;
+  const publicPath=/^\/(?:|about\/?|(?:services|pricing)(?:\/[a-z0-9-]+)?\/?|resources(?:\/blogs(?:\/[a-z0-9-]+)?|\/(?:refund-payments|state-tax-filing))?\/?)$/;
   const referrerSafe=()=>{
     if(!document.referrer)return true;
     try{

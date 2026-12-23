@@ -1,0 +1,302 @@
+[
+  {
+    "state": "Alabama",
+    "slug": "alabama",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/alabama",
+    "forms": "https://www.revenue.alabama.gov/forms/"
+  },
+  {
+    "state": "Alaska",
+    "slug": "alaska",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/alaska"
+  },
+  {
+    "state": "Arizona",
+    "slug": "arizona",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/arizona"
+  },
+  {
+    "state": "Arkansas",
+    "slug": "arkansas",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/arkansas"
+  },
+  {
+    "state": "California",
+    "slug": "california",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/california",
+    "forms": "https://www.ftb.ca.gov/forms/",
+    "topicLabel": "California FTB: part-year and nonresident returns",
+    "topicUrl": "https://www.ftb.ca.gov/file/personal/residency-status/part-year-and-nonresident.html",
+    "note": "If you moved into or out of California or earned California-source income while living elsewhere, review Form 540NR and keep a record of your time and work in the state."
+  },
+  {
+    "state": "Colorado",
+    "slug": "colorado",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/colorado",
+    "forms": "https://tax.colorado.gov/forms-in-number-order"
+  },
+  {
+    "state": "Connecticut",
+    "slug": "connecticut",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/connecticut"
+  },
+  {
+    "state": "Delaware",
+    "slug": "delaware",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/delaware",
+    "forms": "https://revenue.delaware.gov/forms/"
+  },
+  {
+    "state": "District of Columbia",
+    "slug": "district-of-columbia",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/district-of-columbia"
+  },
+  {
+    "state": "Florida",
+    "slug": "florida",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/florida",
+    "forms": "https://floridarevenue.com/pages/forms_index.aspx",
+    "topicLabel": "Florida Department of Revenue: tax information for new residents",
+    "topicUrl": "https://floridarevenue.com/forms_library/current/brochure/gt800025.pdf",
+    "note": "Florida does not levy individual income tax. Federal returns, taxes from other states, and applicable business or other Florida taxes may still require attention."
+  },
+  {
+    "state": "Georgia",
+    "slug": "georgia",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/georgia",
+    "forms": "https://dor.georgia.gov/documents/forms"
+  },
+  {
+    "state": "Hawaii",
+    "slug": "hawaii",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/hawaii"
+  },
+  {
+    "state": "Idaho",
+    "slug": "idaho",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/idaho",
+    "forms": "https://tax.idaho.gov/taxes/income-tax/individual-income/forms/?ch=ind&t=tt&y=9999"
+  },
+  {
+    "state": "Illinois",
+    "slug": "illinois",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/illinois",
+    "forms": "https://tax.illinois.gov/forms.html",
+    "topicLabel": "Illinois Department of Revenue: Schedule NR",
+    "topicUrl": "https://tax.illinois.gov/research/publications/pubs/illinois-schedule-nr-for-individuals.html",
+    "note": "If residency changed or you earned Illinois-source income as a nonresident, review Schedule NR and keep records of when and where income was earned."
+  },
+  {
+    "state": "Indiana",
+    "slug": "indiana",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/indiana"
+  },
+  {
+    "state": "Iowa",
+    "slug": "iowa",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/iowa",
+    "forms": "https://revenue.iowa.gov/forms"
+  },
+  {
+    "state": "Kansas",
+    "slug": "kansas",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/kansas"
+  },
+  {
+    "state": "Kentucky",
+    "slug": "kentucky",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/kentucky"
+  },
+  {
+    "state": "Louisiana",
+    "slug": "louisiana",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/louisiana"
+  },
+  {
+    "state": "Maine",
+    "slug": "maine",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/maine"
+  },
+  {
+    "state": "Maryland",
+    "slug": "maryland",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/maryland"
+  },
+  {
+    "state": "Massachusetts",
+    "slug": "massachusetts",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/massachusetts",
+    "forms": "https://www.mass.gov/info-details/tax-forms-and-instructions"
+  },
+  {
+    "state": "Michigan",
+    "slug": "michigan",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/michigan",
+    "forms": "https://www.michigan.gov/taxes"
+  },
+  {
+    "state": "Minnesota",
+    "slug": "minnesota",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/minnesota"
+  },
+  {
+    "state": "Mississippi",
+    "slug": "mississippi",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/mississippi",
+    "forms": "https://www.dor.ms.gov/forms-resources/form-search?division=individual_forms"
+  },
+  {
+    "state": "Missouri",
+    "slug": "missouri",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/missouri"
+  },
+  {
+    "state": "Montana",
+    "slug": "montana",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/montana"
+  },
+  {
+    "state": "Nebraska",
+    "slug": "nebraska",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/nebraska",
+    "forms": "https://revenue.nebraska.gov/about/forms/individual-income-tax-forms"
+  },
+  {
+    "state": "Nevada",
+    "slug": "nevada",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/nevada"
+  },
+  {
+    "state": "New Hampshire",
+    "slug": "new-hampshire",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/new-hampshire"
+  },
+  {
+    "state": "New Jersey",
+    "slug": "new-jersey",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/new-jersey",
+    "topicLabel": "New Jersey Division of Taxation: common filing mistakes",
+    "topicUrl": "https://nj.gov/treasury/taxation/notice-common.shtml",
+    "note": "New Jersey uses the resident return for a qualifying part-year resident. Keep your move dates, New Jersey W-2 state wages, and records of income taxed by another jurisdiction."
+  },
+  {
+    "state": "New Mexico",
+    "slug": "new-mexico",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/new-mexico",
+    "forms": "https://www.tax.newmexico.gov/forms-publications/"
+  },
+  {
+    "state": "New York",
+    "slug": "new-york",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/new-york",
+    "topicLabel": "New York Tax Department: nonresident and part-year returns",
+    "topicUrl": "https://www.tax.ny.gov/pit/ads/it203_information.htm",
+    "note": "If you did not live in New York for the whole year, review IT-203 and check whether income earned in New York or New York City and Yonkers residency rules affect your return."
+  },
+  {
+    "state": "North Carolina",
+    "slug": "north-carolina",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/north-carolina"
+  },
+  {
+    "state": "North Dakota",
+    "slug": "north-dakota",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/north-dakota"
+  },
+  {
+    "state": "Ohio",
+    "slug": "ohio",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/ohio"
+  },
+  {
+    "state": "Oklahoma",
+    "slug": "oklahoma",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/oklahoma",
+    "forms": "https://oklahoma.gov/tax/forms.html"
+  },
+  {
+    "state": "Oregon",
+    "slug": "oregon",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/oregon",
+    "forms": "https://www.oregon.gov/dor/programs/individuals/Pages/default.aspx"
+  },
+  {
+    "state": "Pennsylvania",
+    "slug": "pennsylvania",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/pennsylvania",
+    "forms": "https://www.pa.gov/agencies/revenue/forms-and-publications",
+    "topicLabel": "Pennsylvania Department of Revenue: residency guidance",
+    "topicUrl": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/determining-residency",
+    "note": "Pennsylvania has its own residency and income classifications. If moving or commuting across state lines, review residency, wage withholding and any applicable reciprocal agreement."
+  },
+  {
+    "state": "Rhode Island",
+    "slug": "rhode-island",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/rhode-island"
+  },
+  {
+    "state": "South Carolina",
+    "slug": "south-carolina",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/south-carolina",
+    "forms": "https://dor.sc.gov/find-a-form"
+  },
+  {
+    "state": "South Dakota",
+    "slug": "south-dakota",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/south-dakota"
+  },
+  {
+    "state": "Tennessee",
+    "slug": "tennessee",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/tennessee"
+  },
+  {
+    "state": "Texas",
+    "slug": "texas",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/texas",
+    "forms": "https://comptroller.texas.gov/taxes/franchise/forms/",
+    "topicLabel": "Texas Comptroller: franchise tax",
+    "topicUrl": "https://comptroller.texas.gov/taxes/franchise/",
+    "note": "Texas has no state individual income tax. If you own a business, check whether franchise-tax reporting or other obligations apply; federal filing and other-state income are separate."
+  },
+  {
+    "state": "Utah",
+    "slug": "utah",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/utah"
+  },
+  {
+    "state": "Vermont",
+    "slug": "vermont",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/vermont"
+  },
+  {
+    "state": "Virginia",
+    "slug": "virginia",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/virginia"
+  },
+  {
+    "state": "Washington",
+    "slug": "washington",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/washington",
+    "forms": "https://dor.wa.gov/forms-publications/forms-subject",
+    "topicLabel": "Washington Department of Revenue: income tax",
+    "topicUrl": "https://dor.wa.gov/taxes-rates/income-tax",
+    "note": "For tax year 2026, Washington does not have a general individual income tax. Check separately for capital gains excise tax or business and occupation tax if relevant; the state has announced future income-tax changes."
+  },
+  {
+    "state": "West Virginia",
+    "slug": "west-virginia",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/west-virginia"
+  },
+  {
+    "state": "Wisconsin",
+    "slug": "wisconsin",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/wisconsin"
+  },
+  {
+    "state": "Wyoming",
+    "slug": "wyoming",
+    "irs": "https://www.irs.gov/businesses/small-businesses-self-employed/wyoming",
+    "forms": "https://excise-tax-div.wyo.gov/forms"
+  }
+]

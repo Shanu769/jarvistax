@@ -32,3 +32,9 @@ test('tracking only loads on verified HTTPS Jarvis project origins',()=>{
  for(const origin of ['https://example.com','https://jarvistax.evil.example','http://jarvistax.vercel.app','https://jarvistax-otherteam.vercel.app'])assert.equal(harness({origin,consent:'yes'}).added.length,0);
  for(const origin of ['https://jarvistax.vercel.app','https://jarvistax.in','https://www.jarvistax.in','https://jarvistax-6xkzmzczr-dreamscriptmusic-2230.vercel.app'])assert.equal(harness({origin,consent:'yes'}).added.length,1);
 });
+
+test('state directory pageviews require consent and strip state anchors and query strings',()=>{
+ const path='/resources/state-tax-filing';assert.equal(harness({path}).added.length,0);
+ const h=harness({path,consent:'yes'});assert.equal(h.added.length,1);
+ assert.equal(h.hook({type:'pageview',url:'https://jarvistax.vercel.app'+path+'?private=1#state-texas'}).url,'https://jarvistax.vercel.app'+path);
+});
