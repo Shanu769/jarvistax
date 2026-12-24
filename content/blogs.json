@@ -116,40 +116,45 @@
   {
     "slug": "where-is-my-federal-refund",
     "category": "IRS & FILING",
-    "title": "Where is my federal refund?",
-    "summary": "Use the IRS refund tracker with the exact federal refund shown on your filed return.",
-    "detail": "Confirm electronic acceptance before checking. Enter the correct year, filing status, identification number and whole-dollar federal amount only on the official tracker. An amended return has a separate process.",
-    "example": "Federal refund $1,480 plus state refund $220 gives $1,700 combined. Enter $1,480 on the federal tracker. If the IRS requests verification, follow the official notice. Avoid filing a duplicate while waiting.",
+    "title": "Where Is My IRS Tax Refund? How to Check Your Status",
+    "summary": "Track your federal income tax refund using the official IRS tool, understand the processing stages, and know when to follow up.",
+    "detail": "Start with the IRS refund tracker rather than an unofficial website or social media link. Have the tax year, filing status, taxpayer identification number and exact whole-dollar federal refund from the filed return available. Enter these details only on the official IRS page. A state refund is separate and must be checked with the relevant state tax agency.\n\nWhen should you check? For a current-year electronic return, the IRS generally makes status information available after 24 hours. A prior-year electronically filed return may take about three days to appear. A mailed return can take around four weeks before status is available. These are tracker availability estimates, not promises that the refund will arrive by then. The IRS reports that most refunds are processed within 21 days, but corrections, additional review and identity verification can extend processing.\n\nUnderstand the tracker stages: when the IRS indicates receipt, the return is still being processed. Approval means the refund has been authorized and you may receive an estimated payment date. When the payment is shown as sent, check the account or delivery method on your return; your financial institution can take additional time to make the deposit available. A change in the refund amount may reflect an IRS adjustment or offset. Review any official notice before taking action.\n\nIf you filed an amended Form 1040-X, use the separate amended-return status tool, generally available three weeks after submission. The ordinary refund tracker is not the right place to monitor that process. If your return was rejected electronically, resolve the rejection with your filing provider first. Do not send another original return simply because the accepted return is still processing.\n\nBe cautious with refund-related messages: the IRS tracker is free. Do not provide your SSN, banking credentials, ID.me login or an image of the tax return to somebody claiming to speed up a refund.",
+    "example": "Suppose the filed federal return shows $1,480 to be refunded and the state return shows $220. Your combined expected refund is $1,700, but the amount for the IRS tracker is $1,480. If the original return was electronically accepted yesterday and no status is available yet, give the tracker its usual update time and recheck the same federal amount. If an official notice later shows a change, compare that notice with the original filed return.",
     "sources": [
       "refund",
+      "refundtiming",
+      "amendedstatus",
       "acct"
     ],
     "related": [
       "how-to-check-a-state-refund",
       "why-a-bigger-paycheck-can-mean-a-smaller-refund"
     ],
-    "updated": "2026-12-22",
-    "nextHeading": "Read the tracker before taking action",
-    "nextStep": "“Return received” means processing is underway. “Refund approved” usually comes with an expected date. “Refund sent” means you can check with the bank or watch for delivery. If the amount differs from the return, look for a notice explaining an adjustment or offset. Keep your acceptance record and a copy of the return handy. Enter bank and identity information only through a verified official channel."
+    "updated": "2026-12-24",
+    "nextHeading": "When to follow up",
+    "nextStep": "Keep your electronic acceptance record and a copy of the filed return. Check the official tracker for current instructions: follow any request for information or identity verification using an official IRS channel. If the tracker advises you to contact the IRS, or the published follow-up window has passed, use the contact guidance on the official refund page. Do not file a duplicate return or disclose personal tax information in a general online inquiry."
   },
   {
     "slug": "form-1099-nec-filing-guide",
     "category": "BUSINESS TAX",
-    "title": "Form 1099-NEC filing guide",
-    "summary": "For 2026, the general business reporting threshold for nonemployee services is $2,000. Your income still counts below that amount.",
-    "detail": "Payers should check W-9 details, payment methods and exceptions including backup withholding. Recipients should reconcile all payments to invoices, including those without a form.",
-    "example": "A freelancer receives $1,500 by check from one business and has $300 eligible expenses. Even when the payer generally need not issue a form, $1,200 of net profit enters the self-employment analysis.",
+    "title": "2026 Form 1099-NEC: Reporting Threshold and Filing Guide",
+    "summary": "The general 2026 nonemployee compensation reporting threshold is $2,000. Learn what that means for businesses and independent contractors filing in 2027.",
+    "detail": "The $2,000 general threshold for reportable nonemployee service payments in 2026 is an information-reporting rule for payers, not a tax-free allowance for recipients. The payer generally looks at the total reportable payments to a payee over the calendar year, rather than applying the threshold to each invoice separately. Certain payments and recipients have special rules, and federal backup withholding can require Form 1099-NEC even below the general threshold.\n\nIf you operate a business and pay contractors, first establish whether the worker is correctly treated as a nonemployee. Obtain an appropriate Form W-9 for a US payee, reconcile invoices and payment dates, and review exceptions before preparing information returns. Payments settled by payment cards or qualifying third-party payment networks are generally reported by the settlement entity under the Form 1099-K rules rather than again as direct Form 1099-NEC payments. Check the latest instructions when the transaction or recipient falls outside the usual rules.\n\nIf you receive Form 1099-NEC, box 1 generally reports the gross compensation; it does not account for your business expenses. Box 4 shows federal tax withheld if applicable. Include all business receipts even when a client does not send an information return. For a sole proprietor, ordinary and necessary business expenses supported by records generally reduce business profit on Schedule C. Net earnings from self-employment of $400 or more generally trigger self-employment tax and the associated filing requirement; this is distinct from the payer's $2,000 reporting threshold. Estimated payments may also be needed.\n\nMaintain invoice records, bank and processor statements, expense receipts, and a reconciliation of every 1099 to the underlying transactions. Do not count one sale twice simply because it appears on both Form 1099-K and Form 1099-NEC. If a form is wrong, ask the issuer for a corrected statement and retain your reconciliation. Do not assume that merely receiving Form 1099-NEC automatically determines employment classification.",
+    "example": "A contractor earns $1,500 directly from one business during 2026 and has $300 of eligible business expenses. Assuming no special reporting exception, that business is generally below the $2,000 Form 1099-NEC threshold. The contractor still has $1,500 of gross receipts and $1,200 of business profit before the self-employment tax calculation. In a different case, two direct $1,250 invoices paid by the same qualifying business in 2026 total $2,500 and can meet its annual reporting threshold.",
     "sources": [
       "i1099mec",
-      "nec"
+      "p1099",
+      "nec",
+      "gigwork",
+      "es"
     ],
     "related": [
       "contractors-paid-by-card-or-direct-transfer",
       "schedule-c-expense-categories"
     ],
-    "updated": "2026-12-22",
-    "nextHeading": "How to close the year",
-    "nextStep": "Make a list by payer with invoice number, gross amount, payment date and payment method. Separate direct payments from card or payment network transactions. A $2,500 project paid in two direct installments of $1,250 by the same business in one year can meet the annual reporting threshold. If a form includes a duplicate or the wrong taxpayer ID, ask the issuer for a corrected copy and retain the correspondence with your records."
+    "updated": "2026-12-24",
+    "nextHeading": "Checklist before you file",
+    "nextStep": "For each payer or contractor, review total annual payments, payment method, tax identification details, any withholding and information-return corrections. For a recipient, prepare a year-end profit-and-loss summary and compare it with your actual receipts. Review Schedule C, Schedule SE, estimated payments and state filing obligations as applicable. Check the IRS instructions for the current filing and furnishing deadlines, and discuss uncertain classification or international payments with a tax professional."
   },
   {
     "slug": "marketplace-insurance-and-a-2026-repayment-surprise",
@@ -320,19 +325,22 @@
   {
     "slug": "how-to-read-form-w-2-before-filing",
     "category": "PERSONAL TAX",
-    "title": "How to read Form W-2 before filing",
-    "summary": "Federal wages, Social Security wages and take-home pay can differ on the same W-2.",
-    "detail": "Compare boxes 1, 3 and 5 with year-end payroll. Box 2 shows federal income tax withheld. Boxes 4 and 6 cover payroll taxes. Review box 12 codes and state entries for each employer.",
-    "example": "With $80,000 gross wages and $5,000 of traditional pretax 401(k) deferrals, box 1 can show $75,000 while boxes 3 and 5 show $80,000, assuming no other differences. Verify code D before reporting another deduction.",
+    "title": "How to Read Your 2026 Form W-2 Before Filing in 2027",
+    "summary": "Understand W-2 boxes 1–6, retirement contributions, 2026 tip and overtime codes, and state wages before preparing your US tax return.",
+    "detail": "Start by checking that the employer, your name and the taxpayer identification information are correct. Collect a separate W-2 for each employer. If payroll provided multiple pages for one job, determine whether they contain additional state information or are duplicate copies before entering wages twice.\n\nFederal wages and payments: Box 1 is the federal income-tax wage figure, while box 2 is the federal income tax already withheld. The amount deposited into your bank account is not the wage amount to report. It reflects withholding and other payroll deductions. A mismatch with your last pay statement may be legitimate, but reconcile it before filing.\n\nPayroll taxes: Boxes 3 and 5 record the wages used for Social Security and Medicare, respectively. Box 4 is Social Security tax withheld and box 6 is Medicare tax withheld. Some compensation, retirement contributions and benefits affect these calculations differently; Social Security also has an annual wage limit. Do not add boxes 4 and 6 to federal income-tax withholding.\n\nRetirement and benefits: Box 12 codes identify particular payroll items. Code D commonly identifies traditional 401(k) salary deferrals; those amounts generally have already reduced federal taxable wages, so do not deduct them again. Code AA identifies Roth 401(k) deferrals, which do not reduce federal taxable wages in the same way. Code DD reports the cost of employer-sponsored health coverage for information rather than as a separate deduction. Review box 13 if you are considering an IRA deduction.\n\nFor 2026, box 12 code TT identifies qualifying overtime compensation reported by the employer, and TP identifies reported cash tips. These are not automatic tax exemptions. Confirm eligibility and applicable limitations for the separate federal deductions; see the related guide on the new W-2 codes.\n\nState and local reporting: Compare boxes 15–20 with the dates and locations where you lived and worked. A state wage figure alone does not decide whether you need to file a state return. Keep remote-work, relocation and multiple-employer records if they apply.",
+    "example": "An employee earned $80,000 before a $5,000 traditional 401(k) salary deferral. With no other wage adjustments and earnings below the Social Security wage limit, federal wages may be $75,000 (box 1) while Social Security and Medicare wages remain $80,000 (boxes 3 and 5). If federal withholding was $7,800, that is a payment toward income tax, not a deduction from income. Reconcile the actual form rather than reconstructing it from take-home pay.",
     "sources": [
-      "iw2w3"
+      "iw2w3",
+      "miss",
+      "w2topic154"
     ],
     "related": [
       "your-2026-w-2-has-new-codes-what-can-you-deduct",
       "two-employers-withheld-too-much-social-security-tax"
     ],
-    "updated": "2026-12-22",
-    "nextStep": "Compare box 2 with federal income tax withheld on your final pay stub. Track Social Security and Medicare separately so you do not count them as federal income tax payments."
+    "updated": "2026-12-24",
+    "nextStep": "For a 2026 W-2 that has not arrived or is inaccurate by February 1, 2027, check payroll and contact your employer for a copy or correction. If it is still unresolved by the end of February, follow the IRS missing-form procedure. Form 4852 may be available when a corrected form cannot be obtained in time; keep supporting records and update your return if a later corrected form changes what you reported. Never upload a W-2 or SSN in a general website inquiry.",
+    "nextHeading": "What if the W-2 is missing or wrong?"
   },
   {
     "slug": "where-to-report-form-1099-da",
