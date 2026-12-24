@@ -21,6 +21,21 @@ test('branded entry pages have accurate consultation and crawlable logo signals'
   assert.match(logo,/width="192" height="192"/);
   const org=JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].find(o=>o['@type']==='Organization');
   assert.equal(org.logo.url,'https://jarvistax.vercel.app/jarvis-icon.svg');
+  assert.equal(org.name,'Jarvis Global Advisory');
+  assert.equal(org.alternateName,'Jarvis Tax');
+  for(const html of [home,contact,about]){
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const websites=graph.filter(o=>o['@type']==='WebSite');
+    assert.equal(websites.length,1);
+    assert.deepEqual(websites[0].alternateName,['Jarvis Global Advisory']);
+    assert.equal(websites[0].name,'Jarvis Tax');
+    assert.equal(websites[0].url,'https://jarvistax.vercel.app/');
+    assert.equal(websites[0].publisher['@id'],org['@id']);
+    assert.match(html,/<meta property="og:site_name" content="Jarvis Tax">/);
+    assert.match(html,/<b>Jarvis Tax<\/b><small>GLOBAL ADVISORY<\/small>/);
+  }
+  assert.match(home,/Jarvis Tax, by Jarvis Global Advisory/);
+
   assert.match(about,/Know who is handling your return/);assert.match(about,/relevant qualifications and experience/);assert.match(contact,/request a preferred callback time and time zone/);
   for(const html of [home,contact,about])assert.match(html,/href="https:\/\/cal\.com\/jarvistax\/30min"/);
   assert.equal((await read('sitemap.xml')).match(/<loc>/g).length,270);

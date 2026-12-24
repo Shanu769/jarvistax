@@ -22,7 +22,7 @@ const resources='<a href="/resources/state-tax-filing"><b>US State Tax Filing</b
 template=template.replace(/<nav aria-label="Main">.*?<\/nav>/s,'<nav aria-label="Main"><div class="navgroup"><a href="/services">Services</a><button class="expand-nav" aria-expanded="false" aria-controls="service-menu" aria-label="Expand services"><span class="chevron" aria-hidden="true"></span></button><div id="service-menu" class="mega">'+mega+'</div></div><a href="/pricing">Pricing</a><div class="navgroup"><a href="/resources">Resources</a><button class="expand-nav" aria-expanded="false" aria-controls="resource-menu" aria-label="Expand resources"><span class="chevron" aria-hidden="true"></span></button><div id="resource-menu" class="mega resource-menu">'+resources+'</div></div><a href="/about">About us</a><a href="/contact">Contact us</a></nav>');
 template=template.replace('<button data-check="business">Records to gather</button>','<a href="/services/bookkeeping">Records to gather</a>');
 template=template.replaceAll('<span class="monogram">','<span class="monogram" aria-hidden="true">');
-template=template.replaceAll('aria-label="Jarvis Global Advisory home"','title="Jarvis Global Advisory home"');
+template=template.replaceAll('aria-label="Jarvis Tax by Jarvis Global Advisory home"','title="Jarvis Tax by Jarvis Global Advisory home"');
 for(const [key,label] of [['privacy','Privacy Policy'],['terms','Terms &amp; Conditions'],['disclaimer','Disclaimer']]){
  template=template.replace('<button data-info="'+key+'">'+label+'</button>','<a href="/'+key+'">'+label+'</a>');
 }
@@ -233,7 +233,7 @@ const descriptions={
  '/about':'Learn about Jarvis Global Advisory and its approach to US tax filing, business compliance, foreign reporting, India tax support and bookkeeping.'
 };
 const organization={'@type':'Organization','@id':siteUrl+'/#organization',name:'Jarvis Global Advisory',alternateName:'Jarvis Tax',url:siteUrl+'/',email:settings.email,logo:{'@type':'ImageObject',url:siteUrl+'/jarvis-icon.svg',width:192,height:192}};
-const website={'@type':'WebSite','@id':siteUrl+'/#website',url:siteUrl+'/',name:'Jarvis Global Advisory',alternateName:['Jarvis Tax','Jarvis'],publisher:{'@id':organization['@id']},inLanguage:'en'};
+const website={'@type':'WebSite','@id':siteUrl+'/#website',url:siteUrl+'/',name:'Jarvis Tax',alternateName:['Jarvis Global Advisory'],publisher:{'@id':organization['@id']},inLanguage:'en'};
 for(const [route,html] of Object.entries(routes)){
  const canonical=canonicalRoute(route),url=siteUrl+canonical;
  const article=blogs.find(b=>route==='/resources/blogs/'+b.slug);
@@ -256,7 +256,7 @@ for(const [route,html] of Object.entries(routes)){
  }
  if(service)graph.push({'@type':'Service','@id':url+'#service',name:service.name,description:service.intro,url,provider:{'@id':organization['@id']}});
  if(article)graph.push({'@type':'Article',dateModified:article.updated,'@id':url+'#article',headline:article.title,description:article.summary,articleSection:article.category,author:{'@id':organization['@id']},publisher:{'@id':organization['@id']},mainEntityOfPage:{'@id':webpage['@id']},inLanguage:'en'});
- const meta='<link rel="canonical" href="'+esc(url)+'"><meta property="og:site_name" content="Jarvis Global Advisory"><meta property="og:type" content="'+(article?'article':'website')+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><script type="application/ld+json">'+jsonLd({'@context':'https://schema.org','@graph':graph})+'</script>';
+ const meta='<link rel="canonical" href="'+esc(url)+'"><meta property="og:site_name" content="Jarvis Tax"><meta property="og:type" content="'+(article?'article':'website')+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><script type="application/ld+json">'+jsonLd({'@context':'https://schema.org','@graph':graph})+'</script>';
  const output=html.replace(/<title>.*?<\/title>/,'<title>'+esc(title)+'</title>').replace(/name="description" content="[^"]*"/,'name="description" content="'+esc(description)+'"').replace('</head>',meta+(route==='/'?'<meta name="google-site-verification" content="BjYogra4XNs0XpzvHQGef9X9vIbpQ9DRKV0w4SaLFVA">':'')+'</head>');
  const file=route==='/'?'ui/index.html':'ui'+route+'.html';await mkdir(file.slice(0,file.lastIndexOf('/')),{recursive:true});await writeFile(file,output);
 }
