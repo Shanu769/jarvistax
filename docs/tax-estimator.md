@@ -1,5 +1,9 @@
 # Jarvis tax estimators
 
+## Staged privacy change — December 24, 2026
+
+The proposed release keeps all calculations and PDF/CSV downloads local, removes the estimate/contact upload form and rejects stale estimator submissions at the API before any write or webhook. General contact and booking remain separate. Previous records and existing Sheet permissions are unchanged. Historical deployment notes below describe the pre-change behavior, not the staged flow. Production activation is pending review.
+
 ## Current deployment and integration status — December 14, 2026
 
 The estimator is live on the existing Jarvis website. Public estimator HTML, JavaScript and the shared engine return successful responses with correct MIME types. A synthetic wage-only scenario was verified in the live browser.
@@ -49,3 +53,4 @@ After successful submission, a client-generated PDF downloads, with a re-downloa
 
 Run `node --test tests/tax-engine.test.mjs tests/consultations.test.mjs` and `npm run build`.
 Browser checks must cover details/numbers/results, quick/detailed modes, unsupported filer handling, invalid amounts, mandatory contact/consent, safe retry, correct Resources order and PDF/table downloads at phone/tablet/desktop sizes. Keep synthetic production verification leads clearly identified as QA. Never use real client tax data for a deployment test.
+

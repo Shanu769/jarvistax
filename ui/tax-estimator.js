@@ -1,11 +1,11 @@
 import {calculateEstimate,STATUSES,STATES,NUMBER_FIELDS,SOURCES,MODEL_VERSION} from './tax-engine.mjs';
 const root=document.querySelector('#tax-estimator');
 if(root){
- const form=document.querySelector('#estimate-inputs'),contact=document.querySelector('#estimate-contact');
+ const form=document.querySelector('#estimate-inputs');
  const $=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  const money=n=>n===null?'Review needed':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- let mode=new URLSearchParams(location.search).get('mode')==='detailed'?'detailed':'quick',step=0,result=null,submissionToken=crypto.randomUUID(),saved=null,busy=false;
+ let mode=new URLSearchParams(location.search).get('mode')==='detailed'?'detailed':'quick',step=0,result=null,saved=null;
  function read(){
   const fd=new FormData(form),d={year:2026,mode,status:fd.get('status'),state:fd.get('state'),residency:fd.get('residency'),dependentFiler:fd.has('dependentFiler'),spouseItemizes:fd.has('spouseItemizes'),creditEligible:fd.has('creditEligible'),qbiEligible:fd.has('qbiEligible'),stateKnown:fd.has('stateKnown'),notes:fd.get('notes')};
   for(const key of NUMBER_FIELDS)d[key]=fd.get(key)||0;
@@ -38,17 +38,18 @@ if(root){
   result=calculateEstimate(read());const r=result,d=r.input;
   $('#estimate-household').textContent=STATUSES[d.status]+' · '+STATES[d.state]+' · '+d.year+' · '+(mode==='quick'?'Quick estimate':'Business & investment estimate');
   $('#estimate-result').innerHTML='<div class="estimate-total"><span>'+(!r.valid?'FEDERAL REVIEW REQUIRED':r.federalBalance>=0?'ESTIMATED FEDERAL REFUND':'ESTIMATED FEDERAL BALANCE DUE')+'</span><strong>'+(!r.valid?'Review needed':money(Math.abs(r.federalBalance)))+'</strong><p>Federal tax '+money(r.federalTax)+' · Payments '+money(d.federalPaid)+'</p></div><div class="estimate-table-wrap"><table class="estimate-table"><caption>Your line-by-line 2026 estimate · USD</caption><thead><tr><th scope="col">Calculation</th><th scope="col">Amount</th></tr></thead><tbody>'+r.lines.map(([label,value])=>'<tr><th scope="row">'+escape(label)+'</th><td>'+money(value)+'</td></tr>').join('')+'</tbody></table></div><p class="estimate-note">Federal marginal bracket: '+(r.marginalRate*100).toFixed(0)+'% · Modeled federal effective rate: '+(r.effectiveRate*100).toFixed(1)+'%. State amounts are user supplied. These are estimates, not refund guarantees.</p><div class="estimate-review"><h3>What to review before relying on this</h3><ul>'+r.warnings.map(w=>'<li>'+escape(w)+'</li>').join('')+'</ul></div><div class="estimate-next"><h3>Plan your next conversation</h3><p>Confirm deduction eligibility, reconcile W-2 and brokerage statements, and review tax payments before deciding whether to change withholding or make another payment.</p><button type="button" class="pill outline consult" data-pick="planning">Get in touch</button> <a class="pill book" href="https://cal.com/jarvistax/30min" target="_blank" rel="noopener noreferrer">Book a consultation</a></div>';
+  saved={result:r,reference:'LOCAL-'+crypto.randomUUID().slice(0,8).toUpperCase()};$('#estimate-downloads').hidden=false;
   showStep(2);
  }
- function invalidate(){submissionToken=crypto.randomUUID();saved=null;$('#estimate-downloads').hidden=true;$('#estimate-save-status').textContent='';contact.hidden=false;updateContact()}
- form.addEventListener('input',()=>{if(busy)return;invalidate();syncVisibility();updatePreview()});
+ function invalidate(){saved=null;$('#estimate-downloads').hidden=true}
+ form.addEventListener('input',()=>{invalidate();syncVisibility();updatePreview()});
  form.addEventListener('change',()=>{syncVisibility();updatePreview()});
  root.addEventListener('click',e=>{
   const next=e.target.closest('[data-next-step]');if(next){const n=Number(next.dataset.nextStep);if(n===0||validate())showStep(n)}
-  const changeMode=e.target.closest('[data-estimate-mode]');if(changeMode&&!busy){mode=changeMode.dataset.estimateMode;invalidate();syncVisibility();showStep(0);updatePreview()}
-  if(e.target.closest('.estimate-reset')&&!busy){form.reset();for(const category of ['businesses','k1s','rentals'])$('#estimate-'+category).replaceChildren();result=null;invalidate();syncVisibility();showStep(0);updatePreview()}
-  const add=e.target.closest('[data-add-row]');if(add&&!busy)addRow(add.dataset.addRow);
-  const remove=e.target.closest('[data-remove-row]');if(remove&&!busy){const container=remove.closest('[data-estimate-row]').parentElement;remove.closest('[data-estimate-row]').remove();container.parentElement.querySelector('[data-add-row="'+container.id.replace('estimate-','')+'"]')?.focus();invalidate();updatePreview()}
+  const changeMode=e.target.closest('[data-estimate-mode]');if(changeMode){mode=changeMode.dataset.estimateMode;invalidate();syncVisibility();showStep(0);updatePreview()}
+  if(e.target.closest('.estimate-reset')){form.reset();for(const category of ['businesses','k1s','rentals'])$('#estimate-'+category).replaceChildren();result=null;invalidate();syncVisibility();showStep(0);updatePreview()}
+  const add=e.target.closest('[data-add-row]');if(add)addRow(add.dataset.addRow);
+  const remove=e.target.closest('[data-remove-row]');if(remove){const container=remove.closest('[data-estimate-row]').parentElement;remove.closest('[data-estimate-row]').remove();container.parentElement.querySelector('[data-add-row="'+container.id.replace('estimate-','')+'"]')?.focus();invalidate();updatePreview()}
  });
  form.addEventListener('submit',e=>{e.preventDefault();if(validate())render()});
  let rowId=0;
@@ -59,28 +60,10 @@ if(root){
   row.innerHTML='<legend>'+(category==='businesses'?'Business':category==='rentals'?'Property':'K-1')+' '+id+'</legend><label>Label (optional)<input data-key="label" maxlength="60" placeholder="A short label, no account numbers"></label><div class="estimate-fields">'+(category==='businesses'?'<label>Tax treatment<select data-key="kind"><option value="sole">Sole proprietor / disregarded LLC</option><option value="scorp">S corporation — owner return</option></select></label><label>Owner<select data-key="owner"><option value="self">You</option><option value="spouse">Spouse — joint return only</option></select></label>'+input('receipts','Gross receipts')+input('expenses','Business expenses (before owner pay)')+input('retirement','Retirement contributions (review only)')+input('insurance','Health insurance (review only)'):category==='rentals'?input('rent','Gross rent')+input('expenses','Operating expenses (excluding depreciation)')+input('depreciation','Allowable depreciation already calculated'):input('income','Positive ordinary K-1 income / loss',true))+'</div><button class="pill outline" type="button" data-remove-row>Remove entry</button>';
   container.append(row);row.querySelector('input').focus();invalidate();updatePreview();
  }
- function updateContact(){contact.querySelector('[type=submit]').disabled=busy||!contact.checkValidity()||!contact.elements.phone.value.trim()}
- contact.addEventListener('input',updateContact);contact.addEventListener('change',updateContact);
- contact.addEventListener('submit',async e=>{
-  e.preventDefault();if(busy||!contact.reportValidity()||!result)return;
-  const fields=Object.fromEntries(new FormData(contact));const digits=fields.phone.replace(/\D/g,'');
-  if(!/^[+()0-9 .-]{7,30}$/.test(fields.phone)||digits.length<7||digits.length>15){$('#estimate-save-status').textContent='Enter a phone number with 7–15 digits.';return}
-  busy=true;updateContact();for(const b of all('[data-estimate-mode],.estimate-reset,[data-next-step]'))b.disabled=true;
-  const frozen=result;
-  $('#estimate-save-status').textContent='Saving your contact details and estimate…';
-  try{
-   const response=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:fields.firstName,lastName:fields.lastName,name:(fields.firstName+' '+fields.lastName).trim(),email:fields.email,phone:fields.phone,website:fields.website,service:'planning',token:submissionToken,estimator:frozen.input,estimatorConsent:true})});
-   const data=await response.json();if(!response.ok)throw Error(data.error||'Unable to save. Please retry.');
-   saved={result:frozen,reference:data.reference,name:(fields.firstName+' '+fields.lastName).trim()};contact.hidden=true;$('#estimate-downloads').hidden=false;downloadPdf();$('#estimate-save-status').textContent='Saved to Jarvis. Reference '+data.reference+'. Your PDF is ready.';
-   // Keep confirmation visible after hiding the submitted form.
-   $('#estimate-downloads').querySelector('p')?.remove();const p=document.createElement('p');p.textContent='Request received. Reference '+data.reference+'. You can download your report again below.';$('#estimate-downloads').prepend(p);
-  }catch(error){$('#estimate-save-status').textContent=error.message}
-  finally{busy=false;for(const b of all('[data-estimate-mode],.estimate-reset,[data-next-step]'))b.disabled=false;updateContact()}
- });
  function saveFile(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
  function reportLines(){
   const r=saved.result,d=r.input;
-  return ['JARVIS GLOBAL ADVISORY','2026 TAX ESTIMATE - PLANNING REPORT','Reference: '+saved.reference,'Prepared for: '+saved.name,'Created: '+new Date().toISOString(),'Model: '+MODEL_VERSION,'Filing status: '+STATUSES[d.status],'Resident state: '+STATES[d.state],'Tax residency: '+d.residency,'Mode: '+d.mode,'',...r.lines.map(([label,n])=>label.padEnd(51)+' '+(n===null?'Review needed':n.toFixed(2))),'','INPUTS',...NUMBER_FIELDS.map(key=>key+': '+d[key]),'Dependent credit eligibility confirmed: '+d.creditEligible,'QBI eligibility confirmed: '+d.qbiEligible,'State liability supplied: '+d.stateKnown,...['businesses','k1s','rentals'].flatMap(key=>d[key].map((row,i)=>key+' '+(i+1)+': '+Object.entries(row).map(([k,v])=>k+'='+v).join('; '))),d.notes?'Client note: '+d.notes:'','','REVIEW ITEMS',...r.warnings,'','OFFICIAL REFERENCES',...SOURCES.flatMap(([label,url])=>[label,url]),'','Jarvis Global Advisory | jarvistax.vercel.app','Book a consultation: https://cal.com/jarvistax/30min'];
+  return ['JARVIS GLOBAL ADVISORY','2026 TAX ESTIMATE - PLANNING REPORT','Reference: '+saved.reference,'Prepared locally; not submitted to Jarvis','Created: '+new Date().toISOString(),'Model: '+MODEL_VERSION,'Filing status: '+STATUSES[d.status],'Resident state: '+STATES[d.state],'Tax residency: '+d.residency,'Mode: '+d.mode,'',...r.lines.map(([label,n])=>label.padEnd(51)+' '+(n===null?'Review needed':n.toFixed(2))),'','INPUTS',...NUMBER_FIELDS.map(key=>key+': '+d[key]),'Dependent credit eligibility confirmed: '+d.creditEligible,'QBI eligibility confirmed: '+d.qbiEligible,'State liability supplied: '+d.stateKnown,...['businesses','k1s','rentals'].flatMap(key=>d[key].map((row,i)=>key+' '+(i+1)+': '+Object.entries(row).map(([k,v])=>k+'='+v).join('; '))),d.notes?'Client note: '+d.notes:'','','REVIEW ITEMS',...r.warnings,'','OFFICIAL REFERENCES',...SOURCES.flatMap(([label,url])=>[label,url]),'','Jarvis Global Advisory | jarvistax.vercel.app','Book a consultation: https://cal.com/jarvistax/30min'];
  }
  // Small text PDF writer. ASCII encoding keeps byte offsets deterministic.
  function downloadPdf(){
@@ -93,5 +76,6 @@ if(root){
  }
  $('#estimate-pdf').addEventListener('click',downloadPdf);
  $('#estimate-csv').addEventListener('click',()=>{if(!saved)return;const rows=[['Jarvis Global Advisory','2026 planning estimate'],['Reference',saved.reference],['Calculation','Amount USD'],...saved.result.lines.map(([k,v])=>[k,v===null?'Review needed':v])];saveFile(new Blob([rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'Jarvis-2026-estimate-table.csv')});
- syncVisibility();updatePreview();updateContact();
+ syncVisibility();updatePreview();
 }
+

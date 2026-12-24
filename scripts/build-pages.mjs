@@ -100,7 +100,7 @@ const legal={
     ['Contact requests','The form stores your contact details, chosen service, plan, situation, message, submission time, reference and a broad page category so Jarvis can follow up. If you allow optional analytics, a recognized referral or campaign channel may also be retained privately with the inquiry to understand lead sources. Raw referrer URLs, search terms and campaign text are not included in this attribution; no form entries or tax details are sent to analytics. Keep tax documents, identification numbers and bank details out of this form.'],
   ['Preferences and booking','Your theme and motion preferences are saved in your browser. The booking button opens Cal.com, where you select a time and provide your scheduling details.'],
   ...(analyticsPath?[['Optional website analytics','If you allow it, Vercel Web Analytics counts visits to selected public pages. Contact, estimator and private paths are excluded; query strings and URL fragments are removed from pageview URLs. Form entries, tax details and custom events are not sent by this integration. Your choice is remembered in this browser and you can disable future tracking in the footer.']]:[]),
-  ['Tax estimates','Estimator entries are calculated in your browser without being saved to local storage. If you submit the report form with consent, your contact details, normalized estimate inputs, calculation results, model version and submission reference are stored privately for Jarvis follow-up. A calculation summary is sent to the same Jarvis inquiry Google Sheet. Closing or resetting an unsubmitted estimate clears it from the page; it does not delete a request already submitted. Reports download to your device.']
+  ['Tax estimates','New estimates are calculated in your browser and are not sent to Jarvis or saved to local storage. PDF and CSV reports download directly to your device. Resetting or closing clears current entries from the page; it does not delete previously submitted requests. Prior submitted reports may remain in the private inquiry storage and inquiry sheet. Report submission is paused; book a consultation to arrange secure document exchange.']
  ]},
  terms:{title:'Terms and conditions',sections:[
   ['Using this website','The service descriptions and educational resources provide general information. Your advisor will discuss the work, fee and engagement terms for your situation before you proceed.'],
@@ -226,7 +226,7 @@ const descriptions={
  '/pricing':'Compare Essential, Plus, Premium and Custom individual filing plans. Starting prices from $49, with scope and fees confirmed before work.',
  '/resources':'Explore Jarvis tax estimators, state filing resources, official federal and state refund and payment gateways, and tax blogs.',
  '/resources/state-tax-filing':'Prepare for US federal and state tax filing with an all-50-state directory, multi-state and remote-work checklists, official tax forms and business resources.',
- '/resources/tax-estimators':'Estimate your 2026 federal tax, review the line-by-line breakdown and share your numbers with Jarvis. Download a PDF report after submitting your contact details.',
+ '/resources/tax-estimators':'Estimate your 2026 federal tax, review the line-by-line breakdown and privately download a PDF or CSV report.',
  '/resources/blogs':'Browse Jarvis tax guides for individuals, businesses and US–India tax situations. Search topics and open each guide for its explanation and references.',
  '/resources/refund-payments':'Find official IRS and state portals to check tax refunds, make payments and access your online tax accounts.',
  '/contact':'Contact Jarvis Global Advisory about your filing year, deadline and service needs, request a personalized quote or book a free 30-minute consultation.',
@@ -265,3 +265,4 @@ await writeFile('ui/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset 
 console.log('Built '+Object.keys(routes).length+' pages');
 
 await writeFile('ui/robots.txt','User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+siteUrl+'/sitemap.xml\n');
+

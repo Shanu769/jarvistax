@@ -68,19 +68,30 @@ test('sheet sync retries once and reports a delayed confirmation',async()=>{
  const r=await request(base);assert.equal(r.code,503);assert.equal(calls,2);
 });
 const estimate={year:2026,status:'single',state:'TX',wages:80000,ssWages:80000,medicareWages:80000,federalPaid:10000};
-test('estimator is recalculated on server and synced through the existing sheet webhook',async()=>{
- let stored,synced;globalThis.fetch=async(url,options)=>{synced=JSON.parse(options.body);return {ok:true,json:async()=>({ok:true})}};
- const r=await request({...base,service:'planning',estimator:estimate,estimatorConsent:true,federalTax:0},async(path,value)=>{stored=JSON.parse(value)});
- assert.equal(r.code,201);assert.equal(stored.estimator.federalTax,8770);assert.equal(stored.estimator.input.wages,80000);assert.equal(stored.estimatorConsent,true);
- assert.deepEqual(stored.attribution,{area:'tax-estimator'});assert.ok(!('attribution' in synced));
- assert.equal(synced.phone,base.phone);assert.equal(synced.plan,'Tax estimator: quick');assert.match(synced.message,/Federal refund \(\+\) \/ balance due \(-\): 1230.00/);assert.equal(synced.submissionId,base.token);
- assert.ok(synced.message.length<=2000);assert.match(synced.message,/State refund/);
-});
-test('estimator rejects missing consent, missing phone, invalid numbers and dividend mismatches before writing',async()=>{
- for(const mutation of [{estimatorConsent:false},{phone:''},{estimator:{...estimate,wages:-1}},{estimator:{...estimate,dividends:10,qualifiedDividends:20}},{estimator:{...estimate,year:2025}}]){
-  const r=await request({...base,service:'planning',estimator:estimate,estimatorConsent:true,...mutation},()=>assert.fail('Invalid estimate written'));assert.equal(r.code,400);
+test('all estimator submissions are rejected before storage or sheet sync, including cached clients',async()=>{
+ let reads=0,writes=0,forwards=0;
+ globalThis.fetch=async()=>{forwards++;throw Error('unexpected network')};
+ for(const value of [estimate,{...estimate,notes:'SYNTHETIC financial note'},null,undefined]){
+  const r=await request({...base,service:'planning',estimator:value,estimatorConsent:true},async()=>{writes++},async()=>{reads++});
+  assert.equal(r.code,409);assert.match(r.body.error,/paused for privacy/);
  }
+ assert.deepEqual([reads,writes,forwards],[0,0,0]);
+});
+test('historic estimator UUID cannot be reused to forward previously stored figures',async()=>{
+ const old={...base,id:base.token,created_at:'2026-12-01T00:00:00Z',estimator:{input:estimate},estimatorConsent:true};
+ let forwarded=0;globalThis.fetch=async()=>{forwarded++;throw Error('unexpected network')};
+ const r=await request(base,async()=>{throw Error('exists')},async()=>({statusCode:200,stream:new Response(JSON.stringify(old)).body}));
+ assert.equal(r.code,409);assert.equal(forwarded,0);
+});
+test('local estimator has no contact form, submission request or tracking of entered figures',async()=>{
+ const browser=await readFile(new URL('../ui/tax-estimator.js',import.meta.url),'utf8');
+ const page=await readFile(new URL('../scripts/estimator-page.mjs',import.meta.url),'utf8');
+ assert.doesNotMatch(browser,/\bfetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
+ assert.doesNotMatch(page,/id="estimate-contact"|estimatorConsent/);
+ assert.match(browser,/saved=\{result:r,reference:'LOCAL-/);
+ assert.match(browser,/downloadPdf/);assert.match(page,/estimate-csv/);
 });
 test('all currently offered inquiry services use the same sheet flow',async()=>{
  for(const service of ['foreign-reporting','indian-tax'])assert.equal((await request({...base,service})).code,201);
 });
+

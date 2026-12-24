@@ -1,5 +1,4 @@
 import { get, put } from '@vercel/blob';
-import { calculateEstimate, sheetSummary } from '../ui/tax-engine.mjs';
 export const maxDuration = 60;
 
 const services = new Set(['personal', 'business', 'cross', 'planning', 'notice', 'review', 'bookkeeping', 'foreign-reporting', 'indian-tax']);
@@ -9,8 +8,7 @@ const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{1
 // No URLs, referrer paths, campaign text or custom analytics events are stored/sent.
 const entryAreas = new Set(['home','services','pricing','blogs','resources','contact','about','other']);
 const channels = new Set(['google','bing','duckduckgo','linkedin','facebook','instagram','youtube','pinterest','whatsapp','email','internal','direct-or-unknown','other-referral']);
-function inquiryAttribution(payload, isEstimator) {
-  if (isEstimator) return {area:'tax-estimator'};
+function inquiryAttribution(payload) {
   const input=payload?.attribution;
   if (!input || typeof input !== 'object' || Array.isArray(input)) return undefined;
   const area=entryAreas.has(input.area)?input.area:undefined;
@@ -87,6 +85,10 @@ export default async function consultation(req, res) {
     return res.status(415).json({error: 'Use JSON'});
   }
   const payload = req.body;
+  // Reject old cached estimator clients before any storage or webhook call.
+  if (payload && Object.prototype.hasOwnProperty.call(payload,'estimator')) {
+    return res.status(409).json({error:'Estimate submission is paused for privacy. Reload the calculator to download your report privately, then contact Jarvis separately.'});
+  }
   const name = typeof payload?.name === 'string' ? payload.name.trim() : '';
   const email = typeof payload?.email === 'string' ? payload.email.trim() : '';
   if (!name || name.length > 100 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -104,19 +106,9 @@ export default async function consultation(req, res) {
   if (!optional.firstName || !optional.lastName || !optional.phone) return res.status(400).json({error:'Complete your name and phone number'});
   const phoneDigits = optional.phone.replace(/\D/g,'').length;
   if (!/^[+()0-9 .-]{7,30}$/.test(optional.phone) || phoneDigits < 7 || phoneDigits > 15) return res.status(400).json({error:'Check your phone number'});
-  let estimator;
-  if (payload.estimator !== undefined) {
-    if (payload.estimatorConsent !== true || !optional.firstName || !optional.lastName || !optional.phone || optional.firstName.length + optional.lastName.length > 99) return res.status(400).json({error:'Complete your contact details and consent to share the estimate.'});
-    try { estimator = calculateEstimate(payload.estimator); }
-    catch (error) { return res.status(400).json({error:error.message}); }
-    optional.message = sheetSummary(estimator);
-    optional.situation = 'Tax estimator · 2026 · ' + estimator.input.mode;
-    optional.plan = 'Tax estimator: ' + estimator.input.mode;
-    if(payload.service !== 'planning') return res.status(400).json({error:'Invalid estimator service'});
-  }
   const path = 'consultations/' + payload.token + '.json';
-  const attribution=inquiryAttribution(payload,Boolean(estimator));
-  let record = {...optional, ...(estimator ? {estimator,estimatorConsent:true} : {}), ...(attribution?{attribution}:{}), id: payload.token, name, email, service: payload.service, created_at: new Date().toISOString()};
+  const attribution=inquiryAttribution(payload);
+  let record = {...optional, ...(attribution?{attribution}:{}), id: payload.token, name, email, service: payload.service, created_at: new Date().toISOString()};
   try {
     await put(path, JSON.stringify(record), {access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json'});
   } catch {
@@ -124,6 +116,8 @@ export default async function consultation(req, res) {
     let saved;
     try { saved=await readSavedInquiry(path,payload.token); } catch { return res.status(503).json({error:'Unable to save request'}); }
     if(requestIdentity(saved)!==requestIdentity(record)) return res.status(409).json({error:'This request reference is already associated with different details. Retry the original details.'});
+    // A historic estimator record must never be forwarded by a new ordinary inquiry.
+    if (saved.estimator || saved.estimatorConsent) return res.status(409).json({error:'This reference belongs to an earlier report. Start a new inquiry.'});
     record=saved;
   }
   try {
@@ -136,3 +130,4 @@ export default async function consultation(req, res) {
   }
   return res.status(201).json({reference: 'JGA-' + payload.token.slice(0, 8).toUpperCase()});
 }
+
