@@ -7,6 +7,10 @@
     "label": "India · Annual Information Statement",
     "url": "https://www.incometax.gov.in/iec/foportal/ais-faq"
   },
+  "amendedstatus": {
+    "label": "IRS · Where’s My Amended Return?",
+    "url": "https://www.irs.gov/filing/wheres-my-amended-return"
+  },
   "audit": {
     "label": "IRS · IRS audits",
     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
@@ -107,9 +111,21 @@
     "label": "FinCEN · Beneficial ownership rules",
     "url": "https://www.fincen.gov/boi"
   },
+  "form1040es2026": {
+    "label": "IRS · 2026 Form 1040-ES (PDF)",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf"
+  },
+  "gather2027": {
+    "label": "IRS · Gather your documents",
+    "url": "https://www.irs.gov/filing/gather-your-documents"
+  },
   "gig": {
     "label": "IRS · Gig economy tax center",
     "url": "https://www.irs.gov/businesses/gig-economy-tax-center"
+  },
+  "gigwork": {
+    "label": "IRS · Manage taxes for your gig work",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/manage-taxes-for-your-gig-work"
   },
   "hsa": {
     "label": "IRS · 2026 HSA limits",
@@ -399,6 +415,10 @@
     "label": "IRS · Offer in compromise",
     "url": "https://www.irs.gov/payments/offer-in-compromise"
   },
+  "p1099": {
+    "label": "IRS · Publication 1099 (2026)",
+    "url": "https://www.irs.gov/publications/p1099"
+  },
   "p15": {
     "label": "IRS · Publication 15",
     "url": "https://www.irs.gov/publications/p15"
@@ -579,6 +599,10 @@
     "label": "IRS · Refunds",
     "url": "https://www.irs.gov/wheres-my-refund"
   },
+  "refundtiming": {
+    "label": "IRS · Federal refunds and processing times",
+    "url": "https://www.irs.gov/refunds"
+  },
   "ret": {
     "label": "IRS · Employee contribution limits",
     "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
@@ -602,6 +626,10 @@
   "scams": {
     "label": "IRS · Recognize tax scams and fraud",
     "url": "https://www.irs.gov/newsroom/tax-scams-consumer-alerts"
+  },
+  "schedulecrecords": {
+    "label": "IRS · Schedule C business recordkeeping",
+    "url": "https://www.irs.gov/tax-professionals/eitc-central/recordkeeping"
   },
   "scomp": {
     "label": "IRS · S corporation compensation",
@@ -647,6 +675,10 @@
     "label": "IRS · US–India tax treaty",
     "url": "https://www.irs.gov/businesses/international-businesses/india-tax-treaty-documents"
   },
+  "w2topic154": {
+    "label": "IRS · Topic 154: missing or incorrect W-2 and 1099-R",
+    "url": "https://www.irs.gov/taxtopics/tc154"
+  },
   "w4": {
     "label": "IRS · Tax Withholding Estimator",
     "url": "https://www.irs.gov/individuals/tax-withholding-estimator"
@@ -662,29 +694,5 @@
   "workers": {
     "label": "IRS · Deductions for workers and seniors",
     "url": "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers"
-  },
-  "gather2027": {
-    "label": "IRS · Gather your documents",
-    "url": "https://www.irs.gov/filing/gather-your-documents"
-  },
-  "w2topic154": {
-    "label": "IRS · Topic 154: missing or incorrect W-2 and 1099-R",
-    "url": "https://www.irs.gov/taxtopics/tc154"
-  },
-  "p1099": {
-    "label": "IRS · Publication 1099 (2026)",
-    "url": "https://www.irs.gov/publications/p1099"
-  },
-  "gigwork": {
-    "label": "IRS · Manage taxes for your gig work",
-    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/manage-taxes-for-your-gig-work"
-  },
-  "refundtiming": {
-    "label": "IRS · Federal refunds and processing times",
-    "url": "https://www.irs.gov/refunds"
-  },
-  "amendedstatus": {
-    "label": "IRS · Where’s My Amended Return?",
-    "url": "https://www.irs.gov/filing/wheres-my-amended-return"
   }
 }

@@ -21,21 +21,24 @@
   {
     "slug": "do-you-owe-an-estimated-payment-on-january-15-2027",
     "category": "TAX PLANNING",
-    "title": "Do you owe an estimated payment on January 15, 2027?",
-    "summary": "January 15 is generally the final installment date for calendar-year individuals paying 2026 federal estimates.",
-    "detail": "Compare the required annual payment with withholding and timely installments. Review late investment gains and business income. Special occupations, uneven income and disaster relief can change the calculation.",
-    "example": "A freelancer needs $9,000 for the year. With $3,000 withheld and three timely $1,500 payments, $1,500 remains. Select estimated tax and 2026 when paying. Save the confirmation. Earlier underpayments can still carry penalties.",
+    "title": "January 15, 2027 Estimated Tax Payment: 2026 Fourth Installment Guide",
+    "summary": "January 15, 2027 is generally the fourth federal estimated tax due date for 2026 calendar-year individuals. Check whether another payment is needed.",
+    "detail": "The federal income tax system requires payments during the year. If you earn freelance or business profit, rent, investment income or other taxable income without enough withholding, a year-end estimate can identify whether the fourth installment is due. Wages alone may also leave a shortfall when withholding is insufficient.\n\nStep 1: gather your 2025 return and 2026 income records. Estimate total 2026 federal tax, including applicable self-employment tax and other taxes, after credits. Reconcile federal withholding from pay statements and the amounts and dates of any estimated payments. Do not confuse state tax or a payroll Social Security deduction with federal income tax withholding.\n\nStep 2: use the 2026 Form 1040-ES worksheet. Individuals generally need estimates if they expect at least $1,000 of federal tax after subtracting withholding and refundable credits, and those amounts are below the applicable required threshold. The typical annual target under the penalty rules is the lower of 90% of expected 2026 tax or the full 2025 tax, provided a 12-month prior-year return qualifies. If 2025 adjusted gross income was above $150,000, or above $75,000 for married filing separately under the applicable rule, the prior-year amount generally becomes 110%. A no-tax-liability exception may apply for qualifying individuals.\n\nStep 3: check installment timing. For regular estimates, the 2026 federal dates are April 15, June 15, September 15 and January 15, 2027. A December gain or unusually late business income may warrant the annualized income calculation instead of dividing the annual amount into equal installments. A January payment may reduce a remaining shortfall but does not necessarily eliminate penalties for earlier late or insufficient installments.\n\nStep 4: review exceptions. The 2026 Form 1040-ES explains that the January installment can be omitted if you file the full 2026 return by February 1, 2027 and pay the entire amount owed with it. Separate rules apply to qualifying farmers or fishers, nonresident individuals, fiscal-year filers and taxpayers receiving applicable disaster relief. State estimated payments follow their own rules.",
+    "example": "Assume a calendar-year filer has an applicable required annual federal payment of $9,000, based on the worksheet, with $3,000 of income tax withheld and three timely estimated installments of $1,500 each. The remaining regular installment is $9,000 − $3,000 − $4,500 = $1,500. This assumes the earlier installments and withholding satisfy the timing rules. If the final tax exceeds $9,000, a separate balance may still be due when filing.",
     "sources": [
       "p505",
-      "es"
+      "es",
+      "i2210",
+      "form1040es2026",
+      "pay"
     ],
     "related": [
       "safe-harbor-estimated-payment-rules",
       "quarterly-estimated-tax-calculation"
     ],
-    "updated": "2026-12-22",
-    "nextHeading": "How much should you send?",
-    "nextStep": "Start with last year’s return and an estimate of this year’s tax. The usual federal target is the smaller of 90% of current-year tax or 100% of the prior year’s tax for a full 12-month return. The prior-year percentage generally rises to 110% for higher-income filers. Check Form 1040-ES for exceptions and the $1,000 balance test. If most of your profit arrived late in the year, keep a quarterly breakdown to evaluate the annualized income method. Paying enough to avoid a penalty can still leave a balance at filing."
+    "updated": "2026-12-25",
+    "nextHeading": "Before you submit the January payment",
+    "nextStep": "Confirm the correct amount using the worksheet and payment records. On the official IRS payment page select the estimated-tax payment type and tax year 2026, not 2027; retain the confirmation. Check your state independently. Do not send bank or identification details by ordinary email or website inquiry."
   },
   {
     "slug": "why-a-bigger-paycheck-can-mean-a-smaller-refund",
@@ -4058,20 +4061,24 @@
   {
     "slug": "schedule-c-expense-categories",
     "category": "BUSINESS TAX",
-    "title": "Schedule C expense categories",
-    "summary": "Schedule C starts with gross business receipts and ordinary, necessary costs.",
-    "detail": "Reconcile invoices with payment reports. Separate supplies, fees, advertising, assets and personal use. Keep documentation for mixed expenses.",
-    "example": "A designer earns $18,000 and pays $900 software, $300 platform fees and $800 advertising. Assuming all are deductible, net profit starts at $16,000 before other adjustments.",
+    "title": "2026 Schedule C Expense Categories: Self-Employed Tax Deduction Checklist",
+    "summary": "Organize 2026 freelance and sole proprietor expenses for Schedule C with a practical category checklist, exclusions, records and a worked net-profit example.",
+    "detail": "Start with income, not bank deposits. Schedule C is generally used to report the profit or loss of an individual operating a business or profession as a sole proprietor. Record gross receipts from invoices, sales, cash and payment platforms, even when a tax form is missing. Reconcile 1099-NEC and 1099-K amounts so one payment is not counted twice. Net platform deposits can be lower than gross receipts because a processor withheld fees.\n\n1. Advertising and office costs: business website hosting, advertising campaigns, stationery and business-only software may be allowable when they serve your trade or business. Keep invoices and evidence of the business purpose. Use the applicable expense line or other-expense category under the Schedule C instructions; do not deduct the same cost in two places.\n\n2. Contractors, commissions and professional help: separate payments to independent contractors, payment processing commissions, and legal or bookkeeping fees incurred for the business. Review any contractor information-return obligations separately. Your own withdrawals from a sole proprietorship are not wages or another business deduction.\n\n3. Supplies, inventory and equipment: ordinary consumable supplies are different from merchandise for resale and longer-lived equipment. Products purchased for sale may belong in cost of goods sold. A computer, camera or other durable asset may require depreciation or a qualifying expense election rather than an automatic full deduction. Record its purchase date, cost, business use and when it became available for use.\n\n4. Mixed-use costs and travel: allocate phone, internet and vehicle use between business and personal activity with a supportable method. Ordinary commuting is generally personal. Keep a mileage log with business purpose and dates; do not deduct the same vehicle costs under both standard mileage and actual-expense methods. Business travel must meet the applicable rules; qualifying business meals are generally subject to a 50% limit and entertainment is generally nondeductible. A home office has separate eligibility requirements, including regular and generally exclusive business use.\n\n5. Reconcile and review: compare receipts, invoices, bank statements and payment app records. Remove personal purchases, federal income tax payments and duplicated expenses. Keep tax-year records and review whether any expenses must be capitalized or limited rather than deducted immediately.",
+    "example": "A freelance designer records $18,000 in gross receipts, including payments before processing fees. Documented eligible costs are $900 business software, $300 platform fees and $800 advertising. Assuming no inventory, other adjustments or personal use, the initial net profit is $18,000 − $2,000 = $16,000. Income tax and self-employment tax are calculated separately; the $16,000 is not the final tax owed.",
     "sources": [
       "i1040sc",
-      "p334"
+      "p334",
+      "p463",
+      "p587",
+      "schedulecrecords"
     ],
     "related": [
       "form-1099-nec-filing-guide",
       "vehicle-deduction-mileage-vs-actual"
     ],
-    "updated": "2026-12-22",
-    "nextStep": "Review recurring subscriptions, personal purchases and equipment separately. Reconcile expense totals to the books before transferring them to Schedule C."
+    "updated": "2026-12-25",
+    "nextStep": "Prepare a categorized income-and-expense summary, receipts, payment-platform statements, mileage log, asset list and any mixed-use allocation. Retain the supporting records and check the year-specific instructions before filing. Do not send tax records, SSNs or bank details through an ordinary website inquiry.",
+    "nextHeading": "What to bring for a Schedule C review"
   },
   {
     "slug": "section-179-deduction-basics",
