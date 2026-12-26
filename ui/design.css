@@ -364,3 +364,22 @@ img,video,svg{max-width:100%}img,video{height:auto}
  .inquiry .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .inquiry .form-grid label:nth-child(n+3){grid-column:1/-1}
 }
+
+/* Optional client guidance, below the existing hero; all content remains accessible. */
+.client-guidance-note{color:var(--muted);line-height:1.6;max-width:68ch;margin-top:12px}
+.home-rates .client-price-unit{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.client-journey .journey-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:23px 0 16px;padding:0}
+.client-journey .journey-steps li{border:1px solid var(--border);border-radius:16px;background:var(--panel);padding:23px;min-width:0}
+.client-journey .journey-steps li>span{display:inline-block;color:var(--accent);font:700 13px/1.3 ui-monospace,monospace;letter-spacing:.08em;margin-bottom:14px}
+.client-journey .journey-steps h3,.client-journey .start-panel h3{font-size:23px;letter-spacing:-.035em;line-height:1.2}
+.client-journey .journey-steps p,.client-journey .start-panel p{color:var(--muted);line-height:1.6;margin-top:11px}
+.client-journey .start-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;background:var(--wash);border:1px solid var(--border);border-radius:16px;padding:24px}
+.client-journey .start-panel ul,.service-detail .client-call-prep{padding-left:20px;margin-top:10px}
+.client-journey .start-panel li{padding:3px 0;line-height:1.6}
+.client-journey .start-panel p{font-size:14px;max-width:67ch}
+.client-journey .start-panel p a{text-decoration:underline;text-underline-offset:2px}
+.client-journey .start-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.client-journey .start-actions .pill{justify-content:center;min-height:44px}
+.service-detail .client-call-prep li{padding:4px 0}
+.service-detail .client-call-prep+.client-guidance-note{font-size:14px}
+@media(max-width:720px){.client-journey .journey-steps{grid-template-columns:1fr;gap:9px;margin-top:18px}.client-journey .journey-steps li{padding:17px}.client-journey .journey-steps li>span{margin-bottom:7px}.client-journey .journey-steps h3,.client-journey .start-panel h3{font-size:21px}.client-journey .start-panel{grid-template-columns:1fr;padding:18px;gap:18px}.client-journey .start-actions .pill{width:100%}}

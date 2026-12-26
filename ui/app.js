@@ -294,3 +294,9 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  document.documentElement.addEventListener('pointerleave',()=>{light.classList.remove('on');pointer.style.display='none'});
  document.documentElement.addEventListener('pointerenter',()=>pointer.style.display='block');
 }
+
+// Optional display-only guidance on existing home, pricing and service pages.
+// The original HTML and all navigation/booking functions work without it.
+if (/^\/(?:pricing(?:\/(?:individual|business|bookkeeping))?|services\/(?:individual|business|foreign-reporting|indian-tax|bookkeeping|accounting))?\/?$/.test(location.pathname)) {
+  import('/client-journey.js').catch(() => {});
+}
