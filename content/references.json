@@ -694,5 +694,17 @@
   "workers": {
     "label": "IRS · Deductions for workers and seniors",
     "url": "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers"
+  },
+  "refundable-credits-2026-final": {
+    "label": "IRS · December 21, 2026 final refundable credit rules",
+    "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens"
+  },
+  "refundcredits2026": {
+    "label": "IRS · Refundable tax credits and Schedule 3-A",
+    "url": "https://www.irs.gov/credits-deductions/individuals/refundable-tax-credits"
+  },
+  "eitc-qualifying-2026": {
+    "label": "IRS · Who qualifies for the Earned Income Tax Credit",
+    "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
   }
 }
