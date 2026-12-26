@@ -2707,10 +2707,10 @@
   {
     "slug": "foreign-partnership-form-8865",
     "category": "CROSS-BORDER",
-    "title": "Foreign partnership Form 8865",
-    "summary": "Partnership reporting can arise from ownership, contributions or changes in interest.",
-    "detail": "Review direct and constructive holdings, transfer dates and fair values. Map the filing category before choosing schedules.",
-    "example": "A partner contributes equipment to a foreign partnership rather than cash. Obtain basis, fair value and post-transfer percentages even without a distribution.",
+    "title": "Form 8865 Filing Requirements: Who Must Report a Foreign Partnership?",
+    "summary": "Understand the four Form 8865 filing categories, ownership and contribution thresholds, reporting periods and what records to collect for a 2026 US return.",
+    "detail": "Under the 2026 IRS instructions, Form 8865 reports specified interests and transactions involving foreign partnerships. First determine whether the filer is a US person and whether the foreign entity is classified as a partnership for US tax purposes. Local legal labels alone do not resolve US classification.\n\nCategory 1 generally applies when a US person controls over half of the partnership during its tax year. Category 2 may apply when a US person holds 10% or more and the partnership is controlled by US persons who each meet that ownership minimum; if there is a Category 1 filer for the year, Category 2 does not apply. Check attribution rules, not just registered ownership.\n\nCategory 3 generally involves property transferred in exchange for a partnership interest, with either at least 10% ownership immediately afterward or aggregate contributions exceeding $100,000 in the relevant rolling 12 months, including related-person transfers. Category 4 covers reportable acquisitions, disposals or shifts in direct interests, including crossing the 10% threshold or moving at least ten percentage points from the last reportable event. Section 721(c), prior transfers of appreciated property, special exceptions and overlapping categories can change reporting.\n\nFor 2026 filing, Categories 1 and 2 generally use the partnership year ending within the filer’s tax year. Categories 3 and 4 report relevant transactions during the filer’s own tax year, using Schedules O and P respectively. Attach the applicable form and schedules to the return by its deadline including extensions; a separate filing may be necessary even if there is no income-tax return requirement. Failure to file can result in penalties.",
+    "example": "A US person transfers equipment worth $130,000 to an overseas partnership in exchange for a 6% interest. Assume this is a section 721 transfer and no relevant exception applies. Despite holding less than 10%, the contribution exceeds the $100,000 test, so Category 3 reporting generally applies. In a separate case, a US person buys an existing direct interest from another partner, increasing ownership from 4% to 11%. That threshold crossing generally triggers Category 4 reporting even without a contribution to the partnership.",
     "sources": [
       "i8865"
     ],
@@ -2718,8 +2718,8 @@
       "foreign-company-ownership-disclosures",
       "partnership-basis-and-k-1-reporting"
     ],
-    "updated": "2026-12-22",
-    "nextStep": "Compare beginning and ending ownership percentages. Identify contributions, transfers and distributions that may trigger a separate reporting category during the year."
+    "updated": "2026-12-26",
+    "nextStep": "Collect the ownership chart with changes and dates, partnership agreement, financial statements, transaction contracts, property basis and fair value, related-person contributions during the prior 12 months and prior Form 8865 filings. Identify every applicable category and schedule using the 2026 instructions, including possible reporting exceptions. Check other foreign reporting obligations separately; one information return does not automatically replace another."
   },
   {
     "slug": "foreign-pension-reporting-questions",
@@ -3658,20 +3658,21 @@
   {
     "slug": "partnership-basis-and-k-1-reporting",
     "category": "BUSINESS TAX",
-    "title": "Partnership basis and K-1 reporting",
-    "summary": "A partnership capital account can differ from the partner’s outside basis.",
-    "detail": "Roll forward contributions, allocated income, losses, distributions and changes in debt share. Apply basis limits before at-risk and passive rules.",
-    "example": "Starting basis $8,000 plus $3,000 income less $2,000 cash distributed gives $9,000 absent other changes. Reconcile liabilities before using that number for losses.",
+    "title": "IRS Publication 541: Partnership Taxes, Outside Basis and Schedule K-1",
+    "summary": "A practical guide to partnership tax reporting, Schedule K-1 and the outside-basis calculation under IRS Publication 541, including distributions and loss limits.",
+    "detail": "A US partnership ordinarily reports operations on Form 1065 rather than paying federal income tax as an entity. Schedule K-1 allocates tax items to partners, who report their shares on their own returns even when profit is not paid out in cash.\n\nOutside basis measures the partner’s tax investment in the partnership interest. It is not the partnership’s asset basis or the capital account shown in K-1 item L. Start with the basis established when the interest was acquired. Increase it for qualifying contributions, allocated income and qualifying increases in the partner’s debt share. Reduce it for distributions, allocated losses and other applicable reductions. A reduction in the partner’s share of liabilities can count as money received; outside basis cannot fall below zero.\n\nCash distributions generally produce gain only to the extent they exceed adjusted outside basis, subject to special rules. For a partner claiming a partnership loss, check basis first, then the at-risk rules, passive activity rules and excess business loss limitation, where applicable. Keep suspended losses separately; availability of basis alone does not establish deductibility.\n\nFor the 2026 return filed in 2027, use the applicable year’s final forms and instructions. IRS Publication 541 (December 2025) and the current 2025 K-1 instructions explain these general rules and provide a basis worksheet. Special allocations, property distributions, debt changes and purchased interests can require extra adjustments.",
+    "example": "Suppose your opening outside basis is $12,000. During the year you contribute $2,000, receive $4,000 of allocated taxable income and withdraw $3,000. Your qualifying share of partnership debt declines by $1,000. With no other changes, your ending outside basis is $14,000 ($12,000 + $2,000 + $4,000 − $3,000 − $1,000). If next year you receive a $17,000 allocated loss and have $14,000 of basis available with no other adjustments, $3,000 is suspended by the basis limitation. The remaining $14,000 is still subject to other applicable loss limits.",
     "sources": [
       "p541",
-      "i1065"
+      "i1065",
+      "i1065sk1"
     ],
     "related": [
       "guaranteed-payments-to-partners",
       "form-1065-filing-guide"
     ],
-    "updated": "2026-12-22",
-    "nextStep": "Reconstruct outside basis from acquisition through the current year. Compare liability changes with distributions before using the K-1 capital account as a shortcut."
+    "updated": "2026-12-26",
+    "nextStep": "Gather the partnership agreement, all K-1s, purchase or contribution records, distribution dates, debt allocations and previously suspended losses. Reconcile outside basis using the IRS worksheet rather than copying item L. Review the return year and any special transactions before filing."
   },
   {
     "slug": "payroll-tax-deposit-calendar",

@@ -706,5 +706,9 @@
   "eitc-qualifying-2026": {
     "label": "IRS · Who qualifies for the Earned Income Tax Credit",
     "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
+  },
+  "i1065sk1": {
+    "label": "IRS · Partner’s Instructions for Schedule K-1 (Form 1065)",
+    "url": "https://www.irs.gov/instructions/i1065sk1"
   }
 }

@@ -48,6 +48,8 @@ test('generated service pages and guides link to relevant existing canonical des
       }
     }
     const blogs=JSON.parse(await readFile(join(temp,'content/blogs.json'),'utf8'));
+    const pricing=JSON.parse(await readFile(join(temp,'content/pricing.json'),'utf8'));
+    const settings=JSON.parse(await readFile(join(temp,'content/settings.json'),'utf8'));
     const serviceOverrides={'form-1040-nr-filing-guide':'individual','first-year-h-1b-tax-guide':'individual','form-1065-filing-guide':'business','fbar-aggregate-balance-calculation':'foreign-reporting','indian-itr-for-us-residents':'indian-tax','month-end-bookkeeping-checklist':'bookkeeping'};
     for(const b of blogs){
       const article=await html('/resources/blogs/'+b.slug);
@@ -56,6 +58,13 @@ test('generated service pages and guides link to relevant existing canonical des
       const links=[...sidebar.matchAll(/href="\/services\/([^"]+)"/g)].map(m=>m[1]);
       assert.equal(links.length,1,b.slug);
       assert.ok(catalog[links[0]],b.slug);
+      const price=sidebar.match(/href="\/pricing\/([^"]+)"/)?.[1];
+      const pick=sidebar.match(/data-pick="([^"]+)"/)?.[1];
+      assert.equal(price,Object.hasOwn(pricing,links[0])?links[0]:'individual',b.slug);
+      assert.ok(sidebar.includes('href="'+settings.booking+'"'),b.slug);
+      assert.ok(links[0]==='individual'?['personal','planning'].includes(pick):links[0]===pick,b.slug);
+      if(['foreign-reporting','indian-tax'].includes(links[0]))assert.ok(sidebar.includes('custom quote for this service'),b.slug);
+
       if(serviceOverrides[b.slug])assert.equal(links[0],serviceOverrides[b.slug],b.slug);
       assert.ok(sitemap.includes('<loc>https://jarvistax.vercel.app/services/'+links[0]+'</loc>'),b.slug);
     }
