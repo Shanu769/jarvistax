@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readGuides} from '../scripts/read-guides.mjs';
 import assert from 'node:assert/strict';
 import {cp,mkdir,mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -38,7 +39,12 @@ test('branded entry pages have accurate consultation and crawlable logo signals'
 
   assert.match(about,/Know who is handling your return/);assert.match(about,/relevant qualifications and experience/);assert.match(contact,/request a preferred callback time and time zone/);
   for(const html of [home,contact,about])assert.match(html,/href="https:\/\/cal\.com\/jarvistax\/30min"/);
-  assert.equal((await read('sitemap.xml')).match(/<loc>/g).length,270);
+  const guides=await readGuides(join(tmp,'content'));
+  const sitemap=await read('sitemap.xml');
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,guides.length+20);
+  const directory=await read('resources/blogs.html');
+  assert.ok(directory.includes(guides.length+' guides'));
+  for(const g of guides)assert.ok(sitemap.includes('<loc>https://jarvistax.vercel.app/resources/blogs/'+g.slug+'</loc>'),g.slug);
   assert.match(await readFile(join(root,'ui/app.js'),'utf8'),/\['US tax filing,','with a clear plan\.'/);
  }finally{await rm(tmp,{recursive:true,force:true})}
 });

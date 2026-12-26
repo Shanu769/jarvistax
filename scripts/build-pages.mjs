@@ -1,6 +1,7 @@
 import {directory,relatedLinks,serviceTiles} from './presentation.mjs';
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {estimatorPage} from './estimator-page.mjs';
+import {readGuides} from './read-guides.mjs';
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 const settings=await read('content/settings.json'),catalog=await read('content/catalog.json'),pricing=await read('content/pricing.json');
 // Keep the current working hostname until the custom domain is live and verified.
@@ -131,7 +132,7 @@ const contact=intro('CONTACT','Start the right conversation.','Tell us the filin
 routes['/contact']=page('Contact us',contact);
 routes['/about']=page('About us',intro('ABOUT JARVIS','Clear guidance for connected financial lives.','Jarvis Global Advisory supports individuals, families and business owners whose tax questions may cross states, entities or countries.')+'<section class="section about-story"><div><div class="eyebrow">WHO WE ARE</div><h2>One team, one clear view.</h2><p>We bring US tax filing, business compliance, foreign reporting, India tax support and bookkeeping into one coordinated conversation. The goal is simple: understand the facts, explain the choices and keep the next step visible.</p></div><div class="value-grid"><article><b>Clarity first</b><p>Plain-language explanations before decisions are made.</p></article><article><b>Scope before work</b><p>Services, records, timing and fees are confirmed up front.</p></article><article><b>Connected support</b><p>Individual, business and cross-border facts are reviewed together.</p></article><article><b>Year-round thinking</b><p>Filing is connected to notices, estimates and future planning.</p></article></div></section><section class="section about-story"><div><div class="eyebrow">BEFORE YOU ENGAGE</div><h2>Know who is handling your return.</h2><p>During the introductory call, ask who will prepare and review your return, what relevant qualifications and experience they have, and how documents will be exchanged securely. Confirm the service, timing and fee before sending tax records or starting work.</p></div><div class="value-grid"><article><b>Free 30-minute consultation</b><p>Discuss your filing year, states, income types and questions without uploading tax documents.</p></article><article><b>Clear scope and pricing</b><p>Review what is included and any additional forms or services before you commit.</p></article><article><b>Official tax resources</b><p>Check source links in our <a href="/resources/blogs">tax guides</a> and <a href="/resources/state-tax-filing">state filing directory</a>.</p></article><article><b>Privacy first</b><p>Keep identification numbers and tax documents out of the initial inquiry. See our <a href="/privacy">privacy notice</a>.</p></article></div></section><section class="section practice-grid"><div><div class="eyebrow">PRACTICE AREAS</div><h2>Built around the situations clients actually face.</h2></div><div class="tile-grid">'+tiles+'</div></section>'+cta);
 const refs=await read('content/references.json');
-const blogs=await read('content/blogs.json');
+const blogs=await readGuides();
 for(const b of blogs) {
   const count=(b.summary+' '+b.detail+' '+b.example+' '+b.nextStep).split(/\s+/).length;
   b.read=Math.max(1,Math.ceil(count/200))+' min read';

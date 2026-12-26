@@ -7,7 +7,7 @@ Source code for the Jarvis Tax website published at `jarvistax.vercel.app`.
 - Individual, business, foreign-account/FBAR and Indian tax service pages
 - Individual, business and bookkeeping pricing pages
 - Resources hub and official Refund & Payment Center
-- Library of 250 searchable tax guides
+- Library of searchable tax guides (generated from the catalog and standalone articles)
 - About and contact pages
 - Vercel inquiry API and responsive website interface
 

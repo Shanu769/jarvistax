@@ -1,9 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,cp,mkdtemp,writeFile,rm,readdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+import {readGuides} from '../scripts/read-guides.mjs';
+const contentRoot=fileURLToPath(new URL('../content/',import.meta.url));
 
 const content = async name => JSON.parse(await readFile(new URL('../content/'+name+'.json',import.meta.url),'utf8'));
-const [guides, sources] = await Promise.all([content('blogs'),content('references')]);
+const [guides, sources] = await Promise.all([readGuides(),content('references')]);
 
 test('each guide has distinct content and a stable route',()=>{
   assert.ok(guides.length>=250);
@@ -32,4 +37,32 @@ test('related guides and official references resolve in the catalog',()=>{
       assert.match(url.hostname,/(?:^|\.)(?:gov|gov\.in|taxadmin\.org)$/);
     }
   }
+});
+
+// A guide is an isolated, additive record, never a catalog replacement.
+test('standalone guide loader leaves original catalog untouched and rejects collisions',async()=>{
+ const tmp=await mkdtemp(join(tmpdir(),'jarvis-guide-addition-'));
+ try{
+  await cp(contentRoot,tmp,{recursive:true});
+  const before=await readFile(join(tmp,'blogs.json'));
+  const beforeRefs=await readFile(join(tmp,'references.json'));
+  const base=JSON.parse(before);
+  const loaded=await readGuides(tmp);
+  const additions=await readdir(join(tmp,"guides"));
+  assert.equal(loaded.length,base.length+additions.length);
+  const slug='2026-ira-contribution-in-2027-roth-conversion-form-8606';
+  const article=loaded.find(g=>g.slug===slug);
+  assert.ok(article);
+  const baseSlugs=new Set(base.map(g=>g.slug));
+  assert.deepEqual(loaded.filter(g=>baseSlugs.has(g.slug)),base);
+  assert.deepEqual(await readFile(join(tmp,'blogs.json')),before);
+  assert.deepEqual(await readFile(join(tmp,'references.json')),beforeRefs);
+  const path=join(tmp,'guides',slug+'.json');
+  await writeFile(path,JSON.stringify({...article,slug:base[0].slug}));
+  await assert.rejects(readGuides(tmp),/Duplicate or mismatched guide slug/);
+  await writeFile(path,JSON.stringify({...article,sources:['not-an-approved-source']}));
+  await assert.rejects(readGuides(tmp),/Invalid guide sources/);
+  await writeFile(path,JSON.stringify({...article,related:['missing-guide','another-missing-guide']}));
+  await assert.rejects(readGuides(tmp),/Unknown related guide/);
+ }finally{await rm(tmp,{recursive:true,force:true})}
 });

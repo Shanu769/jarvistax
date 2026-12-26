@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readGuides} from '../scripts/read-guides.mjs';
 import assert from 'node:assert/strict';
 import {cp,mkdir,mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -47,7 +48,7 @@ test('generated service pages and guides link to relevant existing canonical des
         assert.ok((await html(link)).includes('<link rel="canonical" href="https://jarvistax.vercel.app'+link+'">'),link);
       }
     }
-    const blogs=JSON.parse(await readFile(join(temp,'content/blogs.json'),'utf8'));
+    const blogs=await readGuides(join(temp,'content'));
     const pricing=JSON.parse(await readFile(join(temp,'content/pricing.json'),'utf8'));
     const settings=JSON.parse(await readFile(join(temp,'content/settings.json'),'utf8'));
     const serviceOverrides={'form-1040-nr-filing-guide':'individual','first-year-h-1b-tax-guide':'individual','form-1065-filing-guide':'business','fbar-aggregate-balance-calculation':'foreign-reporting','indian-itr-for-us-residents':'indian-tax','month-end-bookkeeping-checklist':'bookkeeping'};

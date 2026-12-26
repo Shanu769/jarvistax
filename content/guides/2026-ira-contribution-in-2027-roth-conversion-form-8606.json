@@ -1,0 +1,20 @@
+{
+  "slug": "2026-ira-contribution-in-2027-roth-conversion-form-8606",
+  "category": "TAX PLANNING",
+  "title": "2026 IRA Contribution in 2027 and Roth Conversion: Which Form 8606 Year?",
+  "summary": "Contributing to a traditional IRA for 2026 in early 2027 and converting it to Roth in 2027 creates two distinct reporting years. Learn what to document and how other IRAs can affect the tax.",
+  "detail": "A regular IRA contribution can be designated for the preceding year until the applicable contribution deadline. For most taxpayers, the 2026 deadline is April 15, 2027. The general combined traditional and Roth IRA contribution limit for 2026 is $7,500 ($8,600 if age 50 or older at year-end), subject to eligible compensation and applicable rules. A contribution to a traditional IRA that is not deducted creates tax basis when properly reported; direct Roth contribution eligibility is a separate income test.\n\nSuppose you make a nondeductible traditional IRA contribution in February 2027 and instruct the custodian to apply it to 2026. Report the eligible nondeductible contribution on your 2026 Form 8606, even if the funds arrived in 2027. If you perform a Roth conversion in February 2027, that conversion is a 2027 transaction, not a 2026 conversion. Carry the prior-year IRA basis into your 2027 calculation. Do not treat a conversion as a regular Roth contribution or assume the contribution deadline also lets you backdate a conversion.\n\nThe taxable amount of a conversion generally depends on the ratio of after-tax IRA basis to the relevant combined traditional, SEP and SIMPLE IRA balances and transactions in the conversion year. A separate empty traditional IRA does not automatically avoid that calculation. Use the 2027 final Form 8606 and applicable instructions when available, including conversion-year December 31 values and other distributions, rather than using December 31, 2026 balances for a 2027 conversion.",
+  "example": "Assume a taxpayer under age 50 with adequate compensation designates a $7,500 nondeductible traditional IRA contribution for 2026 in February 2027. They have no prior IRA basis and no 2026 IRA distributions or conversions. The 2026 Form 8606 establishes $7,500 of basis. In February 2027 they convert $7,500 to Roth. If there are no other relevant IRA balances, earnings or distributions, the conversion can generally produce $0 taxable income. In a separate scenario, assume the taxpayer also has a $22,500 pre-tax rollover IRA remaining on December 31, 2027, with no other changes. The simplified ratio is $7,500 ÷ ($22,500 + $7,500) = 25%; about $1,875 of the $7,500 conversion is nontaxable and $5,625 is taxable. The unused $5,625 basis carries forward. Actual reporting depends on all relevant transactions, values and final 2027 instructions.",
+  "sources": [
+    "i8606",
+    "p590a",
+    "newret"
+  ],
+  "related": [
+    "backdoor-roth-ira-and-the-pro-rata-rule",
+    "correcting-excess-roth-ira-contributions"
+  ],
+  "updated": "2026-12-26",
+  "nextHeading": "Two-year filing checklist",
+  "nextStep": "Confirm the contribution tax-year designation and eligibility with your custodian; retain contribution receipts and Form 5498. Keep your filed 2026 Form 8606 and basis carryforward. For the 2027 return, collect the conversion confirmation, Form 1099-R, December 31 values of all traditional, SEP and SIMPLE IRAs, and records of other distributions or outstanding rollovers. Discuss deductible versus nondeductible contributions and the effect of any existing pre-tax IRA accounts before initiating a conversion; separate investment or employer-plan decisions may have additional consequences."
+}
