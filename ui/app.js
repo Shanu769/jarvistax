@@ -149,7 +149,7 @@ function wireForm(form){
  };
 }
 function consultation(id='personal',plan=''){
- show('<div class="eyebrow">GET IN TOUCH</div><h2 id="dtitle">Let’s talk about your needs.</h2><div class="contact-short"><a href="mailto:info@jarvistax.co">info@jarvistax.co</a><a href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Book a free 30-min call</a></div>'+formMarkup(id,plan));
+ show('<div class="eyebrow">GET IN TOUCH</div><h2 id="dtitle">Let’s talk about your needs.</h2><div class="contact-short"><span>Submit a brief inquiry below.</span><a href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Book a free 30-min call</a></div>'+formMarkup(id,plan));
  wireForm(body.querySelector('form'));
 }
 if($('#contact-form')){$('#contact-form').innerHTML=formMarkup();wireForm($('#contact-form form'))}
