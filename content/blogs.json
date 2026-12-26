@@ -181,21 +181,23 @@
   {
     "slug": "child-tax-credit-and-additional-child-tax-credit",
     "category": "PERSONAL TAX",
-    "title": "Child Tax Credit and Additional Child Tax Credit",
-    "summary": "The Child Tax Credit offsets income tax. The Additional Child Tax Credit may refund part of the unused amount.",
-    "detail": "Check age under 17 at year-end, residency, relationship, support, dependency, identification numbers and income limits. Use Schedule 8812 to apply the earned-income calculation and annual cap.",
-    "example": "A family has $2,200 of allowable child credit before liability limits and $900 of income tax available to offset. The remaining $1,300 enters the refundable-credit review. Actual payment depends on the worksheet and other tax items.",
+    "title": "2026 Child Tax Credit and Additional Child Tax Credit",
+    "summary": "Filing your 2026 return in 2027? Learn the $2,200 child credit, the refundable $1,700 limit, income thresholds and the new 2026 eligibility rules.",
+    "detail": "For tax year 2026, the federal Child Tax Credit (CTC) can reduce income tax by up to $2,200 for each eligible child. The Additional Child Tax Credit (ACTC) is the potentially refundable part of the same credit, not another $1,700 on top of the $2,200. The maximum refundable amount is $1,700 per qualifying child. The amount you actually receive depends on the Schedule 8812 calculation and the rest of the return.\n\nStart with the child's eligibility. In general, the child must be younger than 17 on December 31, 2026, meet the applicable family relationship and dependency tests, have spent more than half of the year living with you, and have paid no more than half of their own support. Citizenship or residency rules and the joint-return test also matter. Exceptions can apply, for example in certain custody situations. For CTC and ACTC, the child and at least one filer (you or, on a joint return, your spouse) need employment-valid Social Security numbers issued by the filing deadline, including extensions. The other joint filer needs a timely taxpayer identification number.\n\nThe CTC begins to phase out when modified adjusted gross income exceeds $200,000, or $400,000 for a joint return. A dependent who does not qualify for the child credit, such as an older dependent, may instead qualify for the separate nonrefundable Credit for Other Dependents of up to $500.\n\nGenerally, ACTC is limited by unused eligible child credit, $1,700 per eligible child, and 15% of qualifying earned income above $2,500. A special alternative calculation may apply to families with at least three qualifying children. For 2026, the Treasury and IRS final rules also restrict the portion of certain refundable credits paid beyond income tax liability. Review the federal public benefit eligibility rules and Schedule 3-A. Tax residency or possession of an SSN alone does not establish eligibility for that refunded portion. Some taxpayers may still receive an otherwise allowable credit against income tax liability.",
+    "example": "Assume an eligible family with one qualifying child has $22,000 of earned income and $900 of income tax that the CTC can offset. Of the $2,200 credit, $1,300 remains. The simplified earned-income calculation is 15% × ($22,000 − $2,500) = $2,925. The smallest of $1,300 unused credit, $1,700 refundable cap and $2,925 is $1,300. This is a simplified ACTC illustration, assuming all eligibility and public-benefit requirements are met; the actual return may differ.",
     "sources": [
+      "child",
       "i8812",
-      "child"
+      "refundable-credits-2026-final",
+      "refundcredits2026"
     ],
     "related": [
       "earned-income-tax-credit-eligibility",
       "daycare-benefits-and-the-2026-credit"
     ],
-    "updated": "2026-12-22",
-    "nextHeading": "What if two households could claim the child?",
-    "nextStep": "Make a calendar of where the child slept during the year and note temporary absences. Gather records from a school, daycare or health provider showing the child’s address. Where separated parents are involved, check whether a release of the dependency claim is required. A release for the child credit does not automatically transfer eligibility for head of household or the Earned Income Tax Credit. Review each benefit separately before either parent files."
+    "updated": "2026-12-26",
+    "nextHeading": "What should you collect before filing?",
+    "nextStep": "Keep W-2s and business income records, dependent identification information, evidence of where each child lived, and custody documents or Form 8332 if relevant. Compare CTC and EITC separately; a custody release for one does not automatically transfer the other. Do not send SSNs or identity documents through an ordinary enquiry form. Use the final 2026 Schedule 8812 and Form 1040 instructions when filing. Refunds involving ACTC or EITC cannot be issued before mid-February, and a later release is possible."
   },
   {
     "slug": "fbar-aggregate-balance-calculation",
@@ -310,20 +312,23 @@
   {
     "slug": "earned-income-tax-credit-eligibility",
     "category": "PERSONAL TAX",
-    "title": "Earned Income Tax Credit eligibility",
-    "summary": "Earned income, adjusted gross income and qualifying children all affect EITC.",
-    "detail": "Use the table for the exact tax year and filing status. Check investment income, SSNs, US residence and shared-child rules. Net self-employment earnings can count. Unemployment benefits generally do not qualify as earned income.",
-    "example": "A worker receives $19,000 in wages and $3,000 unemployment. Start with $19,000 earned income and consider $22,000 of income for the AGI test absent other adjustments. Use the applicable child column before estimating a refund.",
+    "title": "2026 Earned Income Tax Credit: eligibility and income limits",
+    "summary": "Check 2026 EITC income and investment thresholds, qualifying children, filing status and new refundable-credit rules before filing in 2027.",
+    "detail": "The federal Earned Income Tax Credit (EITC) is designed for eligible workers and families with modest earnings. It is potentially refundable, so it can reduce tax and, when permitted, produce a refund beyond income tax liability. The amount depends on earned income, adjusted gross income (AGI), filing status and the number of eligible children. It is not a flat payment for having children.\n\nFor the 2026 tax year, both earned income and AGI must be below the relevant limit. With zero qualifying children, the cutoff is $19,540 for single or head-of-household filers ($26,820 married filing jointly). With one child: $51,593 ($58,863 jointly). With two: $58,629 ($65,899 jointly). With three or more: $62,974 ($70,244 jointly). The maximum possible credit for zero, one, two, or at least three children is $664, $4,427, $7,316, or $8,231, respectively. These are maximums, not the credit at each income cutoff; use the IRS 2026 worksheet and table to determine your actual amount.\n\nIncome from wages and qualifying net self-employment earnings can count. Unemployment benefits and most pension income are not earned income, although taxable amounts can affect AGI. Investment income for 2026 cannot exceed $12,200. Married filers generally need a joint return; special separated-spouse rules may permit another status. A qualifying child must satisfy EITC-specific relationship, age, residence and joint-return conditions. Unlike the Child Tax Credit, EITC can include certain full-time students under 24 and qualifying individuals with permanent and total disabilities. Without a child, additional age, residence and dependency restrictions apply.\n\nYou and your spouse (for a joint return) must have timely valid Social Security numbers. The higher child-based credit also depends on timely valid SSNs for eligible children. Review full-year US tax residency requirements and the restriction on filing Form 2555; a residency election may have separate worldwide-income consequences. For 2026, Schedule 3-A and the final federal public benefit rules also determine whether the portion of refundable credits beyond income tax liability can actually be refunded. A tax resident may not necessarily qualify under those separate rules.",
+    "example": "A single worker with one qualifying child has $19,000 in wages and $3,000 in taxable unemployment. With no additional income or adjustments, earned income is $19,000 and AGI is $22,000. Both fall below $51,593, but that alone does not establish eligibility or the exact credit. Check all remaining rules, the correct EITC worksheet and Schedule 3-A. If the worker instead had $12,201 of investment income, that exceeds the 2026 investment limit and prevents the EITC.",
     "sources": [
       "eitc",
-      "p596"
+      "p596",
+      "eitc-qualifying-2026",
+      "refundable-credits-2026-final"
     ],
     "related": [
       "child-tax-credit-and-additional-child-tax-credit",
       "head-of-household-qualification"
     ],
-    "updated": "2026-12-22",
-    "nextStep": "Check investment income as well as wages. A large year-end gain can affect the credit even when earnings fall within the published range."
+    "updated": "2026-12-26",
+    "nextStep": "Gather wage and business records, investment statements, dependent residence and age records, and details of any prior credit denial. Use Schedule EIC where required and the final 2026 Form 1040 instructions, including Schedule 3-A. Coordinate shared-child claims before filing; never use the same qualifying child for EITC on two returns. The IRS must hold refunds on returns claiming EITC until at least mid-February even if other amounts are included. A state credit, if available, follows separate state rules.",
+    "nextHeading": "What to check before claiming EITC"
   },
   {
     "slug": "how-to-read-form-w-2-before-filing",
