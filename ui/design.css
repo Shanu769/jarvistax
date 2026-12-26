@@ -334,3 +334,33 @@ img,video,svg{max-width:100%}img,video{height:auto}
 .state-note{margin-top:18px;font-size:15px;line-height:1.65}
 @media(max-width:900px){.state-card-grid,.state-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.state-card-grid,.state-case-grid{grid-template-columns:1fr}.state-index{gap:6px}.state-index a{font-size:14px}}
+
+/* Phone-first contact shortcuts; leave the estimator and contact page unobstructed. */
+.mobile-contact-dock{display:none}
+@media(max-width:680px){
+ .has-mobile-contact-dock{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .has-mobile-contact-dock .mobile-contact-dock{position:fixed;inset:auto 0 0;z-index:7;display:grid;grid-template-columns:1fr 1.28fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--border);box-shadow:0 -6px 22px #18112712}
+ .mobile-contact-dock .pill{min-height:46px;padding:9px 7px;display:flex;align-items:center;justify-content:center;font-size:clamp(13px,3.5vw,15px);line-height:1.25;text-align:center;white-space:normal;margin:0}
+ body:has(nav.open) .mobile-contact-dock,body:has(dialog[open]) .mobile-contact-dock,body:has(input:focus,textarea:focus,select:focus) .mobile-contact-dock{visibility:hidden;pointer-events:none}
+ html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+ .hero{padding-top:22px}
+ .slides{min-height:210px}
+ .hero .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .hero .chips>span{display:none}
+ .hero .chips button{padding:8px 5px}
+ .hero-actions{margin-top:16px}
+ dialog:has(.inquiry){padding:16px 14px}
+ dialog:has(.inquiry) h2{font-size:25px;margin:8px 0 12px}
+ dialog .contact-short{gap:5px;margin-bottom:8px}
+ dialog .inquiry{padding:12px;margin-top:10px}
+ .inquiry .form-grid{column-gap:8px}
+ .inquiry .form-category{margin-bottom:10px}
+ .inquiry :is(input,select){margin-bottom:8px}
+ .inquiry textarea{min-height:92px}
+ .inquiry button[type=submit]{width:100%;min-height:48px}
+ dialog:has(.inquiry) .close{position:sticky;top:0;z-index:2;background:var(--panel)}
+}
+@media(min-width:360px) and (max-width:680px){
+ .inquiry .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inquiry .form-grid label:nth-child(n+3){grid-column:1/-1}
+}

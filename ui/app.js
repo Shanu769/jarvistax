@@ -172,6 +172,18 @@ nav.id='main-navigation';menu.setAttribute('aria-controls',nav.id);
 const mobileActions=document.createElement('div');mobileActions.className='nav-mobile-actions';
 mobileActions.innerHTML='<button class="pill dark consult" type="button">Get in touch</button><a class="pill book" href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Book a free 30-min call</a>';
 nav.append(mobileActions);
+// Keep conversion actions within reach on phones without covering data-entry screens.
+if(!/^\/contact\/?$/.test(location.pathname)&&!/^\/resources\/tax-estimators\/?$/.test(location.pathname)){
+ const dock=document.createElement('aside');
+ dock.className='mobile-contact-dock';
+ dock.setAttribute('aria-label','Quick contact');
+ dock.innerHTML='<button class="pill outline consult" type="button">Get in touch</button><a class="pill book" href="'+bookUrl+'" target="_blank" rel="noopener noreferrer">Free 30-min call</a>';
+ const articlePick=document.querySelector('.article-side .consult[data-pick]')?.dataset.pick;
+ if(articlePick)dock.querySelector('.consult').dataset.pick=articlePick;
+ document.body.append(dock);
+ document.body.classList.add('has-mobile-contact-dock');
+}
+
 function closeMenu(){
  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');menu.textContent='☰';
  for(const button of nav.querySelectorAll('.expand-nav')){button.setAttribute('aria-expanded','false');button.closest('.navgroup').classList.remove('expanded')}
